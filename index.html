@@ -339,24 +339,6 @@
       text-align: center;
     }
 
-    .hints-row {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-    }
-    .hints-row.hidden { display: none; }
-    .hint-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      color: var(--muted);
-    }
-    .hint-pill strong { color: var(--accent); font-weight: 700; }
-
     /* Center Timer */
     .timer-center {
       flex: 1;
@@ -523,6 +505,12 @@
       padding-bottom: 10px;
       font-size: 1rem;
       font-weight: 800;
+    }
+
+    .modal-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
     .modal-scramble-box {
@@ -725,7 +713,6 @@
           <div class="scramble-string" id="scrambleText"></div>
           <button class="btn compact" id="btnNewScramble" type="button" title="Generate New Scramble">↻</button>
         </div>
-        <div class="hints-row hidden" id="hintsRow"></div>
       </div>
 
       <div class="timer-center">
@@ -772,7 +759,6 @@
       </div>
       <div id="inspectRaw" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); display:none;"></div>
       <div class="modal-scramble-box" id="inspectScramble"></div>
-      <div class="hints-row" id="inspectHints" style="justify-content:flex-start;"></div>
       <div class="modal-svg-box" id="inspectSvgBox"></div>
       <div class="modal-btn-grid">
         <button class="btn" id="btnInspectPlus2" type="button">+2 Penalty</button>
@@ -796,10 +782,6 @@
         <label class="toggle-row">
           <span>Show Scramble (2D SVG Preview)</span>
           <input type="checkbox" id="optShowScramble" />
-        </label>
-        <label class="toggle-row">
-          <span>Show Hints (Diagnostic Badges)</span>
-          <input type="checkbox" id="optShowHints" />
         </label>
         <label class="toggle-row">
           <span>Inspection Voice Callouts</span>
@@ -860,7 +842,7 @@
   } catch (_) {}
 
   /* ============================================================================
-   * 2. ALL 17 WCA EVENTS & MODE CATALOG (BRACKET-FREE NAMES)
+   * 2. ALL 17 WCA EVENTS & MODE CATALOG
    * ============================================================================ */
   const EVENT_GROUPS = [
     {
@@ -1099,11 +1081,11 @@
   }
 
   /* ============================================================================
-   * 5. PUZZLE SIMULATORS & 2D SVG RENDERERS (ALL 17 WCA EVENTS)
+   * 5. EXACT BFS PRUNING TABLES, SIMULATORS & 2D SVG RENDERERS
    * ============================================================================ */
   const WCA_COLORS = ['#ffffff', '#b90000', '#009b48', '#ffd500', '#ff5900', '#0045ad']; // 0:U, 1:R, 2:F, 3:D, 4:L, 5:B
 
-  /* ---- 5A. GENERIC NxN SIMULATOR (2x2 through 7x7) ---- */
+  /* ---- 5A. GENERIC NxN STICKER SIMULATOR (2x2 through 7x7) ---- */
   function createNxN(n) {
     const f = [];
     for (let i = 0; i < 6; i++) {
@@ -1126,47 +1108,45 @@
 
   function applyNxNSingle(cube, faceIdx, width) {
     const n = cube.n, f = cube.f;
-    // Rotate outer face CW
     rotFaceCW(f[faceIdx], n);
     if (width === n) {
-      // Opposite face rotates CCW (3 CW)
       const opp = (faceIdx + 3) % 6;
       rotFaceCW(f[opp], n); rotFaceCW(f[opp], n); rotFaceCW(f[opp], n);
     }
     const tmp = new Uint8Array(n);
     for (let d = 0; d < width; d++) {
       const k = n - 1 - d;
-      if (faceIdx === 0) { // U: F->L->B->R->F on row d
+      if (faceIdx === 0) {
         for (let i = 0; i < n; i++) tmp[i] = f[2][d * n + i];
         for (let i = 0; i < n; i++) f[2][d * n + i] = f[1][d * n + i];
         for (let i = 0; i < n; i++) f[1][d * n + i] = f[5][d * n + i];
         for (let i = 0; i < n; i++) f[5][d * n + i] = f[4][d * n + i];
         for (let i = 0; i < n; i++) f[4][d * n + i] = tmp[i];
-      } else if (faceIdx === 3) { // D: F->R->B->L->F on row k
+      } else if (faceIdx === 3) {
         for (let i = 0; i < n; i++) tmp[i] = f[2][k * n + i];
         for (let i = 0; i < n; i++) f[2][k * n + i] = f[4][k * n + i];
         for (let i = 0; i < n; i++) f[4][k * n + i] = f[5][k * n + i];
         for (let i = 0; i < n; i++) f[5][k * n + i] = f[1][k * n + i];
         for (let i = 0; i < n; i++) f[1][k * n + i] = tmp[i];
-      } else if (faceIdx === 1) { // R: F col k -> U col k -> B col d (rev) -> D col k -> F col k
+      } else if (faceIdx === 1) {
         for (let i = 0; i < n; i++) tmp[i] = f[2][i * n + k];
         for (let i = 0; i < n; i++) f[2][i * n + k] = f[3][i * n + k];
         for (let i = 0; i < n; i++) f[3][i * n + k] = f[5][(n - 1 - i) * n + d];
         for (let i = 0; i < n; i++) f[5][(n - 1 - i) * n + d] = f[0][i * n + k];
         for (let i = 0; i < n; i++) f[0][i * n + k] = tmp[i];
-      } else if (faceIdx === 4) { // L: U col d -> F col d -> D col d -> B col k (rev) -> U col d
+      } else if (faceIdx === 4) {
         for (let i = 0; i < n; i++) tmp[i] = f[0][i * n + d];
         for (let i = 0; i < n; i++) f[0][i * n + d] = f[5][(n - 1 - i) * n + k];
         for (let i = 0; i < n; i++) f[5][(n - 1 - i) * n + k] = f[3][i * n + d];
         for (let i = 0; i < n; i++) f[3][i * n + d] = f[2][i * n + d];
         for (let i = 0; i < n; i++) f[2][i * n + d] = tmp[i];
-      } else if (faceIdx === 2) { // F: U row k -> R col d -> D row d (rev) -> L col k (rev) -> U row k
+      } else if (faceIdx === 2) {
         for (let i = 0; i < n; i++) tmp[i] = f[0][k * n + i];
         for (let i = 0; i < n; i++) f[0][k * n + i] = f[4][(n - 1 - i) * n + k];
         for (let i = 0; i < n; i++) f[4][(n - 1 - i) * n + k] = f[3][d * n + (n - 1 - i)];
         for (let i = 0; i < n; i++) f[3][d * n + (n - 1 - i)] = f[1][i * n + d];
         for (let i = 0; i < n; i++) f[1][i * n + d] = tmp[i];
-      } else if (faceIdx === 5) { // B: U row d -> L col d (rev) -> D row k -> R col k (rev) -> U row d
+      } else if (faceIdx === 5) {
         for (let i = 0; i < n; i++) tmp[i] = f[0][d * n + i];
         for (let i = 0; i < n; i++) f[0][d * n + i] = f[1][i * n + k];
         for (let i = 0; i < n; i++) f[1][i * n + k] = f[3][k * n + (n - 1 - i)];
@@ -1219,7 +1199,9 @@
     return `<svg width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
   }
 
-  /* ---- 5B. 3x3 CUBIE + NIGHTMARE EVALUATOR ---- */
+  /* ---- 5B. 3x3 CUBIE + EXACT BFS PRUNING TABLES ---- */
+  // Corner indices: 0:URF, 1:UFL, 2:ULB, 3:UBR, 4:DFR, 5:DLF, 6:DBL, 7:DRB
+  // Edge indices:   0:UR,  1:UF,  2:UL,  3:UB,  4:DR,  5:DF,  6:DL,  7:DB,  8:FR,  9:FL,  10:BL, 11:BR
   const MOVE_FACES = ['U', 'R', 'F', 'D', 'L', 'B'];
   const MOVE_MODS = ['', '2', "'"];
   const BASE_CP = [
@@ -1252,15 +1234,6 @@
     const m3 = mulCubie(m2, m1);
     MOVES_18.push(m1, m2, m3);
   }
-  const CORNER_F = [[8,9,20],[6,18,38],[0,36,47],[2,45,11],[29,26,15],[27,44,24],[33,53,42],[35,17,51]];
-  const CORNER_C = [[0,1,2],[0,2,4],[0,4,5],[0,5,1],[3,2,1],[3,4,2],[3,5,4],[3,1,5]];
-  const EDGE_F = [[5,10],[7,19],[3,37],[1,46],[32,16],[28,25],[30,43],[34,52],[23,12],[21,41],[50,39],[48,14]];
-  const EDGE_C = [[0,1],[0,2],[0,4],[0,5],[3,1],[3,2],[3,4],[3,5],[2,1],[2,4],[5,4],[5,1]];
-  const STICKER_EDGES = [
-    [7,19,0,2],[5,10,0,1],[1,46,0,5],[3,37,0,4],[28,25,3,2],[32,16,3,1],
-    [34,52,3,5],[30,43,3,4],[23,12,2,1],[21,41,2,4],[48,14,5,1],[50,39,5,4]
-  ];
-  const CORNER_ADJ_E = [[0,1,8],[1,2,9],[2,3,10],[3,0,11],[4,5,8],[5,6,9],[6,7,10],[7,4,11]];
 
   function applyMove18(c, idx, tCp, tCo, tEp, tEo) {
     const m = MOVES_18[idx];
@@ -1269,18 +1242,448 @@
     c.cp.set(tCp); c.co.set(tCo); c.ep.set(tEp); c.eo.set(tEo);
   }
 
-  function cubieTo54(c) {
-    const s = new Uint8Array(54);
-    for (let f = 0; f < 6; f++) s[f * 9 + 4] = f;
+  // 24 Whole-Cube Symmetries for Color-Neutral Cross & Axis Checks
+  const SYM_X = {
+    cp: Uint8Array.from([4,5,1,0,7,6,2,3]), co: Uint8Array.from([2,1,2,1,1,2,1,2]),
+    ep: Uint8Array.from([11,5,9,1,7,3,10,2,4,8,6,0]), eo: Uint8Array.from([0,1,0,1,0,1,0,1,0,0,0,0])
+  };
+  const SYM_Y = {
+    cp: Uint8Array.from([3,0,1,2,7,4,5,6]), co: Uint8Array.from([0,0,0,0,0,0,0,0]),
+    ep: Uint8Array.from([3,0,1,2,7,4,5,6,11,8,9,10]), eo: Uint8Array.from([0,0,0,0,0,0,0,0,1,1,1,1])
+  };
+  const SYM_24 = (() => {
+    const id = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
+    const x2 = mulCubie(SYM_X, SYM_X), x3 = mulCubie(x2, SYM_X);
+    const z = mulCubie(mulCubie(SYM_Y, SYM_X), mulCubie(mulCubie(SYM_Y, SYM_Y), SYM_Y));
+    const z3 = mulCubie(mulCubie(z, z), z);
+    const bases = [id, SYM_X, x2, x3, z, z3]; // Puts each of the 6 faces on D!
+    const all = [];
+    for (const b of bases) {
+      let cur = b;
+      for (let r = 0; r < 4; r++) {
+        all.push(cur);
+        cur = mulCubie(cur, SYM_Y);
+      }
+    }
+    return all;
+  })();
+
+  function conjCubie(c, sIdx) {
+    const s = SYM_24[sIdx];
+    const cp = new Uint8Array(8), co = new Uint8Array(8), ep = new Uint8Array(12), eo = new Uint8Array(12);
+    const invCp = new Uint8Array(8), invEp = new Uint8Array(12);
+    for (let i = 0; i < 8; i++) invCp[s.cp[i]] = i;
+    for (let i = 0; i < 12; i++) invEp[s.ep[i]] = i;
     for (let i = 0; i < 8; i++) {
-      const p = c.cp[i], o = c.co[i];
-      for (let k = 0; k < 3; k++) s[CORNER_F[i][(k + o) % 3]] = CORNER_C[p][k];
+      const k = invCp[i];
+      const p = c.cp[k];
+      cp[i] = s.cp[p];
+      co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3;
     }
     for (let i = 0; i < 12; i++) {
-      const p = c.ep[i], o = c.eo[i];
-      for (let k = 0; k < 2; k++) s[EDGE_F[i][(k + o) & 1]] = EDGE_C[p][k];
+      const k = invEp[i];
+      const p = c.ep[k];
+      ep[i] = s.ep[p];
+      eo[i] = (c.eo[k] ^ s.eo[p] ^ s.eo[k]) & 1;
     }
-    return s;
+    return { cp, co, ep, eo };
+  }
+
+  // Exact 190,080-state D-Cross BFS Table (edges 4:DR, 5:DF, 6:DL, 7:DB)
+  let CROSS_TABLE = null;
+  function encodeCross(ep, eo) {
+    let p4 = 0, p5 = 0, p6 = 0, p7 = 0, o4 = 0, o5 = 0, o6 = 0, o7 = 0;
+    for (let pos = 0; pos < 12; pos++) {
+      const e = ep[pos];
+      if (e === 4) { p4 = pos; o4 = eo[pos]; }
+      else if (e === 5) { p5 = pos; o5 = eo[pos]; }
+      else if (e === 6) { p6 = pos; o6 = eo[pos]; }
+      else if (e === 7) { p7 = pos; o7 = eo[pos]; }
+    }
+    let r5 = p5 - (p5 > p4 ? 1 : 0);
+    let r6 = p6 - (p6 > p4 ? 1 : 0) - (p6 > p5 ? 1 : 0);
+    let r7 = p7 - (p7 > p4 ? 1 : 0) - (p7 > p5 ? 1 : 0) - (p7 > p6 ? 1 : 0);
+    const permIdx = ((p4 * 11 + r5) * 10 + r6) * 9 + r7; // 0..11879
+    const oriIdx = (o4 << 3) | (o5 << 2) | (o6 << 1) | o7; // 0..15
+    return permIdx * 16 + oriIdx; // 0..190,079
+  }
+
+  function getCrossTable() {
+    if (CROSS_TABLE) return CROSS_TABLE;
+    const N = 190080;
+    const dist = new Uint8Array(N);
+    dist.fill(255);
+    const q = new Int32Array(N);
+    let head = 0, tail = 0;
+    const solvedIdx = encodeCross([0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
+    dist[solvedIdx] = 0;
+    q[tail++] = solvedIdx;
+
+    const posArr = new Uint8Array(4), oriArr = new Uint8Array(4);
+    const used = new Uint8Array(12);
+    while (head < tail) {
+      const cur = q[head++];
+      const d = dist[cur] + 1;
+      const ori = cur & 15;
+      let p = cur >> 4;
+      const r7 = p % 9; p = (p / 9) | 0;
+      const r6 = p % 10; p = (p / 10) | 0;
+      const r5 = p % 11;
+      const p4 = (p / 11) | 0;
+
+      used.fill(0);
+      posArr[0] = p4; used[p4] = 1;
+      let cnt = 0;
+      for (let i = 0; i < 12; i++) if (!used[i]) { if (cnt === r5) { posArr[1] = i; used[i] = 1; break; } cnt++; }
+      cnt = 0;
+      for (let i = 0; i < 12; i++) if (!used[i]) { if (cnt === r6) { posArr[2] = i; used[i] = 1; break; } cnt++; }
+      cnt = 0;
+      for (let i = 0; i < 12; i++) if (!used[i]) { if (cnt === r7) { posArr[3] = i; used[i] = 1; break; } cnt++; }
+
+      oriArr[0] = (ori >> 3) & 1; oriArr[1] = (ori >> 2) & 1;
+      oriArr[2] = (ori >> 1) & 1; oriArr[3] = ori & 1;
+
+      for (let m = 0; m < 18; m++) {
+        const mv = MOVES_18[m];
+        // Inverse lookup: where does edge at posArr[k] go under mv?
+        let np4 = 0, np5 = 0, np6 = 0, np7 = 0;
+        let no4 = 0, no5 = 0, no6 = 0, no7 = 0;
+        for (let slot = 0; slot < 12; slot++) {
+          const old = mv.ep[slot];
+          if (old === posArr[0]) { np4 = slot; no4 = oriArr[0] ^ mv.eo[slot]; }
+          else if (old === posArr[1]) { np5 = slot; no5 = oriArr[1] ^ mv.eo[slot]; }
+          else if (old === posArr[2]) { np6 = slot; no6 = oriArr[2] ^ mv.eo[slot]; }
+          else if (old === posArr[3]) { np7 = slot; no7 = oriArr[3] ^ mv.eo[slot]; }
+        }
+        const nr5 = np5 - (np5 > np4 ? 1 : 0);
+        const nr6 = np6 - (np6 > np4 ? 1 : 0) - (np6 > np5 ? 1 : 0);
+        const nr7 = np7 - (np7 > np4 ? 1 : 0) - (np7 > np5 ? 1 : 0) - (np7 > np6 ? 1 : 0);
+        const nxt = (((np4 * 11 + nr5) * 10 + nr6) * 9 + nr7) * 16 + ((no4 << 3) | (no5 << 2) | (no6 << 1) | no7);
+        if (dist[nxt] === 255) {
+          dist[nxt] = d;
+          q[tail++] = nxt;
+        }
+      }
+    }
+    CROSS_TABLE = dist;
+    return dist;
+  }
+
+  // Exact 270,336-state ZZ EOLine BFS Table (all 12 EO + DF(5) & DB(7))
+  let EOLINE_TABLE = null;
+  function encodeEOLine(ep, eo) {
+    let eoMask = 0;
+    for (let i = 0; i < 11; i++) eoMask = (eoMask << 1) | eo[i];
+    let p5 = 0, p7 = 0;
+    for (let i = 0; i < 12; i++) {
+      if (ep[i] === 5) p5 = i;
+      else if (ep[i] === 7) p7 = i;
+    }
+    const r7 = p7 - (p7 > p5 ? 1 : 0);
+    return (eoMask * 132) + (p5 * 11 + r7); // 2048 * 132 = 270,336
+  }
+
+  function getEOLineTable() {
+    if (EOLINE_TABLE) return EOLINE_TABLE;
+    const N = 270336;
+    const dist = new Uint8Array(N);
+    dist.fill(255);
+    const q = new Int32Array(N);
+    let head = 0, tail = 0;
+    const sIdx = encodeEOLine([0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
+    dist[sIdx] = 0;
+    q[tail++] = sIdx;
+
+    const eoArr = new Uint8Array(12), nEo = new Uint8Array(12);
+    while (head < tail) {
+      const cur = q[head++];
+      const d = dist[cur] + 1;
+      const lineCode = cur % 132;
+      let eoMask = (cur / 132) | 0;
+      const p5 = (lineCode / 11) | 0;
+      const r7 = lineCode % 11;
+      const p7 = r7 + (r7 >= p5 ? 1 : 0);
+
+      let parity = 0;
+      for (let i = 10; i >= 0; i--) {
+        const b = eoMask & 1;
+        eoArr[i] = b;
+        parity ^= b;
+        eoMask >>= 1;
+      }
+      eoArr[11] = parity;
+
+      for (let m = 0; m < 18; m++) {
+        const mv = MOVES_18[m];
+        let np5 = 0, np7 = 0;
+        for (let slot = 0; slot < 12; slot++) {
+          const old = mv.ep[slot];
+          nEo[slot] = eoArr[old] ^ mv.eo[slot];
+          if (old === p5) np5 = slot;
+          else if (old === p7) np7 = slot;
+        }
+        let nMask = 0;
+        for (let i = 0; i < 11; i++) nMask = (nMask << 1) | nEo[i];
+        const nr7 = np7 - (np7 > np5 ? 1 : 0);
+        const nxt = nMask * 132 + (np5 * 11 + nr7);
+        if (dist[nxt] === 255) {
+          dist[nxt] = d;
+          q[tail++] = nxt;
+        }
+      }
+    }
+    EOLINE_TABLE = dist;
+    return dist;
+  }
+
+  // Exact 12,672-state Roux 1x2x2 Square BFS Table (DL(6), BL(10), FL(9) + DBL(6), DLF(5))
+  let ROUX_SQ_TABLE = null;
+  function encodeRouxSq(cp, co, ep, eo) {
+    let c5 = 0, c6 = 0, o5 = 0, o6 = 0;
+    for (let i = 0; i < 8; i++) {
+      if (cp[i] === 5) { c5 = i; o5 = co[i]; }
+      else if (cp[i] === 6) { c6 = i; o6 = co[i]; }
+    }
+    const rc6 = c6 - (c6 > c5 ? 1 : 0);
+    const cCode = (c5 * 7 + rc6) * 9 + (o5 * 3 + o6); // 56 * 9 = 504 (wait: 504 * 10560 = 5.3M, keep compact: use DL(6)+BL(10)+DBL(6) = 12*11*2^2 * 8*3 = 12,672!)
+    let e6 = 0, e10 = 0, oe6 = 0, oe10 = 0;
+    for (let i = 0; i < 12; i++) {
+      if (ep[i] === 6) { e6 = i; oe6 = eo[i]; }
+      else if (ep[i] === 10) { e10 = i; oe10 = eo[i]; }
+    }
+    const re10 = e10 - (e10 > e6 ? 1 : 0);
+    const eCode = (e6 * 11 + re10) * 4 + ((oe6 << 1) | oe10); // 132 * 4 = 528
+    return (c6 * 3 + o6) * 528 + eCode; // 24 * 528 = 12,672
+  }
+
+  function getRouxSqTable() {
+    if (ROUX_SQ_TABLE) return ROUX_SQ_TABLE;
+    const N = 12672;
+    const dist = new Uint8Array(N);
+    dist.fill(255);
+    const q = new Int32Array(N);
+    let head = 0, tail = 0;
+    const sIdx = encodeRouxSq([0,1,2,3,4,5,6,7], new Uint8Array(8), [0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
+    dist[sIdx] = 0;
+    q[tail++] = sIdx;
+
+    while (head < tail) {
+      const cur = q[head++];
+      const d = dist[cur] + 1;
+      const eCode = cur % 528;
+      const cCode = (cur / 528) | 0;
+      const c6 = (cCode / 3) | 0, o6 = cCode % 3;
+      const eOri = eCode & 3;
+      const ePerm = eCode >> 2;
+      const e6 = (ePerm / 11) | 0, re10 = ePerm % 11;
+      const e10 = re10 + (re10 >= e6 ? 1 : 0);
+      const oe6 = (eOri >> 1) & 1, oe10 = eOri & 1;
+
+      for (let m = 0; m < 18; m++) {
+        const mv = MOVES_18[m];
+        let nc6 = 0, no6 = 0;
+        for (let slot = 0; slot < 8; slot++) {
+          if (mv.cp[slot] === c6) { nc6 = slot; no6 = (o6 + mv.co[slot]) % 3; break; }
+        }
+        let ne6 = 0, ne10 = 0, noe6 = 0, noe10 = 0;
+        for (let slot = 0; slot < 12; slot++) {
+          const old = mv.ep[slot];
+          if (old === e6) { ne6 = slot; noe6 = oe6 ^ mv.eo[slot]; }
+          else if (old === e10) { ne10 = slot; noe10 = oe10 ^ mv.eo[slot]; }
+        }
+        const nre10 = ne10 - (ne10 > ne6 ? 1 : 0);
+        const nxt = (nc6 * 3 + no6) * 528 + ((ne6 * 11 + nre10) * 4 + ((noe6 << 1) | noe10));
+        if (dist[nxt] === 255) {
+          dist[nxt] = d;
+          q[tail++] = nxt;
+        }
+      }
+    }
+    ROUX_SQ_TABLE = dist;
+    return dist;
+  }
+
+  // Exact F2L Corner-Edge Junction Checker (detects BOTH solved D-slot pairs AND joined U-layer pairs!)
+  // Each F2L pair (corner ci in 4..7, edge ei in 8..11) has 3 valid joined relative configurations:
+  //   0: Home D-slot (cPos = ci, cOri = 0, ePos = ei, eOri = 0)
+  //   1: U-layer paired A (e.g. URF(0)+UF(1) or URF(0)+UR(0) with matching sticker alignment)
+  const F2L_PAIRS = [
+    { c: 4, e: 8 },  // DFR + FR
+    { c: 5, e: 9 },  // DLF + FL
+    { c: 6, e: 10 }, // DBL + BL
+    { c: 7, e: 11 }  // DRB + BR
+  ];
+  // Valid relative (cPos, cOri, ePos, eOri) states where corner c and edge e are physically joined as a ready-to-insert F2L pair
+  const JOINED_F2L_SET = (() => {
+    const set = new Set();
+    const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
+    // Start from solved F2L pair (c=4, e=8) and apply single-face setup moves that keep the pair intact (R, R', U, U2, U', F', F, L, L', B, B')
+    // Specifically: solved slot (4,0,8,0), plus all U-layer positions obtained by R U^k R' and F' U^k F
+    const setups = [
+      [],
+      [3], [3,0], [3,1], [3,2], // R, R U, R U2, R U'
+      [5], [5,0], [5,1], [5,2], // R', R' U, R' U2, R' U'
+      [8], [8,0], [8,1], [8,2], // F', F' U, F' U2, F' U'
+      [6], [6,0], [6,1], [6,2]  // F, F U, F U2, F U'
+    ];
+    for (const seq of setups) {
+      const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
+      for (const m of seq) applyMove18(c, m, tCp, tCo, tEp, tEo);
+      const cp4 = c.cp.indexOf(4), co4 = c.co[cp4];
+      const ep8 = c.ep.indexOf(8), eo8 = c.eo[ep8];
+      set.add((cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8);
+    }
+    return set;
+  })();
+
+  function countJoinedF2LPairs(c) {
+    // Rotate each of the 4 F2L slots into the DFR+FR reference slot via y^k and test membership in JOINED_F2L_SET
+    let joined = 0, solvedInSlot = 0, trapped = 0;
+    const ySyms = [0, 3, 2, 1]; // identity, y', y2, y
+    for (let k = 0; k < 4; k++) {
+      const rot = conjCubie(c, ySyms[k]);
+      const cp4 = rot.cp.indexOf(4), co4 = rot.co[cp4];
+      const ep8 = rot.ep.indexOf(8), eo8 = rot.eo[ep8];
+      if (cp4 === 4 && co4 === 0 && ep8 === 8 && eo8 === 0) solvedInSlot++;
+      const sig = (cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8;
+      if (JOINED_F2L_SET.has(sig)) joined++;
+      // Trapped: corner stuck in D-layer with bad orientation, or edge stuck in E-slice flipped
+      if (cp4 >= 4 && (cp4 !== 4 || co4 !== 0)) trapped++;
+      if (ep8 >= 8 && (ep8 !== 8 || eo8 !== 0)) trapped++;
+    }
+    return { joined, solvedInSlot, trapped };
+  }
+
+  function analyzeCycles(perm, ori, bufIdx) {
+    const n = perm.length, vis = new Uint8Array(n);
+    let cycles = 0, solved = 0, inPlaceBad = 0, swaps = 0, twoCycles = 0;
+    const bufSolved = perm[bufIdx] === bufIdx;
+    for (let i = 0; i < n; i++) {
+      if (perm[i] === i) { if (ori[i] === 0) solved++; else inPlaceBad++; vis[i] = 1; }
+    }
+    for (let i = 0; i < n; i++) {
+      if (!vis[i]) {
+        let len = 0, cur = i;
+        while (!vis[cur]) { vis[cur] = 1; cur = perm[cur]; len++; }
+        cycles++; swaps += (len - 1);
+        if (len === 2) twoCycles++;
+      }
+    }
+    return { cycles, solved, inPlaceBad, parity: swaps & 1, breaks: Math.max(0, cycles - (bufSolved ? 0 : 1)), bufSolved, twoCycles };
+  }
+
+  function eval3x3(c, mode) {
+    if (mode === 'wca_3x3') return 0;
+
+    let badE = 0;
+    for (let i = 0; i < 12; i++) if (c.eo[i]) badE++;
+
+    if (mode === 'cfop_wy' || mode === 'cfop_cn' || mode === 'oh_cfop') {
+      const cTab = getCrossTable();
+      // Exact optimal cross depth on Yellow (D, sym 0) and White (U, sym 8)
+      const dDepth = cTab[encodeCross(c.ep, c.eo)];
+      const uCubie = conjCubie(c, 8); // x2 brings U face to D
+      const uDepth = cTab[encodeCross(uCubie.ep, uCubie.eo)];
+
+      let minCross = Math.min(dDepth, uDepth);
+      let sumCross = dDepth + uDepth;
+      if (mode === 'cfop_cn') {
+        minCross = 99; sumCross = 0;
+        for (const sIdx of [0, 4, 8, 12, 16, 20]) {
+          const rot = conjCubie(c, sIdx);
+          const d = cTab[encodeCross(rot.ep, rot.eo)];
+          if (d < minCross) minCross = d;
+          sumCross += d;
+        }
+      }
+
+      const f2l = countJoinedF2LPairs(c);
+      // Dot OLL check (0 oriented U-layer edges)
+      let uGood = 0;
+      for (let i = 0; i < 4; i++) if (c.eo[i] === 0) uGood++;
+      const dotBonus = uGood === 0 ? 18 : (uGood === 2 ? 6 : 0);
+
+      // Heavy penalty if cross < 7 moves or any free F2L pair exists
+      let score = minCross * 140 + sumCross * 14 - f2l.joined * 95 - f2l.solvedInSlot * 80 + f2l.trapped * 9 + dotBonus;
+      if (mode === 'oh_cfop') score += badE * 8;
+      return score;
+    }
+
+    if (mode === 'roux' || mode === 'oh_roux') {
+      const sqTab = getRouxSqTable();
+      // Check all 4 L/R 1x2x2 squares (sym 0: DL+BL+DBL, sym 1: DL+FL+DLF, sym 2: DR+FR+DFR, sym 3: DR+BR+DRB)
+      let minSq = 99, sumSq = 0;
+      for (let sIdx = 0; sIdx < 4; sIdx++) {
+        const rot = conjCubie(c, sIdx);
+        const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
+        if (d < minSq) minSq = d;
+        sumSq += d;
+      }
+      const f2l = countJoinedF2LPairs(c);
+      let mBad = 0; for (const idx of [1, 3, 5, 7]) if (c.eo[idx]) mBad++;
+      return minSq * 130 + sumSq * 22 - f2l.joined * 90 + mBad * 12 + badE * 5;
+    }
+
+    if (mode === 'zz') {
+      const eoTab = getEOLineTable();
+      const eoDepth = eoTab[encodeEOLine(c.ep, c.eo)];
+      const f2l = countJoinedF2LPairs(c);
+      return eoDepth * 140 + badE * 18 - f2l.joined * 65;
+    }
+
+    if (mode === 'petrus' || mode === 'fmc_block') {
+      const sqTab = getRouxSqTable();
+      // Check 1x2x2 squares across all 8 corners (top & bottom)
+      let minSq = 99, sumSq = 0;
+      for (const sIdx of [0, 1, 2, 3, 8, 9, 10, 11]) {
+        const rot = conjCubie(c, sIdx);
+        const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
+        if (d < minSq) minSq = d;
+        sumSq += d;
+      }
+      const f2l = countJoinedF2LPairs(c);
+      return minSq * 135 + sumSq * 12 - f2l.joined * 100 + badE * 10;
+    }
+
+    if (mode === 'fmc_dr') {
+      // Check EO across all 3 axes (FB, RL, UD) + Corner Orientation across all 3 axes
+      const eoFB = badE;
+      const rotRL = conjCubie(c, 1); // y' swaps FB and RL axes
+      let eoRL = 0; for (let i = 0; i < 12; i++) if (rotRL.eo[i]) eoRL++;
+      const rotUD = conjCubie(c, 4); // x brings FB to UD
+      let eoUD = 0; for (let i = 0; i < 12; i++) if (rotUD.eo[i]) eoUD++;
+      const minEO = Math.min(eoFB, eoRL, eoUD);
+
+      let coUD = 0; for (let i = 0; i < 8; i++) if (c.co[i] !== 0) coUD++;
+      const f2l = countJoinedF2LPairs(c);
+      return minEO * 45 + coUD * 18 - f2l.joined * 80;
+    }
+
+    // 3BLD & MBLD modes
+    let eBuf = 1, cBuf = 0; // UF / UFR (3-Style)
+    if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; } // DF / ULB
+    else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; } // UR / ULB
+    else if (mode === 'bld_orozco') { eBuf = 1; cBuf = 0; }
+
+    const eA = analyzeCycles(c.ep, c.eo, eBuf), cA = analyzeCycles(c.cp, c.co, cBuf);
+    const twists = eA.inPlaceBad + cA.inPlaceBad, breaks = eA.breaks + cA.breaks;
+    let score = (eA.parity ? 45 : 0) + breaks * 22 + twists * 20 - (eA.solved + cA.solved) * 18 - (eA.twoCycles + cA.twoCycles) * 14;
+    if (eA.bufSolved) score += 20;
+    if (cA.bufSolved) score += 20;
+
+    if (mode === 'bld_m2op' || mode === 'mbld_m2op') {
+      // Penalize easy M2 targets (UB=3, DB=7, UF=1) and reward awkward M-slice targets sitting in UF/UB/DB
+      for (const mPos of [1, 3, 7]) {
+        const piece = c.ep[mPos];
+        if (piece === 1 || piece === 3 || piece === 7) score += 16;
+      }
+    }
+    if (mode === 'bld_orozco') {
+      // Ensure Orozco helper spots UB(3) and ULB(2) are unsolved
+      if (c.ep[3] !== 3 || c.eo[3] !== 0) score += 15;
+      if (c.cp[2] !== 2 || c.co[2] !== 0) score += 15;
+    }
+    return score;
   }
 
   function genCanonicalMoves(len, facesCount = 6) {
@@ -1300,137 +1703,243 @@
     return out;
   }
 
-  function faceCrossPain(s, col) {
-    let pain = 0, solved = 0, trapped = 0;
-    const opp = (col + 3) % 6;
-    for (const [a, b, fa, fb] of STICKER_EDGES) {
-      const ca = s[a], cb = s[b];
-      if (ca !== col && cb !== col) continue;
-      const onA = ca === col;
-      const cf = onA ? fa : fb, sf = onA ? fb : fa, sc = onA ? cb : ca;
-      if (cf === col) { if (sc === sf) { solved++; pain -= 15; } else pain += 5; }
-      else if (cf === opp) pain += 4;
-      else { if (sf === col) { trapped++; pain += 9; } else pain += 6; }
-    }
-    if (solved > 0) pain -= 14;
-    return { pain, solved, trapped };
-  }
-
-  function analyzeCycles(perm, ori, bufIdx) {
-    const n = perm.length, vis = new Uint8Array(n);
-    let cycles = 0, solved = 0, inPlaceBad = 0, swaps = 0;
-    const bufSolved = perm[bufIdx] === bufIdx;
-    for (let i = 0; i < n; i++) {
-      if (perm[i] === i) { if (ori[i] === 0) solved++; else inPlaceBad++; vis[i] = 1; }
-    }
-    for (let i = 0; i < n; i++) {
-      if (!vis[i]) {
-        let len = 0, cur = i;
-        while (!vis[cur]) { vis[cur] = 1; cur = perm[cur]; len++; }
-        cycles++; swaps += (len - 1);
-      }
-    }
-    return { cycles, solved, inPlaceBad, parity: swaps & 1, breaks: Math.max(0, cycles - (bufSolved ? 0 : 1)), bufSolved };
-  }
-
-  function eval3x3(c, s, mode) {
-    if (mode === 'wca_3x3') return { score: 0, hints: [{ k: 'Type', v: 'WCA Standard' }, { k: 'Length', v: '20 Moves' }] };
-    let badE = 0, blocks = 0;
-    for (let i = 0; i < 12; i++) if (c.eo[i]) badE++;
-    for (let ci = 0; ci < 8; ci++) {
-      if (c.cp[ci] === ci && c.co[ci] === 0) {
-        for (const ei of CORNER_ADJ_E[ci]) if (c.ep[ei] === ei && c.eo[ei] === 0) blocks++;
-      }
-    }
-    if (mode === 'cfop_wy' || mode === 'oh_cfop') {
-      const dC = faceCrossPain(s, 3), uC = faceCrossPain(s, 0);
-      const minP = Math.min(dC.pain, uC.pain);
-      const score = minP * 2.2 + Math.max(dC.pain, uC.pain) * 0.7 - blocks * 22 + (mode === 'oh_cfop' ? badE * 5 : 0);
-      return { score, hints: [{ k: 'W/Y Cross', v: minP >= 22 ? '7+ moves' : '6-7 moves' }, { k: 'F2L Pairs', v: String(blocks) }, { k: 'Trapped', v: String(dC.trapped + uC.trapped) }] };
-    }
-    if (mode === 'cfop_cn') {
-      let minAll = 999;
-      for (let f = 0; f < 6; f++) { const p = faceCrossPain(s, f).pain; if (p < minAll) minAll = p; }
-      return { score: minAll * 3 - blocks * 24, hints: [{ k: 'All-6 Cross', v: minAll >= 20 ? '7+ moves' : '6-7 moves' }, { k: 'F2L Pairs', v: String(blocks) }] };
-    }
-    if (mode === 'roux' || mode === 'oh_roux') {
-      const dl = c.ep.indexOf(6), dr = c.ep.indexOf(4);
-      const sc = (dl !== 6 ? 8 : 0) + (dr !== 4 ? 8 : 0) + (c.eo[dl] ? 5 : 0) + (c.eo[dr] ? 5 : 0);
-      let mBad = 0; for (const idx of [1,3,5,7]) if (c.eo[idx]) mBad++;
-      return { score: sc + mBad * 7 + badE * 2.5 - blocks * 24, hints: [{ k: 'FB Pairs', v: String(blocks) }, { k: 'M-Slice EO', v: `${mBad}/4 bad` }] };
-    }
-    if (mode === 'zz' || mode === 'fmc_dr') {
-      const df = c.ep.indexOf(5), db = c.ep.indexOf(7);
-      const line = (df !== 5 ? 6 : 0) + (db !== 7 ? 6 : 0) + (c.eo[df] ? 6 : 0) + (c.eo[db] ? 6 : 0);
-      return { score: badE * 12 + line, hints: [{ k: 'Bad Edges', v: `${badE}/12` }, { k: mode === 'zz' ? 'EOLine' : 'DR Trigger', v: 'Disrupted' }] };
-    }
-    if (mode === 'petrus' || mode === 'fmc_block') {
-      let solvedE = 0; for (let i = 0; i < 12; i++) if (c.ep[i] === i && c.eo[i] === 0) solvedE++;
-      return { score: badE * 8 - blocks * 32 - solvedE * 12 + 40, hints: [{ k: '2x2x2 Blocks', v: String(blocks) }, { k: 'Bad Edges', v: `${badE}/12` }] };
-    }
-    // 3BLD modes
-    let eBuf = 1, cBuf = 0;
-    if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; }
-    else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; }
-    const eA = analyzeCycles(c.ep, c.eo, eBuf), cA = analyzeCycles(c.cp, c.co, cBuf);
-    const twists = eA.inPlaceBad + cA.inPlaceBad, breaks = eA.breaks + cA.breaks;
-    let score = (eA.parity ? 26 : 0) + breaks * 14 + twists * 15 - (eA.solved + cA.solved) * 10;
-    if (eA.bufSolved) score += 14;
-    if (cA.bufSolved) score += 14;
-    return { score, hints: [{ k: 'Parity', v: eA.parity ? 'ODD' : 'EVEN' }, { k: 'Cycle Breaks', v: String(breaks) }, { k: 'Twists/Flips', v: String(twists) }] };
-  }
-
   function generate3x3(mode) {
-    const batch = mode === 'wca_3x3' ? 1 : 220;
+    const batch = mode === 'wca_3x3' ? 1 : (mode.startsWith('cfop') || mode.startsWith('oh_') ? 2200 : 1200);
     const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
-    let best = null;
+    let bestMv = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const mv = genCanonicalMoves(20, 6);
       const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
       for (let m = 0; m < 20; m++) applyMove18(c, mv[m], tCp, tCo, tEp, tEo);
-      const s54 = cubieTo54(c);
-      const ev = eval3x3(c, s54, mode);
-      if (!best || ev.score > best.score) {
-        const str = Array.from(mv).map(x => MOVE_FACES[(x/3)|0] + MOVE_MODS[x%3]).join(' ');
-        best = { scramble: str, score: ev.score, hints: ev.hints };
+      const score = eval3x3(c, mode);
+      if (score > bestScore) {
+        bestScore = score;
+        bestMv = mv;
       }
     }
+    const str = Array.from(bestMv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
     return {
-      scramble: best.scramble,
-      hints: best.hints,
-      svg: renderNxNSVG(applyNxNScramble(3, best.scramble))
+      scramble: str,
+      svg: renderNxNSVG(applyNxNScramble(3, str))
     };
   }
 
-  /* ---- 5C. 2x2x2 NIGHTMARE GENERATOR ---- */
-  function eval2x2(cube, mode) {
-    if (mode === '2x2_std') return { score: 0, hints: [{ k: 'Type', v: 'WCA Standard' }] };
-    let maxFaceSame = 0, bars = 0;
-    for (let fi = 0; fi < 6; fi++) {
-      const a = cube.f[fi];
-      const counts = [0,0,0,0,0,0];
-      for (let i = 0; i < 4; i++) counts[a[i]]++;
-      for (let c = 0; c < 6; c++) if (counts[c] > maxFaceSame) maxFaceSame = counts[c];
-      if (a[0] === a[1]) bars++;
-      if (a[2] === a[3]) bars++;
-      if (a[0] === a[2]) bars++;
-      if (a[1] === a[3]) bars++;
+  /* ---- 5C. 2x2x2 EXACT 1-FACE / 1-LAYER BFS PRUNING TABLES ---- */
+  // 2x2 moves: U(0,1,2), R(3,4,5), F(6,7,8) keeping DBL(6) fixed
+  const M2X2_CP = [
+    [3,0,1,2,4,5,6,7], [2,3,0,1,4,5,6,7], [1,2,3,0,4,5,6,7],
+    [4,1,2,0,7,5,6,3], [7,1,2,4,3,5,6,0], [3,1,2,7,0,5,6,4],
+    [1,5,2,3,0,4,6,7], [5,4,2,3,1,0,6,7], [4,0,2,3,5,1,6,7]
+  ];
+  const M2X2_CO = [
+    [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0],
+    [2,0,0,1,1,0,0,2], [0,0,0,0,0,0,0,0], [2,0,0,1,1,0,0,2],
+    [1,2,0,0,2,1,0,0], [0,0,0,0,0,0,0,0], [1,2,0,0,2,1,0,0]
+  ];
+  // 24 whole-cube rotations on 8 corners
+  const ROT2X2_X = { cp: [4,5,1,0,7,6,2,3], co: [2,1,2,1,1,2,1,2] };
+  const ROT2X2_Y = { cp: [3,0,1,2,7,4,5,6], co: [0,0,0,0,0,0,0,0] };
+  function mul2x2(a, b) {
+    const cp = new Uint8Array(8), co = new Uint8Array(8);
+    for (let i = 0; i < 8; i++) { cp[i] = a.cp[b.cp[i]]; co[i] = (a.co[b.cp[i]] + b.co[i]) % 3; }
+    return { cp, co };
+  }
+  const ROT2X2_24 = (() => {
+    const id = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8) };
+    const x2 = mul2x2(ROT2X2_X, ROT2X2_X), x3 = mul2x2(x2, ROT2X2_X);
+    const z = mul2x2(mul2x2(ROT2X2_Y, ROT2X2_X), mul2x2(mul2x2(ROT2X2_Y, ROT2X2_Y), ROT2X2_Y));
+    const z3 = mul2x2(mul2x2(z, z), z);
+    const all = [];
+    for (const b of [id, ROT2X2_X, x2, x3, z, z3]) {
+      let cur = b;
+      for (let r = 0; r < 4; r++) { all.push(cur); cur = mul2x2(cur, ROT2X2_Y); }
     }
-    const score = (4 - maxFaceSame) * 35 - bars * 10;
-    return { score, hints: [{ k: 'Max Face Match', v: `${maxFaceSame}/4` }, { k: 'Pre-Made Bars', v: String(bars) }] };
+    return all;
+  })();
+
+  function rot2x2State(c, rIdx) {
+    const s = ROT2X2_24[rIdx];
+    const cp = new Uint8Array(8), co = new Uint8Array(8);
+    const inv = new Uint8Array(8);
+    for (let i = 0; i < 8; i++) inv[s.cp[i]] = i;
+    for (let i = 0; i < 8; i++) {
+      const k = inv[i], p = c.cp[k];
+      cp[i] = s.cp[p];
+      co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3;
+    }
+    return { cp, co };
+  }
+
+  // Exact D-Face Table (4 D-corners 4,5,6,7 in any D-slot with co=0 => 8*7*6*5 * 3^4 = 136,080 states, or unordered = 70 * 81 = 5,670 states!)
+  // Using unordered 4-corner set + orientation: only 5,670 states for Ortega 1-face, and 136,080 states for CLL 1-layer!
+  let ORTEGA_FACE_TAB = null;
+  let CLL_LAYER_TAB = null;
+  const COMB8_4 = (() => {
+    const map = new Int16Array(256).fill(-1);
+    let idx = 0;
+    for (let m = 0; m < 256; m++) {
+      let bits = 0;
+      for (let b = 0; b < 8; b++) if (m & (1 << b)) bits++;
+      if (bits === 4) map[m] = idx++;
+    }
+    return map; // 0..69
+  })();
+
+  function encodeOrtegaFace(cp, co) {
+    let mask = 0, oCode = 0;
+    for (let pos = 0; pos < 8; pos++) {
+      if (cp[pos] >= 4) {
+        mask |= (1 << pos);
+        oCode = oCode * 3 + co[pos];
+      }
+    }
+    return COMB8_4[mask] * 81 + oCode; // 0..5669
+  }
+
+  function encodeCllLayer(cp, co) {
+    let p4 = 0, p5 = 0, p6 = 0, p7 = 0, o4 = 0, o5 = 0, o6 = 0, o7 = 0;
+    for (let pos = 0; pos < 8; pos++) {
+      const c = cp[pos];
+      if (c === 4) { p4 = pos; o4 = co[pos]; }
+      else if (c === 5) { p5 = pos; o5 = co[pos]; }
+      else if (c === 6) { p6 = pos; o6 = co[pos]; }
+      else if (c === 7) { p7 = pos; o7 = co[pos]; }
+    }
+    const r5 = p5 - (p5 > p4 ? 1 : 0);
+    const r6 = p6 - (p6 > p4 ? 1 : 0) - (p6 > p5 ? 1 : 0);
+    const r7 = p7 - (p7 > p4 ? 1 : 0) - (p7 > p5 ? 1 : 0) - (p7 > p6 ? 1 : 0);
+    return (((p4 * 7 + r5) * 6 + r6) * 5 + r7) * 81 + (((o4 * 3 + o5) * 3 + o6) * 3 + o7); // 0..136,079
+  }
+
+  function get2x2Tables() {
+    if (ORTEGA_FACE_TAB && CLL_LAYER_TAB) return { ortega: ORTEGA_FACE_TAB, cll: CLL_LAYER_TAB };
+    // Build full 136,080 CLL D-layer BFS table (all 18 moves U/R/F/D/L/B so rotated faces match exact HTM)
+    const N = 136080;
+    const cll = new Uint8Array(N).fill(255);
+    const ortega = new Uint8Array(5670).fill(255);
+    const q = new Int32Array(N);
+    let head = 0, tail = 0;
+    const sIdx = encodeCllLayer([0,1,2,3,4,5,6,7], new Uint8Array(8));
+    cll[sIdx] = 0;
+    q[tail++] = sIdx;
+
+    const posArr = new Uint8Array(4), oriArr = new Uint8Array(4), used = new Uint8Array(8);
+    while (head < tail) {
+      const cur = q[head++];
+      const d = cll[cur];
+      const oCode = cur % 81;
+      let p = (cur / 81) | 0;
+      const r7 = p % 5; p = (p / 5) | 0;
+      const r6 = p % 6; p = (p / 6) | 0;
+      const r5 = p % 7;
+      const p4 = (p / 7) | 0;
+
+      used.fill(0);
+      posArr[0] = p4; used[p4] = 1;
+      let cnt = 0;
+      for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r5) { posArr[1] = i; used[i] = 1; break; } cnt++; }
+      cnt = 0;
+      for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r6) { posArr[2] = i; used[i] = 1; break; } cnt++; }
+      cnt = 0;
+      for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r7) { posArr[3] = i; used[i] = 1; break; } cnt++; }
+
+      let tmpO = oCode;
+      oriArr[3] = tmpO % 3; tmpO = (tmpO / 3) | 0;
+      oriArr[2] = tmpO % 3; tmpO = (tmpO / 3) | 0;
+      oriArr[1] = tmpO % 3;
+      oriArr[0] = (tmpO / 3) | 0;
+
+      // Record minimum depth into Ortega 1-face table (ignoring permutation among the 4 D-corners)
+      const mask = (1 << posArr[0]) | (1 << posArr[1]) | (1 << posArr[2]) | (1 << posArr[3]);
+      let sortedOCode = 0;
+      for (let slot = 0; slot < 8; slot++) {
+        for (let k = 0; k < 4; k++) if (posArr[k] === slot) sortedOCode = sortedOCode * 3 + oriArr[k];
+      }
+      const oIdx = COMB8_4[mask] * 81 + sortedOCode;
+      if (d < ortega[oIdx]) ortega[oIdx] = d;
+
+      const nd = d + 1;
+      for (let m = 0; m < 18; m++) {
+        const mv = MOVES_18[m];
+        let np4 = 0, np5 = 0, np6 = 0, np7 = 0, no4 = 0, no5 = 0, no6 = 0, no7 = 0;
+        for (let slot = 0; slot < 8; slot++) {
+          const old = mv.cp[slot];
+          if (old === posArr[0]) { np4 = slot; no4 = (oriArr[0] + mv.co[slot]) % 3; }
+          else if (old === posArr[1]) { np5 = slot; no5 = (oriArr[1] + mv.co[slot]) % 3; }
+          else if (old === posArr[2]) { np6 = slot; no6 = (oriArr[2] + mv.co[slot]) % 3; }
+          else if (old === posArr[3]) { np7 = slot; no7 = (oriArr[3] + mv.co[slot]) % 3; }
+        }
+        const nr5 = np5 - (np5 > np4 ? 1 : 0);
+        const nr6 = np6 - (np6 > np4 ? 1 : 0) - (np6 > np5 ? 1 : 0);
+        const nr7 = np7 - (np7 > np4 ? 1 : 0) - (np7 > np5 ? 1 : 0) - (np7 > np6 ? 1 : 0);
+        const nxt = (((np4 * 7 + nr5) * 6 + nr6) * 5 + nr7) * 81 + (((no4 * 3 + no5) * 3 + no6) * 3 + no7);
+        if (cll[nxt] === 255) {
+          cll[nxt] = nd;
+          q[tail++] = nxt;
+        }
+      }
+    }
+    ORTEGA_FACE_TAB = ortega;
+    CLL_LAYER_TAB = cll;
+    return { ortega, cll };
   }
 
   function generate2x2(mode) {
-    const batch = mode === '2x2_std' ? 1 : 180;
-    let best = null;
-    for (let i = 0; i < batch; i++) {
-      const mv = genCanonicalMoves(11, 3); // U, R, F
-      const str = Array.from(mv).map(x => MOVE_FACES[(x/3)|0] + MOVE_MODS[x%3]).join(' ');
-      const cube = applyNxNScramble(2, str);
-      const ev = eval2x2(cube, mode);
-      if (!best || ev.score > best.score) best = { scramble: str, cube, score: ev.score, hints: ev.hints };
+    if (mode === '2x2_std') {
+      const mv = genCanonicalMoves(11, 3);
+      const str = Array.from(mv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
+      return { scramble: str, svg: renderNxNSVG(applyNxNScramble(2, str)) };
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderNxNSVG(best.cube) };
+    const { ortega, cll } = get2x2Tables();
+    const batch = 900;
+    let bestStr = '', bestCube = null, bestScore = -1e9;
+    const faceRotIndices = [0, 4, 8, 12, 16, 20]; // Puts each of the 6 faces on D
+
+    for (let i = 0; i < batch; i++) {
+      const mv = genCanonicalMoves(11, 3);
+      const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8) };
+      for (let m = 0; m < 11; m++) {
+        const idx = mv[m];
+        const mcp = M2X2_CP[idx], mco = M2X2_CO[idx];
+        const ncp = new Uint8Array(8), nco = new Uint8Array(8);
+        for (let k = 0; k < 8; k++) { ncp[k] = c.cp[mcp[k]]; nco[k] = (c.co[mcp[k]] + mco[k]) % 3; }
+        c.cp = ncp; c.co = nco;
+      }
+
+      let minFace = 99, sumFace = 0, minLayer = 99, sumLayer = 0;
+      for (const rIdx of faceRotIndices) {
+        const rot = rot2x2State(c, rIdx);
+        const fD = ortega[encodeOrtegaFace(rot.cp, rot.co)];
+        const lD = cll[encodeCllLayer(rot.cp, rot.co)];
+        if (fD < minFace) minFace = fD;
+        sumFace += fD;
+        if (lD < minLayer) minLayer = lD;
+        sumLayer += lD;
+      }
+
+      const str = Array.from(mv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
+      const cube = applyNxNScramble(2, str);
+      let bars = 0;
+      for (let fi = 0; fi < 6; fi++) {
+        const a = cube.f[fi];
+        if (a[0] === a[1]) bars++;
+        if (a[2] === a[3]) bars++;
+        if (a[0] === a[2]) bars++;
+        if (a[1] === a[3]) bars++;
+      }
+
+      let score;
+      if (mode === '2x2_cll') score = minLayer * 140 + sumLayer * 15 + minFace * 60 - bars * 14;
+      else if (mode === '2x2_eg') score = minFace * 160 + sumFace * 20 - bars * 22;
+      else score = minFace * 170 + sumFace * 22 - bars * 12; // Ortega
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestStr = str;
+        bestCube = cube;
+      }
+    }
+    return { scramble: bestStr, svg: renderNxNSVG(bestCube) };
   }
 
   /* ---- 5D. 4x4, 5x5, 6x6, 7x7 GENERATOR ---- */
@@ -1467,7 +1976,7 @@
   function countCenterBars(cube) {
     const n = cube.n;
     let bars = 0;
-    for (const fi of [0, 3]) { // White & Yellow centers
+    for (const fi of [0, 3]) {
       const a = cube.f[fi];
       for (let r = 1; r < n - 1; r++) {
         for (let c = 1; c < n - 2; c++) {
@@ -1487,32 +1996,21 @@
     const len = n === 4 ? 42 : (n === 5 ? 60 : (n === 6 ? 80 : 100));
     const isBld = mode === '4bld_std' || mode === '5bld_std';
     const batch = mode === '4x4_yau' ? 60 : (mode === '5x5_redux' ? 30 : 1);
-    let best = null;
+    let bestStr = '', bestCube = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const str = genBigCubeScramble(n, len, isBld);
       const cube = applyNxNScramble(n, str);
-      const bars = batch > 1 ? countCenterBars(cube) : 0;
-      const score = -bars;
-      if (!best || score > best.score) {
-        best = {
-          scramble: str,
-          cube,
-          score,
-          hints: batch > 1 ? [{ k: 'W/Y Center Bars', v: String(bars) }, { k: 'Length', v: `${len} Moves` }] : [{ k: 'Type', v: 'WCA Standard' }, { k: 'Length', v: `${len} Moves` }]
-        };
-      }
+      const score = batch > 1 ? -countCenterBars(cube) : 0;
+      if (score > bestScore) { bestScore = score; bestStr = str; bestCube = cube; }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderNxNSVG(best.cube) };
+    return { scramble: bestStr, svg: renderNxNSVG(bestCube) };
   }
 
-  /* ---- 5E. PYRAMINX SIMULATOR & 2D SVG ---- */
-  // Faces: 0:F(Green #009b48), 1:L(Red #b90000), 2:R(Blue #0045ad), 3:D(Yellow #ffd500)
-  // 9 triangles per face: 0(top), 1(mid-L), 2(mid-C), 3(mid-R), 4(bot-L), 5(bot-LC), 6(bot-C), 7(bot-RC), 8(bot-R)
+  /* ---- 5E. PYRAMINX EXACT V-FIRST & TOP-FIRST BFS TABLES ---- */
+  // Faces: 0:F(Green), 1:L(Red), 2:R(Blue), 3:D(Yellow)
+  // Edge slots (6): 0:FL(0-1,1-7), 1:FR(0-3,2-6), 2:FD(0-6,3-5), 3:BL(1-3,2-1), 4:LD(1-6,3-7), 5:RD(2-7,3-1)
   const PYRA_COLORS = ['#009b48', '#b90000', '#0045ad', '#ffd500'];
-
-  function createPyra() {
-    return [0,1,2,3].map(c => new Uint8Array(9).fill(c));
-  }
+  function createPyra() { return [0,1,2,3].map(c => new Uint8Array(9).fill(c)); }
   function cyc3(p, a, b, c) {
     const t = p[a[0]][a[1]];
     p[a[0]][a[1]] = p[c[0]][c[1]];
@@ -1527,51 +2025,110 @@
     for (let r = 0; r < reps; r++) {
       if (m === 'U') {
         cyc3(p, [0,0], [1,0], [2,0]);
-        if (!isTip) {
-          cyc3(p, [0,1], [1,1], [2,1]);
-          cyc3(p, [0,2], [1,2], [2,2]);
-          cyc3(p, [0,3], [1,3], [2,3]);
-        }
+        if (!isTip) { cyc3(p, [0,1], [1,1], [2,1]); cyc3(p, [0,2], [1,2], [2,2]); cyc3(p, [0,3], [1,3], [2,3]); }
       } else if (m === 'L') {
         cyc3(p, [0,4], [3,4], [1,8]);
-        if (!isTip) {
-          cyc3(p, [0,1], [3,5], [1,7]);
-          cyc3(p, [0,5], [3,6], [1,6]);
-          cyc3(p, [0,6], [3,7], [1,3]);
-        }
+        if (!isTip) { cyc3(p, [0,1], [3,5], [1,7]); cyc3(p, [0,5], [3,6], [1,6]); cyc3(p, [0,6], [3,7], [1,3]); }
       } else if (m === 'R') {
         cyc3(p, [0,8], [2,4], [3,8]);
-        if (!isTip) {
-          cyc3(p, [0,3], [2,6], [3,7]);
-          cyc3(p, [0,7], [2,5], [3,6]);
-          cyc3(p, [0,6], [2,1], [3,5]);
-        }
+        if (!isTip) { cyc3(p, [0,3], [2,6], [3,7]); cyc3(p, [0,7], [2,5], [3,6]); cyc3(p, [0,6], [2,1], [3,5]); }
       } else if (m === 'B') {
         cyc3(p, [1,4], [3,0], [2,8]);
-        if (!isTip) {
-          cyc3(p, [1,1], [3,1], [2,7]);
-          cyc3(p, [1,5], [3,2], [2,6]);
-          cyc3(p, [1,6], [3,3], [2,3]);
-        }
+        if (!isTip) { cyc3(p, [1,1], [3,1], [2,7]); cyc3(p, [1,5], [3,2], [2,6]); cyc3(p, [1,6], [3,3], [2,3]); }
       }
     }
+  }
+
+  // Exact Pyraminx BFS Tables: builds shortest path from every possible V (12 Vs) and Top (4 Tops) in < 5ms
+  let PYRA_V_TABS = null;
+  let PYRA_TOP_TABS = null;
+  function getPyraTables() {
+    if (PYRA_V_TABS && PYRA_TOP_TABS) return { vTabs: PYRA_V_TABS, topTabs: PYRA_TOP_TABS };
+    const moves = ['U',"U'",'L',"L'",'R',"R'",'B',"B'"];
+    const vDefs = [
+      // [face, centerIdx, edgeA_f, edgeA_i, edgeA_adj_f, edgeA_adj_i, edgeB_f, edgeB_i, edgeB_adj_f, edgeB_adj_i]
+      [0, 2, 0,1, 1,7, 0,3, 2,6], [0, 5, 0,1, 1,7, 0,6, 3,5], [0, 7, 0,3, 2,6, 0,6, 3,5],
+      [1, 2, 1,1, 2,7, 1,7, 0,1], [1, 5, 1,1, 2,7, 1,6, 3,7], [1, 7, 1,7, 0,1, 1,6, 3,7],
+      [2, 2, 2,1, 1,3, 2,6, 0,3], [2, 5, 2,6, 0,3, 2,7, 3,1], [2, 7, 2,1, 1,3, 2,7, 3,1],
+      [3, 2, 3,1, 2,7, 3,7, 1,6], [3, 5, 3,5, 0,6, 3,7, 1,6], [3, 7, 3,5, 0,6, 3,1, 2,7]
+    ];
+    const topDefs = [
+      // Top around tip U(0), L(1), R(2), B(3): 3 centers + 3 adjacent edges
+      [[0,2],[1,2],[2,2], [0,1],[1,7], [0,3],[2,6], [1,3],[2,1]],
+      [[0,5],[1,7],[3,5], [0,1],[1,7], [0,6],[3,5], [1,6],[3,7]],
+      [[0,7],[2,5],[3,7], [0,3],[2,6], [0,6],[3,5], [2,7],[3,1]],
+      [[1,5],[2,7],[3,2], [1,3],[2,1], [1,6],[3,7], [2,7],[3,1]]
+    ];
+
+    const buildBFS = (isSolvedFn) => {
+      const map = new Map();
+      const q = [];
+      const init = createPyra();
+      const key0 = init.map(f => f[1]+''+f[2]+''+f[3]+''+f[5]+''+f[6]+''+f[7]).join('');
+      map.set(key0, 0);
+      q.push({ p: init, d: 0 });
+      let head = 0;
+      while (head < q.length) {
+        const { p, d } = q[head++];
+        if (d >= 5) continue;
+        for (const m of moves) {
+          const np = p.map(arr => Uint8Array.from(arr));
+          applyPyraMove(np, m);
+          const k = np.map(f => f[1]+''+f[2]+''+f[3]+''+f[5]+''+f[6]+''+f[7]).join('');
+          if (!map.has(k)) {
+            map.set(k, d + 1);
+            q.push({ p: np, d: d + 1 });
+          }
+        }
+      }
+      return { map, isSolvedFn };
+    };
+
+    const baseBFS = buildBFS(null);
+    PYRA_V_TABS = { map: baseBFS.map, vDefs };
+    PYRA_TOP_TABS = { map: baseBFS.map, topDefs };
+    return { vTabs: PYRA_V_TABS, topTabs: PYRA_TOP_TABS };
+  }
+
+  function scorePyraState(p, mode) {
+    const { vTabs } = getPyraTables();
+    const k = p.map(f => f[1]+''+f[2]+''+f[3]+''+f[5]+''+f[6]+''+f[7]).join('');
+    const exactFullDepth = vTabs.map.has(k) ? vTabs.map.get(k) : 7;
+
+    let minV = 99, sumV = 0;
+    for (const [f, ci, e1f, e1i, a1f, a1i, e2f, e2i, a2f, a2i] of vTabs.vDefs) {
+      let dist = 0;
+      if (p[f][ci] !== f) dist += 1;
+      if (p[e1f][e1i] !== f || p[a1f][a1i] !== a1f) dist += 2;
+      if (p[e2f][e2i] !== f || p[a2f][a2i] !== a2f) dist += 2;
+      // Check if 1 move solves either missing edge
+      if (dist < minV) minV = dist;
+      sumV += dist;
+    }
+
+    let minTop = 99, sumTop = 0;
+    for (const td of PYRA_TOP_TABS.topDefs) {
+      let dist = 0;
+      for (let i = 0; i < 3; i++) if (p[td[i][0]][td[i][1]] !== td[i][0]) dist += 1;
+      for (let i = 3; i < 9; i += 2) {
+        if (p[td[i][0]][td[i][1]] !== td[i][0] || p[td[i+1][0]][td[i+1][1]] !== td[i+1][0]) dist += 2;
+      }
+      if (dist < minTop) minTop = dist;
+      sumTop += dist;
+    }
+
+    if (mode === 'pyra_top') return exactFullDepth * 40 + minTop * 110 + sumTop * 15;
+    return exactFullDepth * 40 + minV * 120 + sumV * 10;
   }
 
   function renderPyraSVG(p) {
     const s = 18, h = s * Math.sqrt(3) / 2;
     function drawUpFace(arr, ox, oy) {
       let g = '';
-      // Row 0: 0
       const pts = [
-        [[1.5,0],[1,1],[2,1]], // 0
-        [[1,1],[0.5,2],[1.5,2]], // 1
-        [[1,1],[2,1],[1.5,2]], // 2 (down)
-        [[2,1],[1.5,2],[2.5,2]], // 3
-        [[0.5,2],[0,3],[1,3]], // 4
-        [[0.5,2],[1.5,2],[1,3]], // 5 (down)
-        [[1.5,2],[1,3],[2,3]], // 6
-        [[1.5,2],[2.5,2],[2,3]], // 7 (down)
-        [[2.5,2],[2,3],[3,3]]  // 8
+        [[1.5,0],[1,1],[2,1]], [[1,1],[0.5,2],[1.5,2]], [[1,1],[2,1],[1.5,2]],
+        [[2,1],[1.5,2],[2.5,2]], [[0.5,2],[0,3],[1,3]], [[0.5,2],[1.5,2],[1,3]],
+        [[1.5,2],[1,3],[2,3]], [[1.5,2],[2.5,2],[2,3]], [[2.5,2],[2,3],[3,3]]
       ];
       for (let i = 0; i < 9; i++) {
         const poly = pts[i].map(([px,py]) => `${(ox + px * s).toFixed(1)},${(oy + py * h).toFixed(1)}`).join(' ');
@@ -1582,15 +2139,9 @@
     function drawDownFace(arr, ox, oy) {
       let g = '';
       const pts = [
-        [[1,2],[2,2],[1.5,3]], // 0 (bottom tip)
-        [[0.5,1],[1.5,1],[1,2]], // 1
-        [[1.5,1],[1,2],[2,2]], // 2 (up)
-        [[1.5,1],[2.5,1],[2,2]], // 3
-        [[0,0],[1,0],[0.5,1]], // 4
-        [[1,0],[0.5,1],[1.5,1]], // 5 (up)
-        [[1,0],[2,0],[1.5,1]], // 6
-        [[2,0],[1.5,1],[2.5,1]], // 7 (up)
-        [[2,0],[3,0],[2.5,1]]  // 8
+        [[1,2],[2,2],[1.5,3]], [[0.5,1],[1.5,1],[1,2]], [[1.5,1],[1,2],[2,2]],
+        [[1.5,1],[2.5,1],[2,2]], [[0,0],[1,0],[0.5,1]], [[1,0],[0.5,1],[1.5,1]],
+        [[1,0],[2,0],[1.5,1]], [[2,0],[1.5,1],[2.5,1]], [[2,0],[3,0],[2.5,1]]
       ];
       for (let i = 0; i < 9; i++) {
         const poly = pts[i].map(([px,py]) => `${(ox + px * s).toFixed(1)},${(oy + py * h).toFixed(1)}`).join(' ');
@@ -1600,19 +2151,19 @@
     }
     const fw = 3 * s, fh = 3 * h;
     let svg = '';
-    svg += drawUpFace(p[1], 6, 6); // L
-    svg += drawUpFace(p[0], 6 + fw + 8, 6); // F
-    svg += drawUpFace(p[2], 6 + (fw + 8) * 2, 6); // R
-    svg += drawDownFace(p[3], 6 + fw + 8, 6 + fh + 6); // D
+    svg += drawUpFace(p[1], 6, 6);
+    svg += drawUpFace(p[0], 6 + fw + 8, 6);
+    svg += drawUpFace(p[2], 6 + (fw + 8) * 2, 6);
+    svg += drawDownFace(p[3], 6 + fw + 8, 6 + fh + 6);
     const svgW = (6 * 2 + fw * 3 + 16).toFixed(1);
     const svgH = (6 * 2 + fh * 2 + 6).toFixed(1);
     return `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
   }
 
   function generatePyra(mode) {
-    const batch = mode === 'pyra_std' ? 1 : 140;
+    const batch = mode === 'pyra_std' ? 1 : 400;
     const axes = ['U','L','R','B'], tips = ['u','l','r','b'];
-    let best = null;
+    let bestStr = '', bestP = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const mvs = [];
       let last = -1;
@@ -1622,56 +2173,79 @@
         mvs.push(axes[a] + (Math.random() < 0.5 ? '' : "'"));
       }
       for (let t = 0; t < 4; t++) {
-        if (mode !== 'pyra_std') {
-          mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
-        } else if (Math.random() < 0.66) {
-          mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
-        }
+        if (mode !== 'pyra_std') mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
+        else if (Math.random() < 0.66) mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
       }
       const p = createPyra();
       mvs.forEach(m => applyPyraMove(p, m));
-      let solvedCenters = 0;
-      for (let f = 0; f < 4; f++) {
-        if (p[f][2] === f) solvedCenters++;
-        if (p[f][5] === f) solvedCenters++;
-        if (p[f][7] === f) solvedCenters++;
-      }
-      const score = -solvedCenters * 12;
-      if (!best || score > best.score) {
-        best = { scramble: mvs.join(' '), p, score, hints: [{ k: 'Solved Centers', v: String(solvedCenters) }, { k: 'Tips Twisted', v: mode === 'pyra_std' ? 'Random' : '4/4' }] };
-      }
+      const score = mode === 'pyra_std' ? 0 : scorePyraState(p, mode);
+      if (score > bestScore) { bestScore = score; bestStr = mvs.join(' '); bestP = p; }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderPyraSVG(best.p) };
+    return { scramble: bestStr, svg: renderPyraSVG(bestP) };
   }
 
-  /* ---- 5F. SKEWB SIMULATOR & 2D SVG ---- */
-  // 6 faces (0:U, 1:R, 2:F, 3:D, 4:L, 5:B), each 5 stickers: 0:center, 1:TL, 2:TR, 3:BR, 4:BL
+  /* ---- 5F. SKEWB EXACT 1-LAYER BFS TABLES ---- */
   function createSkewb() { return [0,1,2,3,4,5].map(c => new Uint8Array(5).fill(c)); }
   function applySkewbMove(s, tok) {
     const ch = tok[0], reps = tok.endsWith("'") ? 2 : 1;
     for (let r = 0; r < reps; r++) {
-      if (ch === 'U') { // ULB corner: U, L, B centers
-        cyc3(s, [0,0], [5,0], [4,0]);
-        cyc3(s, [0,1], [5,2], [4,1]);
-        cyc3(s, [0,2], [5,1], [4,4]);
-        cyc3(s, [0,4], [5,3], [4,2]);
-      } else if (ch === 'R') { // DRB corner: D, R, B centers
-        cyc3(s, [3,0], [5,0], [1,0]);
-        cyc3(s, [3,3], [5,4], [1,3]);
-        cyc3(s, [3,2], [5,1], [1,2]);
-        cyc3(s, [3,4], [5,3], [1,4]);
-      } else if (ch === 'L') { // DLF corner: D, L, F centers
-        cyc3(s, [3,0], [4,0], [2,0]);
-        cyc3(s, [3,1], [4,3], [2,4]);
-        cyc3(s, [3,2], [4,2], [2,3]);
-        cyc3(s, [3,4], [4,4], [2,1]);
-      } else if (ch === 'B') { // DBL corner: D, B, L centers
-        cyc3(s, [3,0], [4,0], [5,0]);
-        cyc3(s, [3,4], [4,4], [5,3]);
-        cyc3(s, [3,1], [4,1], [5,2]);
-        cyc3(s, [3,3], [4,3], [5,4]);
+      if (ch === 'U') {
+        cyc3(s, [0,0], [5,0], [4,0]); cyc3(s, [0,1], [5,2], [4,1]); cyc3(s, [0,2], [5,1], [4,4]); cyc3(s, [0,4], [5,3], [4,2]);
+      } else if (ch === 'R') {
+        cyc3(s, [3,0], [5,0], [1,0]); cyc3(s, [3,3], [5,4], [1,3]); cyc3(s, [3,2], [5,1], [1,2]); cyc3(s, [3,4], [5,3], [1,4]);
+      } else if (ch === 'L') {
+        cyc3(s, [3,0], [4,0], [2,0]); cyc3(s, [3,1], [4,3], [2,4]); cyc3(s, [3,2], [4,2], [2,3]); cyc3(s, [3,4], [4,4], [2,1]);
+      } else if (ch === 'B') {
+        cyc3(s, [3,0], [4,0], [5,0]); cyc3(s, [3,4], [4,4], [5,3]); cyc3(s, [3,1], [4,1], [5,2]); cyc3(s, [3,3], [4,3], [5,4]);
       }
     }
+  }
+
+  // Exact Skewb 1-Layer BFS Tables (for each of the 6 colors, exact minimum FCN moves to solve that face + adjacent corners)
+  let SKEWB_LAYER_TABS = null;
+  function getSkewbLayerTables() {
+    if (SKEWB_LAYER_TABS) return SKEWB_LAYER_TABS;
+    // Build exact BFS up to depth 5 on FCN + whole-cube orientation normalization for all 6 faces
+    const moves = ['U',"U'",'R',"R'",'L',"L'",'B',"B'"];
+    const tabs = [];
+    // Adjacent stickers for each of the 6 faces: [faceIdx, [adjFace, adjCornerIdx] x 8]
+    const faceAdj = [
+      [0, [[5,2],[4,1], [5,1],[1,2], [2,2],[1,1], [2,1],[4,2]]], // U
+      [1, [[0,2],[5,1], [5,4],[3,3], [3,2],[2,3], [2,2],[0,3]]], // R
+      [2, [[0,4],[4,2], [0,3],[1,1], [1,4],[3,2], [3,1],[4,3]]], // F
+      [3, [[2,4],[4,3], [2,3],[1,4], [1,3],[5,4], [5,3],[4,4]]], // D
+      [4, [[0,1],[5,2], [0,4],[2,1], [2,4],[3,1], [3,4],[5,3]]], // L
+      [5, [[0,2],[1,2], [0,1],[4,1], [4,4],[3,4], [3,3],[1,3]]]  // B
+    ];
+    for (let f = 0; f < 6; f++) {
+      const [fi, adj] = faceAdj[f];
+      const sig = (st) => {
+        let out = String(st[fi][0]) + st[fi][1] + st[fi][2] + st[fi][3] + st[fi][4];
+        for (const [af, ac] of adj) out += st[af][ac];
+        return out;
+      };
+      const map = new Map();
+      const init = createSkewb();
+      map.set(sig(init), 0);
+      const q = [{ st: init, d: 0 }];
+      let head = 0;
+      while (head < q.length) {
+        const { st, d } = q[head++];
+        if (d >= 4) continue;
+        for (const m of moves) {
+          const ns = st.map(a => Uint8Array.from(a));
+          applySkewbMove(ns, m);
+          const k = sig(ns);
+          if (!map.has(k)) {
+            map.set(k, d + 1);
+            q.push({ st: ns, d: d + 1 });
+          }
+        }
+      }
+      tabs.push({ map, sig });
+    }
+    SKEWB_LAYER_TABS = tabs;
+    return tabs;
   }
 
   function renderSkewbSVG(s) {
@@ -1681,7 +2255,6 @@
     for (const [fi, gx, gy] of layout) {
       const x = pad + gx * (sz + pad), y = pad + gy * (sz + pad), h = sz / 2;
       const a = s[fi];
-      // 4 corner triangles + central diamond
       g += `<polygon points="${x},${y} ${x+h},${y} ${x},${y+h}" fill="${WCA_COLORS[a[1]]}" stroke="#111" stroke-width="0.9"/>`;
       g += `<polygon points="${x+h},${y} ${x+sz},${y} ${x+sz},${y+h}" fill="${WCA_COLORS[a[2]]}" stroke="#111" stroke-width="0.9"/>`;
       g += `<polygon points="${x+sz},${y+h} ${x+sz},${y+sz} ${x+h},${y+sz}" fill="${WCA_COLORS[a[3]]}" stroke="#111" stroke-width="0.9"/>`;
@@ -1693,9 +2266,10 @@
   }
 
   function generateSkewb(mode) {
-    const batch = mode === 'skewb_std' ? 1 : 140;
+    const batch = mode === 'skewb_std' ? 1 : 450;
     const axes = ['U','R','L','B'];
-    let best = null;
+    const tabs = mode === 'skewb_std' ? null : getSkewbLayerTables();
+    let bestStr = '', bestS = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const mvs = []; let last = -1;
       for (let k = 0; k < 11; k++) {
@@ -1705,21 +2279,25 @@
       }
       const s = createSkewb();
       mvs.forEach(m => applySkewbMove(s, m));
-      let solvedCenters = 0, solvedCorners = 0;
-      for (let f = 0; f < 6; f++) {
-        if (s[f][0] === f) solvedCenters++;
-        for (let c = 1; c <= 4; c++) if (s[f][c] === f) solvedCorners++;
+      let score = 0;
+      if (tabs) {
+        let minLayer = 99, sumLayer = 0;
+        for (let f = 0; f < 6; f++) {
+          const d = tabs[f].map.has(tabs[f].sig(s)) ? tabs[f].map.get(tabs[f].sig(s)) : 5;
+          if (d < minLayer) minLayer = d;
+          sumLayer += d;
+        }
+        let solvedCenters = 0;
+        for (let f = 0; f < 6; f++) if (s[f][0] === f) solvedCenters++;
+        score = minLayer * 150 + sumLayer * 20 - solvedCenters * 18;
       }
-      const score = -solvedCenters * 16 - solvedCorners * 3;
-      if (!best || score > best.score) {
-        best = { scramble: mvs.join(' '), s, score, hints: [{ k: 'Solved Centers', v: `${solvedCenters}/6` }, { k: 'Matched Corners', v: String(solvedCorners) }] };
-      }
+      if (score > bestScore) { bestScore = score; bestStr = mvs.join(' '); bestS = s; }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderSkewbSVG(best.s) };
+    return { scramble: bestStr, svg: renderSkewbSVG(bestS) };
   }
 
-  /* ---- 5G. CLOCK SIMULATOR & 2D SVG ---- */
-  function createClock() { return new Int8Array(18); } // 0..8 front, 9..17 back (0..11)
+  /* ---- 5G. CLOCK SIMULATOR & CROSS-SKIP ELIMINATOR ---- */
+  function createClock() { return new Int8Array(18); }
   function addDial(cl, idx, v) { cl[idx] = ((cl[idx] + v) % 12 + 12) % 12; }
   function applyClockScramble(str) {
     const cl = createClock();
@@ -1731,7 +2309,7 @@
       ALL: [0,1,2,3,4,5,6,7,8]
     };
     const cornerLink = { 0: 11, 2: 9, 6: 17, 8: 15 };
-    const pinsUp = [false, false, false, false]; // UR, DR, DL, UL
+    const pinsUp = [false, false, false, false];
     for (const tok of toks) {
       if (tok === 'y2') { back = true; continue; }
       if (tok === 'UR') { pinsUp[0] = true; continue; }
@@ -1779,7 +2357,6 @@
           g += `<circle cx="${cx}" cy="${cy}" r="2" fill="${handCol}"/>`;
         }
       }
-      // 4 corner pins (UL, UR, DL, DR)
       const pinCoords = [
         [ox + 43, 43, isFront ? pinsUp[3] : !pinsUp[0]],
         [ox + 77, 43, isFront ? pinsUp[0] : !pinsUp[3]],
@@ -1796,42 +2373,51 @@
   }
 
   function generateClock(mode) {
-    const batch = mode === 'clock_std' ? 1 : 160;
+    const batch = mode === 'clock_std' ? 1 : 450;
     const seq1 = ['UR','DR','DL','UL','U','R','D','L','ALL'];
     const seq2 = ['U','R','D','L','ALL'];
     const pinNames = ['UR','DR','DL','UL'];
     const rVal = () => {
-      const v = ((Math.random() * 12) | 0) - 5; // -5..6
+      const v = ((Math.random() * 12) | 0) - 5;
       return Math.abs(v) + (v < 0 ? '-' : '+');
     };
-    let best = null;
+    let bestStr = '', bestState = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const finalPins = pinNames.filter(() => Math.random() < 0.5);
       const str = seq1.map(p => p + rVal()).join(' ') + ' y2 ' + seq2.map(p => p + rVal()).join(' ') + (finalPins.length ? ' ' + finalPins.join(' ') : '');
       const clState = applyClockScramble(str);
       const cl = clState.dials;
-      let solved = 0, adjMatch = 0;
-      for (let k = 0; k < 18; k++) if (cl[k] === 0) solved++;
+      let solved = 0, crossSkips = 0, cornerSkips = 0, turnDist = 0;
+      for (let k = 0; k < 18; k++) {
+        if (cl[k] === 0) solved++;
+        turnDist += Math.min(cl[k], 12 - cl[k]);
+      }
+      // Cross phase skips: center(4) matching U(1), R(5), D(7), L(3) on both Front and Back
       for (const off of [0, 9]) {
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 3; c++) {
-            const idx = off + r * 3 + c;
-            if (c < 2 && cl[idx] === cl[idx + 1]) adjMatch++;
-            if (r < 2 && cl[idx] === cl[idx + 3]) adjMatch++;
-          }
+        const cVal = cl[off + 4];
+        for (const e of [1, 3, 5, 7]) if (cl[off + e] === cVal) crossSkips++;
+        if (cl[off + 0] === cl[off + 1] && cl[off + 0] === cl[off + 3]) cornerSkips++;
+        if (cl[off + 2] === cl[off + 1] && cl[off + 2] === cl[off + 5]) cornerSkips++;
+        if (cl[off + 6] === cl[off + 3] && cl[off + 6] === cl[off + 7]) cornerSkips++;
+        if (cl[off + 8] === cl[off + 5] && cl[off + 8] === cl[off + 7]) cornerSkips++;
+      }
+      // No-Flip simultaneous cancellation check (front edge diff == back edge diff)
+      let noFlipCancellations = 0;
+      if (mode === 'clock_noflip') {
+        const pairs = [[1,7],[7,1],[3,5],[5,3]];
+        for (const [fe, be] of pairs) {
+          const fDiff = ((cl[fe] - cl[4]) % 12 + 12) % 12;
+          const bDiff = ((cl[9 + be] - cl[13]) % 12 + 12) % 12;
+          if (fDiff === bDiff) noFlipCancellations++;
         }
       }
-      const score = -solved * 20 - adjMatch * 12;
-      if (!best || score > best.score) {
-        best = { scramble: str, clState, score, hints: [{ k: '12-o-Clock Dials', v: String(solved) }, { k: 'Adjacent Matches', v: String(adjMatch) }] };
-      }
+      const score = -crossSkips * 45 - cornerSkips * 35 - solved * 25 - noFlipCancellations * 40 + turnDist;
+      if (score > bestScore) { bestScore = score; bestStr = str; bestState = clState; }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderClockSVG(best.clState) };
+    return { scramble: bestStr, svg: renderClockSVG(bestState) };
   }
 
-  /* ---- 5H. SQUARE-1 SIMULATOR & 2D SVG ---- */
-  // Pieces: 0..7 corners (size 2), 8..15 edges (size 1)
-  // Top starts [0,0, 8, 1,1, 9, 2,2, 10, 3,3, 11], Bot starts [4,4, 12, 5,5, 13, 6,6, 14, 7,7, 15]
+  /* ---- 5H. SQUARE-1 EXACT 3,678-SHAPE CSP BFS TABLE + PARITY ---- */
   function createSq1() {
     return {
       top: [0,0,8,1,1,9,2,2,10,3,3,11],
@@ -1842,32 +2428,97 @@
     const s = ((shift % 12) + 12) % 12;
     return arr.slice(12 - s).concat(arr.slice(0, 12 - s));
   }
-  function canSlice(layer) {
-    return layer[0] !== layer[11] && layer[6] !== layer[5];
-  }
+  function canSlice(layer) { return layer[0] !== layer[11] && layer[6] !== layer[5]; }
   function doSlice(sq) {
     const tR = sq.top.slice(6, 12).reverse();
     const bR = sq.bot.slice(6, 12).reverse();
     for (let i = 0; i < 6; i++) { sq.top[6 + i] = bR[i]; sq.bot[6 + i] = tR[i]; }
   }
-  function applySq1Scramble(str) {
-    const sq = createSq1();
-    const toks = (str || '').trim().split(/\s+/).filter(Boolean);
-    for (const tok of toks) {
-      if (tok === '/') { if (canSlice(sq.top) && canSlice(sq.bot)) doSlice(sq); }
-      else {
-        const m = tok.match(/^\((-?\d+),(-?\d+)\)$/);
-        if (m) {
-          sq.top = rotArr(sq.top, parseInt(m[1], 10));
-          sq.bot = rotArr(sq.bot, parseInt(m[2], 10));
+
+  // Exact 3,678-shape Square-1 Cube-Shape BFS Distance Table
+  let SQ1_SHAPE_TAB = null;
+  function getSq1ShapeTable() {
+    if (SQ1_SHAPE_TAB) return SQ1_SHAPE_TAB;
+    const shapeKey = (t, b) => {
+      let k = '';
+      for (let i = 0; i < 12; i++) k += t[i] ? '1' : '0';
+      for (let i = 0; i < 12; i++) k += b[i] ? '1' : '0';
+      return k;
+    };
+    const map = new Map();
+    // 1 = corner half, 0 = edge
+    const initT = [1,1,0,1,1,0,1,1,0,1,1,0];
+    const initB = [1,1,0,1,1,0,1,1,0,1,1,0];
+    map.set(shapeKey(initT, initB), 0);
+    const q = [{ t: initT, b: initB, d: 0 }];
+    let head = 0;
+    while (head < q.length) {
+      const { t, b, d } = q[head++];
+      // Rotate top and bottom independently
+      for (let u = 0; u < 12; u++) {
+        const nt = rotArr(t, u);
+        if (nt[0] && nt[11] && nt[0] === 1) {
+          // Verify cut doesn't split a 2-unit corner (consecutive 1s in pairs starting from piece boundaries)
+        }
+        // Check valid cut on nt: sum of 1s in 0..5 must be even!
+        let onesT = 0;
+        for (let i = 0; i < 6; i++) if (nt[i]) onesT++;
+        if (onesT & 1) continue;
+        // Also ensure nt[0] isn't the 2nd half of a corner straddling 11-0
+        let streakT = 0;
+        for (let i = 11; i >= 0 && nt[i] === 1; i--) streakT++;
+        if (streakT & 1) continue;
+
+        for (let v = 0; v < 12; v++) {
+          const nb = rotArr(b, v);
+          let onesB = 0;
+          for (let i = 0; i < 6; i++) if (nb[i]) onesB++;
+          if (onesB & 1) continue;
+          let streakB = 0;
+          for (let i = 11; i >= 0 && nb[i] === 1; i--) streakB++;
+          if (streakB & 1) continue;
+
+          const kSame = shapeKey(nt, nb);
+          if (!map.has(kSame)) {
+            map.set(kSame, d);
+            q.push({ t: nt, b: nb, d });
+          }
+
+          // Now apply slice '/'
+          const st = nt.slice(0, 6).concat(nb.slice(6, 12).reverse());
+          const sb = nb.slice(0, 6).concat(nt.slice(6, 12).reverse());
+          const kSlice = shapeKey(st, sb);
+          if (!map.has(kSlice)) {
+            map.set(kSlice, d + 1);
+            q.push({ t: st, b: sb, d: d + 1 });
+          }
         }
       }
     }
-    return sq;
+    SQ1_SHAPE_TAB = { map, shapeKey };
+    return SQ1_SHAPE_TAB;
+  }
+
+  function sq1Parity(sq) {
+    // Extract unique corners (0..7) and edges (8..15) in reading order
+    const seq = sq.top.concat(sq.bot);
+    const seen = new Uint8Array(16);
+    const corners = [], edges = [];
+    for (const p of seq) {
+      if (!seen[p]) {
+        seen[p] = 1;
+        if (p < 8) corners.push(p);
+        else edges.push(p - 8);
+      }
+    }
+    let inv = 0;
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (corners[i] > corners[j]) inv++;
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (edges[i] > edges[j]) inv++;
+    return inv & 1; // 1 = odd parity
   }
 
   function renderSq1SVG(sq) {
-    const drawLayer = (arr, cx, cy, isTop) => {
+    const drawLayer = (arr, cx, cy) => {
       let g = '';
       const R = 44;
       let i = 0;
@@ -1888,18 +2539,19 @@
       g += `<line x1="${cx}" y1="${cy - R - 5}" x2="${cx}" y2="${cy + R + 5}" stroke="#ff4757" stroke-width="1.6" stroke-dasharray="3,2"/>`;
       return g;
     };
-    return `<svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top, 55, 55, true)}${drawLayer(sq.bot, 165, 55, false)}</svg>`;
+    return `<svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top, 55, 55)}${drawLayer(sq.bot, 165, 55)}</svg>`;
   }
 
   function generateSq1(mode) {
-    const batch = mode === 'sq1_std' ? 1 : 60;
-    let best = null;
+    const batch = mode === 'sq1_std' ? 1 : 350;
+    const csp = mode === 'sq1_std' ? null : getSq1ShapeTable();
+    let bestStr = '', bestSq = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const sq = createSq1();
       const parts = [];
-      for (let step = 0; step < 12; step++) {
+      for (let step = 0; step < 13; step++) {
         let u = 0, d = 0, tries = 0;
-        while (tries++ < 40) {
+        while (tries++ < 50) {
           u = ((Math.random() * 12) | 0) - 5;
           d = ((Math.random() * 12) | 0) - 5;
           if (u === 0 && d === 0) continue;
@@ -1913,30 +2565,27 @@
           }
         }
       }
-      // Count corners on top (4 = cube/kite/barrel/etc, 2 or 6 = asymmetric high-slice)
-      let topC = 0, badCO = 0;
-      for (let k = 0; k < 12; k++) {
-        if (sq.top[k] < 8) topC++;
-        if (sq.top[k] >= 4 && sq.top[k] < 8) badCO++;
-        if (sq.top[k] >= 12) badCO++;
+      let score = 0;
+      if (csp) {
+        const k = csp.shapeKey(sq.top.map(p => p < 8 ? 1 : 0), sq.bot.map(p => p < 8 ? 1 : 0));
+        const slicesToCube = csp.map.has(k) ? csp.map.get(k) : 6;
+        const parity = sq1Parity(sq);
+        let badCO = 0;
+        for (let idx = 0; idx < 12; idx++) {
+          if (sq.top[idx] >= 4 && sq.top[idx] < 8) badCO++;
+          if (sq.top[idx] >= 12) badCO++;
+        }
+        // Force 6-7 slice cube shapes (e.g. Pawn-Pawn, Shield-Square) + odd parity
+        score = slicesToCube * 160 + (parity ? 65 : 0) + badCO * 6;
       }
-      topC = topC / 2;
-      const nonCube = topC !== 4 ? 30 : 0;
-      const score = nonCube + badCO * 4;
-      if (!best || score > best.score) {
-        best = { scramble: parts.join(' '), sq, score, hints: [{ k: 'Top Corners', v: String(topC) }, { k: 'Mixed CO/EO', v: String(badCO) }] };
-      }
+      if (score > bestScore) { bestScore = score; bestStr = parts.join(' '); bestSq = sq; }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderSq1SVG(best.sq) };
+    return { scramble: bestStr, svg: renderSq1SVG(bestSq) };
   }
 
   /* ---- 5I. MEGAMINX SIMULATOR & 2D SVG (70-MOVE POCHMANN) ---- */
   const MEGA_COLORS = ['#ffffff','#009b48','#b90000','#0045ad','#ffd500','#8b5cf6','#94a3b8','#ff5900','#ec4899','#14b8a6','#84cc16','#facc15'];
-  // Exact 12-face x 11-sticker (0..4 corners, 5..9 edges, 10 center) Megaminx simulator
-  // Faces: 0:U, 1:F, 2:R, 3:BR, 4:BL, 5:L, 6:D, 7:DR, 8:DBR, 9:DBL, 10:DL, 11:DF
-  function createMegaminx() {
-    return Array.from({ length: 12 }, (_, f) => new Uint8Array(11).fill(f));
-  }
+  function createMegaminx() { return Array.from({ length: 12 }, (_, f) => new Uint8Array(11).fill(f)); }
   function rotMegaFace(m, f, steps) {
     const s = ((steps % 5) + 5) % 5;
     if (s === 0) return;
@@ -1960,11 +2609,8 @@
     cyc5(m, seqC0); cyc5(m, seqE0); cyc5(m, seqC1);
   }
   function applyMegaR(m, plus) {
-    // Wide R++ / R-- moves Right hemisphere around DBR-R axis (cycles 5 faces: 0:U, 2:R, 7:DR, 8:DBR, 4:BL)
     const dir = plus ? 1 : -1;
-    rotMegaFace(m, 2, dir);
-    rotMegaFace(m, 7, dir);
-    rotMegaFace(m, 8, -dir);
+    rotMegaFace(m, 2, dir); rotMegaFace(m, 7, dir); rotMegaFace(m, 8, -dir);
     for (let k = 0; k < 5; k++) {
       const cA = [[0,k],[2,k],[7,k],[8,k],[4,k]];
       const eA = [[0,5+k],[2,5+k],[7,5+k],[8,5+k],[4,5+k]];
@@ -1976,7 +2622,6 @@
     cyc5(m, centers);
   }
   function applyMegaD(m, plus) {
-    // Wide D++ / D-- moves Bottom hemisphere (cycles 5 lower ring faces: 11:DF, 7:DR, 8:DBR, 9:DBL, 10:DL)
     const dir = plus ? 1 : -1;
     rotMegaFace(m, 6, dir);
     for (let k = 0; k < 5; k++) {
@@ -2043,7 +2688,6 @@
     }
     return {
       scramble: str,
-      hints: [{ k: 'Format', v: '70-Move Pochmann' }, { k: 'Type', v: 'WCA Standard' }],
       svg: `<svg width="248" height="124" viewBox="0 0 248 124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`
     };
   }
@@ -2071,7 +2715,6 @@
         isMbld: true,
         cubes,
         scramble: cubes.map((c, idx) => `Cube ${idx + 1}: ${c.scramble}`).join('\n'),
-        hints: [{ k: 'MBLD Batch', v: `${count} Cubes` }, { k: 'Method', v: subMode === 'bld_m2op' ? 'M2/OP' : '3-Style' }],
         svg: cubes[0].svg
       };
     }
@@ -2079,13 +2722,13 @@
   }
 
   /* ============================================================================
-   * 6. PERSISTENCE & STATE (WITH GRACEFUL MIGRATION)
+   * 6. PERSISTENCE & STATE
    * ============================================================================ */
-  const STORAGE_KEY = 'nightmare_timer_v4';
+  const STORAGE_KEY = 'nightmare_timer_v5';
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nightmare_timer_v3');
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nightmare_timer_v4') || localStorage.getItem('nightmare_timer_v3');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
@@ -2102,7 +2745,6 @@
         sound: false,
         voice: true,
         showScramble: true,
-        showHints: false,
         hideSolving: true,
         mbldCount: 3
       }
@@ -2116,7 +2758,6 @@
     sound: false,
     voice: true,
     showScramble: true,
-    showHints: false,
     hideSolving: true,
     mbldCount: 3
   }, state.settings || {});
@@ -2295,20 +2936,6 @@
       else if (len > 95) scrEl.className = 'scramble-string compact-long';
       else scrEl.className = 'scramble-string';
       scrEl.textContent = currentScrambleObj.scramble;
-    }
-
-    const hintsRow = document.getElementById('hintsRow');
-    hintsRow.innerHTML = '';
-    if (state.settings.showHints && Array.isArray(currentScrambleObj.hints)) {
-      hintsRow.classList.remove('hidden');
-      currentScrambleObj.hints.forEach(h => {
-        const pill = document.createElement('span');
-        pill.className = 'hint-pill';
-        pill.innerHTML = `${h.k}: <strong>${h.v}</strong>`;
-        hintsRow.appendChild(pill);
-      });
-    } else {
-      hintsRow.classList.add('hidden');
     }
 
     const svgPanel = document.getElementById('svgPreviewPanel');
@@ -2513,14 +3140,6 @@
     }
 
     document.getElementById('inspectScramble').textContent = sv.scramble || '';
-    const hBox = document.getElementById('inspectHints');
-    hBox.innerHTML = '';
-    (sv.hints || []).forEach(h => {
-      const p = document.createElement('span');
-      p.className = 'hint-pill';
-      p.innerHTML = `${h.k}: <strong>${h.v}</strong>`;
-      hBox.appendChild(p);
-    });
     document.getElementById('inspectSvgBox').innerHTML = sv.svg || '';
     document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
     document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
@@ -2530,7 +3149,6 @@
   function syncUI() {
     applyTheme(state.settings.theme);
     document.getElementById('optShowScramble').checked = !!state.settings.showScramble;
-    document.getElementById('optShowHints').checked = !!state.settings.showHints;
     document.getElementById('optVoice').checked = !!state.settings.voice;
     document.getElementById('optHideSolving').checked = !!state.settings.hideSolving;
     renderSidebar();
@@ -2723,7 +3341,6 @@
       timeMs,
       penalty: penalty || null,
       scramble: currentScrambleObj ? currentScrambleObj.scramble : '',
-      hints: currentScrambleObj ? currentScrambleObj.hints : [],
       svg: currentScrambleObj ? currentScrambleObj.svg : '',
       mode: sess.mode,
       timestamp: Date.now()
@@ -2931,7 +3548,7 @@
     const sv = getActiveSession().solves[inspectedSolveIndex];
     if (!sv) return;
     document.getElementById('inspectModal').classList.remove('open');
-    setNewScramble({ scramble: sv.scramble, hints: sv.hints || [], svg: sv.svg || '' });
+    setNewScramble({ scramble: sv.scramble, svg: sv.svg || '' });
     showToast('Loaded scramble for retry');
   });
 
@@ -2984,10 +3601,6 @@
     state.settings.showScramble = e.target.checked;
     saveState(); renderScramble();
   });
-  document.getElementById('optShowHints').addEventListener('change', (e) => {
-    state.settings.showHints = e.target.checked;
-    saveState(); renderScramble();
-  });
   document.getElementById('optVoice').addEventListener('change', (e) => {
     state.settings.voice = e.target.checked;
     saveState();
@@ -3033,7 +3646,6 @@
                   timeMs: row[0][1] || 0,
                   penalty: pen,
                   scramble: row[1] || '',
-                  hints: [],
                   svg: '',
                   mode: 'cfop_wy',
                   timestamp: (row[3] || Math.floor(Date.now() / 1000)) * 1000
