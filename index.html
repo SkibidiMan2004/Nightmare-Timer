@@ -191,6 +191,7 @@
     }
     .inspect-toggle-btn.locked-bld { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
     .sound-icon-btn { width: 36px; padding: 6px 0; font-size: 0.92rem; border-radius: 7px; }
+    .sound-icon-btn.hidden { display: none; }
 
     .stats-grid {
       display: grid;
@@ -432,14 +433,22 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 10px 16px;
       max-width: 100%;
+      min-height: 120px;
+      flex-shrink: 0;
       transition: opacity 0.12s ease;
     }
     .svg-preview-panel.hidden { display: none; }
+    .svg-preview-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
     .svg-preview-box svg {
       display: block;
-      max-height: 156px;
+      max-height: 168px;
       width: auto;
       max-width: 100%;
     }
@@ -534,14 +543,14 @@
     .modal-svg-box {
       display: flex;
       justify-content: center;
+      align-items: center;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 12px;
+      min-height: 120px;
     }
-    .modal-svg-box svg { max-height: 165px; width: auto; max-width: 100%; }
-
-    .modal-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-svg-box svg { display: block; max-height: 175px; width: auto; max-width: 100%; }
 
     /* New Session Event Cards */
     .event-cards-grid {
@@ -672,7 +681,7 @@
       <div class="sidebar-block">
         <div class="inspect-bar">
           <button class="btn inspect-toggle-btn" id="btnSidebarInspect" type="button">
-            <span>15s Inspection</span>
+            <span>WCA Inspection</span>
             <strong id="sidebarInspectState">OFF</strong>
           </button>
           <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
@@ -1092,7 +1101,7 @@
   /* ============================================================================
    * 5. PUZZLE SIMULATORS & 2D SVG RENDERERS (ALL 17 WCA EVENTS)
    * ============================================================================ */
-  const WCA_COLORS = ['#ffffff', '#e63946', '#00b85c', '#ffd60a', '#ff8c00', '#1d6ef5']; // 0:U, 1:R, 2:F, 3:D, 4:L, 5:B
+  const WCA_COLORS = ['#ffffff', '#b90000', '#009b48', '#ffd500', '#ff5900', '#0045ad']; // 0:U, 1:R, 2:F, 3:D, 4:L, 5:B
 
   /* ---- 5A. GENERIC NxN SIMULATOR (2x2 through 7x7) ---- */
   function createNxN(n) {
@@ -1207,7 +1216,7 @@
         }
       }
     }
-    return `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    return `<svg width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
   }
 
   /* ---- 5B. 3x3 CUBIE + NIGHTMARE EVALUATOR ---- */
@@ -1497,9 +1506,9 @@
   }
 
   /* ---- 5E. PYRAMINX SIMULATOR & 2D SVG ---- */
-  // Faces: 0:F(Green #00b85c), 1:L(Red #e63946), 2:R(Blue #1d6ef5), 3:D(Yellow #ffd60a)
+  // Faces: 0:F(Green #009b48), 1:L(Red #b90000), 2:R(Blue #0045ad), 3:D(Yellow #ffd500)
   // 9 triangles per face: 0(top), 1(mid-L), 2(mid-C), 3(mid-R), 4(bot-L), 5(bot-LC), 6(bot-C), 7(bot-RC), 8(bot-R)
-  const PYRA_COLORS = ['#00b85c', '#e63946', '#1d6ef5', '#ffd60a'];
+  const PYRA_COLORS = ['#009b48', '#b90000', '#0045ad', '#ffd500'];
 
   function createPyra() {
     return [0,1,2,3].map(c => new Uint8Array(9).fill(c));
@@ -1595,7 +1604,9 @@
     svg += drawUpFace(p[0], 6 + fw + 8, 6); // F
     svg += drawUpFace(p[2], 6 + (fw + 8) * 2, 6); // R
     svg += drawDownFace(p[3], 6 + fw + 8, 6 + fh + 6); // D
-    return `<svg viewBox="0 0 ${(6 * 2 + fw * 3 + 16).toFixed(1)} ${(6 * 2 + fh * 2 + 6).toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+    const svgW = (6 * 2 + fw * 3 + 16).toFixed(1);
+    const svgH = (6 * 2 + fh * 2 + 6).toFixed(1);
+    return `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
   }
 
   function generatePyra(mode) {
@@ -1678,7 +1689,7 @@
       g += `<polygon points="${x+h},${y} ${x+sz},${y+h} ${x+h},${y+sz} ${x},${y+h}" fill="${WCA_COLORS[a[0]]}" stroke="#111" stroke-width="0.9"/>`;
     }
     const W = pad * 5 + sz * 4, H = pad * 4 + sz * 3;
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
   }
 
   function generateSkewb(mode) {
@@ -1720,8 +1731,13 @@
       ALL: [0,1,2,3,4,5,6,7,8]
     };
     const cornerLink = { 0: 11, 2: 9, 6: 17, 8: 15 };
+    const pinsUp = [false, false, false, false]; // UR, DR, DL, UL
     for (const tok of toks) {
       if (tok === 'y2') { back = true; continue; }
+      if (tok === 'UR') { pinsUp[0] = true; continue; }
+      if (tok === 'DR') { pinsUp[1] = true; continue; }
+      if (tok === 'DL') { pinsUp[2] = true; continue; }
+      if (tok === 'UL') { pinsUp[3] = true; continue; }
       const m = tok.match(/^(UR|DR|DL|UL|ALL|U|R|D|L)(\d)([+-])$/);
       if (!m) continue;
       const pin = m[1], val = parseInt(m[2], 10) * (m[3] === '-' ? -1 : 1);
@@ -1742,12 +1758,14 @@
         });
       }
     }
-    return cl;
+    return { dials: cl, pinsUp };
   }
 
-  function renderClockSVG(cl) {
+  function renderClockSVG(clockState) {
+    const cl = clockState.dials || clockState;
+    const pinsUp = clockState.pinsUp || [false, false, false, false];
     let g = '';
-    const drawSide = (offset, ox, bg, dialBg, handCol) => {
+    const drawSide = (offset, ox, bg, dialBg, handCol, isFront) => {
       g += `<circle cx="${ox + 60}" cy="60" r="56" fill="${bg}" stroke="#334155" stroke-width="2"/>`;
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
@@ -1761,24 +1779,37 @@
           g += `<circle cx="${cx}" cy="${cy}" r="2" fill="${handCol}"/>`;
         }
       }
+      // 4 corner pins (UL, UR, DL, DR)
+      const pinCoords = [
+        [ox + 43, 43, isFront ? pinsUp[3] : !pinsUp[0]],
+        [ox + 77, 43, isFront ? pinsUp[0] : !pinsUp[3]],
+        [ox + 43, 77, isFront ? pinsUp[2] : !pinsUp[1]],
+        [ox + 77, 77, isFront ? pinsUp[1] : !pinsUp[2]]
+      ];
+      for (const [px, py, up] of pinCoords) {
+        g += `<circle cx="${px}" cy="${py}" r="4.2" fill="${up ? '#facc15' : '#334155'}" stroke="#0f172a" stroke-width="1.2"/>`;
+      }
     };
-    drawSide(0, 6, '#1e3a5f', '#e2e8f0', '#0f172a');
-    drawSide(9, 138, '#cbd5e1', '#1e293b', '#f8fafc');
-    return `<svg viewBox="0 0 264 120" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+    drawSide(0, 6, '#1e3a5f', '#e2e8f0', '#0f172a', true);
+    drawSide(9, 138, '#cbd5e1', '#1e293b', '#f8fafc', false);
+    return `<svg width="264" height="120" viewBox="0 0 264 120" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
   }
 
   function generateClock(mode) {
     const batch = mode === 'clock_std' ? 1 : 160;
     const seq1 = ['UR','DR','DL','UL','U','R','D','L','ALL'];
     const seq2 = ['U','R','D','L','ALL'];
+    const pinNames = ['UR','DR','DL','UL'];
     const rVal = () => {
       const v = ((Math.random() * 12) | 0) - 5; // -5..6
       return Math.abs(v) + (v < 0 ? '-' : '+');
     };
     let best = null;
     for (let i = 0; i < batch; i++) {
-      const str = seq1.map(p => p + rVal()).join(' ') + ' y2 ' + seq2.map(p => p + rVal()).join(' ');
-      const cl = applyClockScramble(str);
+      const finalPins = pinNames.filter(() => Math.random() < 0.5);
+      const str = seq1.map(p => p + rVal()).join(' ') + ' y2 ' + seq2.map(p => p + rVal()).join(' ') + (finalPins.length ? ' ' + finalPins.join(' ') : '');
+      const clState = applyClockScramble(str);
+      const cl = clState.dials;
       let solved = 0, adjMatch = 0;
       for (let k = 0; k < 18; k++) if (cl[k] === 0) solved++;
       for (const off of [0, 9]) {
@@ -1792,10 +1823,10 @@
       }
       const score = -solved * 20 - adjMatch * 12;
       if (!best || score > best.score) {
-        best = { scramble: str, cl, score, hints: [{ k: '12-o-Clock Dials', v: String(solved) }, { k: 'Adjacent Matches', v: String(adjMatch) }] };
+        best = { scramble: str, clState, score, hints: [{ k: '12-o-Clock Dials', v: String(solved) }, { k: 'Adjacent Matches', v: String(adjMatch) }] };
       }
     }
-    return { scramble: best.scramble, hints: best.hints, svg: renderClockSVG(best.cl) };
+    return { scramble: best.scramble, hints: best.hints, svg: renderClockSVG(best.clState) };
   }
 
   /* ---- 5H. SQUARE-1 SIMULATOR & 2D SVG ---- */
@@ -1857,7 +1888,7 @@
       g += `<line x1="${cx}" y1="${cy - R - 5}" x2="${cx}" y2="${cy + R + 5}" stroke="#ff4757" stroke-width="1.6" stroke-dasharray="3,2"/>`;
       return g;
     };
-    return `<svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top, 55, 55, true)}${drawLayer(sq.bot, 165, 55, false)}</svg>`;
+    return `<svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top, 55, 55, true)}${drawLayer(sq.bot, 165, 55, false)}</svg>`;
   }
 
   function generateSq1(mode) {
@@ -1900,53 +1931,111 @@
   }
 
   /* ---- 5I. MEGAMINX SIMULATOR & 2D SVG (70-MOVE POCHMANN) ---- */
-  const MEGA_COLORS = ['#ffffff','#00b85c','#e63946','#1d6ef5','#ffd60a','#8b5cf6','#94a3b8','#f97316','#ec4899','#14b8a6','#84cc16','#facc15'];
+  const MEGA_COLORS = ['#ffffff','#009b48','#b90000','#0045ad','#ffd500','#8b5cf6','#94a3b8','#ff5900','#ec4899','#14b8a6','#84cc16','#facc15'];
+  // Exact 12-face x 11-sticker (0..4 corners, 5..9 edges, 10 center) Megaminx simulator
+  // Faces: 0:U, 1:F, 2:R, 3:BR, 4:BL, 5:L, 6:D, 7:DR, 8:DBR, 9:DBL, 10:DL, 11:DF
+  function createMegaminx() {
+    return Array.from({ length: 12 }, (_, f) => new Uint8Array(11).fill(f));
+  }
+  function rotMegaFace(m, f, steps) {
+    const s = ((steps % 5) + 5) % 5;
+    if (s === 0) return;
+    const old = Uint8Array.from(m[f]);
+    for (let i = 0; i < 5; i++) {
+      m[f][(i + s) % 5] = old[i];
+      m[f][5 + ((i + s) % 5)] = old[5 + i];
+    }
+  }
+  function cyc5(m, items) {
+    const last = m[items[4][0]][items[4][1]];
+    for (let i = 4; i > 0; i--) m[items[i][0]][items[i][1]] = m[items[i - 1][0]][items[i - 1][1]];
+    m[items[0][0]][items[0][1]] = last;
+  }
+  function applyMegaU(m, prime) {
+    rotMegaFace(m, 0, prime ? -1 : 1);
+    const seqC0 = [[1,0],[5,0],[4,0],[3,0],[2,0]];
+    const seqE0 = [[1,5],[5,5],[4,5],[3,5],[2,5]];
+    const seqC1 = [[1,1],[5,1],[4,1],[3,1],[2,1]];
+    if (prime) { seqC0.reverse(); seqE0.reverse(); seqC1.reverse(); }
+    cyc5(m, seqC0); cyc5(m, seqE0); cyc5(m, seqC1);
+  }
+  function applyMegaR(m, plus) {
+    // Wide R++ / R-- moves Right hemisphere around DBR-R axis (cycles 5 faces: 0:U, 2:R, 7:DR, 8:DBR, 4:BL)
+    const dir = plus ? 1 : -1;
+    rotMegaFace(m, 2, dir);
+    rotMegaFace(m, 7, dir);
+    rotMegaFace(m, 8, -dir);
+    for (let k = 0; k < 5; k++) {
+      const cA = [[0,k],[2,k],[7,k],[8,k],[4,k]];
+      const eA = [[0,5+k],[2,5+k],[7,5+k],[8,5+k],[4,5+k]];
+      if (!plus) { cA.reverse(); eA.reverse(); }
+      cyc5(m, cA); cyc5(m, eA);
+    }
+    const centers = [[0,10],[2,10],[7,10],[8,10],[4,10]];
+    if (!plus) centers.reverse();
+    cyc5(m, centers);
+  }
+  function applyMegaD(m, plus) {
+    // Wide D++ / D-- moves Bottom hemisphere (cycles 5 lower ring faces: 11:DF, 7:DR, 8:DBR, 9:DBL, 10:DL)
+    const dir = plus ? 1 : -1;
+    rotMegaFace(m, 6, dir);
+    for (let k = 0; k < 5; k++) {
+      const cA = [[11,k],[7,k],[8,k],[9,k],[10,k]];
+      const eA = [[11,5+k],[7,5+k],[8,5+k],[9,5+k],[10,5+k]];
+      if (!plus) { cA.reverse(); eA.reverse(); }
+      cyc5(m, cA); cyc5(m, eA);
+    }
+    const centers = [[11,10],[7,10],[8,10],[9,10],[10,10]];
+    if (!plus) centers.reverse();
+    cyc5(m, centers);
+  }
+
   function generateMegaminx() {
+    const mega = createMegaminx();
     const lines = [];
     for (let l = 0; l < 7; l++) {
       const row = [];
       for (let k = 0; k < 5; k++) {
-        row.push(Math.random() < 0.5 ? 'R++' : 'R--');
-        row.push(Math.random() < 0.5 ? 'D++' : 'D--');
+        const rPlus = Math.random() < 0.5;
+        row.push(rPlus ? 'R++' : 'R--');
+        applyMegaR(mega, rPlus);
+        const dPlus = Math.random() < 0.5;
+        row.push(dPlus ? 'D++' : 'D--');
+        applyMegaD(mega, dPlus);
       }
-      row.push(Math.random() < 0.5 ? 'U' : "U'");
+      const uPrime = Math.random() >= 0.5;
+      row.push(uPrime ? "U'" : 'U');
+      applyMegaU(mega, uPrime);
       lines.push(row.join(' '));
     }
     const str = lines.join('\n');
-    // Deterministic 12-face visual state seeded from scramble string
-    let seed = 0;
-    for (let i = 0; i < str.length; i++) seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
-    const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
-    const drawPent = (cx, cy, r, centerCol) => {
+    const drawPent = (cx, cy, r, faceIdx) => {
+      const f = mega[faceIdx];
       let g = '';
       const pts = [];
       for (let i = 0; i < 5; i++) {
         const a = (i * 72 - 90) * Math.PI / 180;
         pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
       }
-      g += `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${MEGA_COLORS[centerCol]}" stroke="#111" stroke-width="1"/>`;
+      g += `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="#111827" stroke="#111" stroke-width="1"/>`;
       for (let i = 0; i < 5; i++) {
         const p1 = pts[i], p2 = pts[(i + 1) % 5];
         const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
-        const cCol = MEGA_COLORS[(rng() * 12) | 0];
-        g += `<circle cx="${((cx + p1[0] * 2) / 3).toFixed(1)}" cy="${((cy + p1[1] * 2) / 3).toFixed(1)}" r="${(r * 0.2).toFixed(1)}" fill="${cCol}" stroke="#111" stroke-width="0.6"/>`;
-        const eCol = MEGA_COLORS[(rng() * 12) | 0];
-        g += `<circle cx="${((cx + mx * 2) / 3).toFixed(1)}" cy="${((cy + my * 2) / 3).toFixed(1)}" r="${(r * 0.17).toFixed(1)}" fill="${eCol}" stroke="#111" stroke-width="0.6"/>`;
+        g += `<circle cx="${((cx + p1[0] * 2) / 3).toFixed(1)}" cy="${((cy + p1[1] * 2) / 3).toFixed(1)}" r="${(r * 0.21).toFixed(1)}" fill="${MEGA_COLORS[f[i]]}" stroke="#111" stroke-width="0.6"/>`;
+        g += `<circle cx="${((cx + mx * 2) / 3).toFixed(1)}" cy="${((cy + my * 2) / 3).toFixed(1)}" r="${(r * 0.18).toFixed(1)}" fill="${MEGA_COLORS[f[5 + i]]}" stroke="#111" stroke-width="0.6"/>`;
       }
-      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.34).toFixed(1)}" fill="${MEGA_COLORS[centerCol]}" stroke="#111" stroke-width="0.8"/>`;
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.34).toFixed(1)}" fill="${MEGA_COLORS[f[10]]}" stroke="#111" stroke-width="0.8"/>`;
       return g;
     };
 
     let svg = '';
     const r = 19, dist = 36;
-    // Left hemisphere (U + 5 upper)
     svg += drawPent(62, 62, r, 0);
     for (let i = 0; i < 5; i++) {
       const a = (i * 72 - 90) * Math.PI / 180;
       svg += drawPent(62 + Math.cos(a) * dist, 62 + Math.sin(a) * dist, r, i + 1);
     }
-    // Right hemisphere (D + 5 lower)
     svg += drawPent(186, 62, r, 6);
     for (let i = 0; i < 5; i++) {
       const a = (i * 72 + 90) * Math.PI / 180;
@@ -1955,7 +2044,7 @@
     return {
       scramble: str,
       hints: [{ k: 'Format', v: '70-Move Pochmann' }, { k: 'Type', v: 'WCA Standard' }],
-      svg: `<svg viewBox="0 0 248 124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`
+      svg: `<svg width="248" height="124" viewBox="0 0 248 124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`
     };
   }
 
@@ -2010,7 +2099,7 @@
       settings: {
         theme: 'obsidian_night',
         inspection: false,
-        sound: true,
+        sound: false,
         voice: true,
         showScramble: true,
         showHints: false,
@@ -2024,13 +2113,14 @@
   state.settings = Object.assign({
     theme: 'obsidian_night',
     inspection: false,
-    sound: true,
+    sound: false,
     voice: true,
     showScramble: true,
     showHints: false,
     hideSolving: true,
     mbldCount: 3
   }, state.settings || {});
+  if (typeof state.settings.showScramble !== 'boolean') state.settings.showScramble = true;
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -2038,484 +2128,18 @@
 
   function getActiveSession() {
     let s = state.sessions.find(x => x.id === state.activeSessionId);
-    if (!s) { s = state.sessions[0]; state.activeSessionId = s.id; }
-    if (!MODE_MAP[s.mode]) s.mode = 'cfop_wy';
+    if (!s) {
+      s = state.sessions[0];
+      state.activeSessionId = s.id;
+    }
     return s;
   }
 
-  function isInspectionAllowed() {
-    return state.settings.inspection && !getModeInfo(getActiveSession().mode).bld;
-  }
-
   /* ============================================================================
-   * 7. CURRENT SCRAMBLE & MBLD VIEWER
+   * 7. THEME, TOASTS & MODAL HELPERS
    * ============================================================================ */
-  let currentBundle = null;
-  let mbldViewIdx = 0;
-
-  function loadNewScramble() {
-    const mode = getActiveSession().mode;
-    currentBundle = generateForMode(mode);
-    mbldViewIdx = 0;
-    renderCurrentScramble();
-  }
-
-  function renderCurrentScramble() {
-    if (!currentBundle) return;
-    const mode = getActiveSession().mode;
-    const info = getModeInfo(mode);
-    const scEl = document.getElementById('scrambleText');
-    const hintsEl = document.getElementById('hintsRow');
-    const svgBox = document.getElementById('svgPreviewBox');
-    const mbldBar = document.getElementById('mbldBar');
-
-    scEl.className = 'scramble-string';
-
-    if (currentBundle.isMbld) {
-      mbldBar.classList.add('visible');
-      const total = currentBundle.cubes.length;
-      if (mbldViewIdx >= total) mbldViewIdx = 0;
-      const activeCube = currentBundle.cubes[mbldViewIdx];
-      document.getElementById('mbldCubeLabel').textContent = `Cube ${mbldViewIdx + 1} / ${total}`;
-      scEl.textContent = activeCube.scramble;
-      hintsEl.innerHTML = (activeCube.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
-      svgBox.innerHTML = activeCube.svg;
-    } else {
-      mbldBar.classList.remove('visible');
-      if (info.puzzle === 'mega') scEl.classList.add('mega-lines');
-      else if (['4x4','5x5','6x6','7x7'].includes(info.puzzle)) scEl.classList.add('compact-long');
-      scEl.textContent = currentBundle.scramble;
-      hintsEl.innerHTML = (currentBundle.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
-      svgBox.innerHTML = currentBundle.svg;
-    }
-  }
-
-  /* ============================================================================
-   * 8. WCA FORMATTING, STATS & SOLVE-TO-SOLVE DELTA
-   * ============================================================================ */
-  function effectiveMs(sv) {
-    if (!sv || sv.penalty === 'DNF') return Infinity;
-    return sv.timeMs + (sv.penalty === '+2' ? 2000 : 0);
-  }
-
-  function formatTime(ms, penalty = null) {
-    if (penalty === 'DNF' || ms === Infinity) return 'DNF';
-    const total = ms + (penalty === '+2' ? 2000 : 0);
-    const secs = total / 1000;
-    if (secs < 60) return secs.toFixed(2) + (penalty === '+2' ? '+' : '');
-    const mins = Math.floor(secs / 60);
-    const rem = (secs % 60).toFixed(2).padStart(5, '0');
-    return `${mins}:${rem}${penalty === '+2' ? '+' : ''}`;
-  }
-
-  function formatDelta(diffMs) {
-    const abs = Math.abs(diffMs);
-    const sign = diffMs < -5 ? '-' : (diffMs > 5 ? '+' : '');
-    const cls = diffMs < -5 ? 'faster' : (diffMs > 5 ? 'slower' : 'tied');
-    if (abs < 60000) return { text: `(${sign}${(abs / 1000).toFixed(2)}s)`, short: `${sign}${(abs / 1000).toFixed(2)}s`, cls };
-    const mins = Math.floor(abs / 60000);
-    const rem = ((abs % 60000) / 1000).toFixed(2).padStart(5, '0');
-    return { text: `(${sign}${mins}m ${rem}s)`, short: `${sign}${mins}m${rem}s`, cls };
-  }
-
-  function getDeltaForIndex(solves, idx) {
-    const curEff = effectiveMs(solves[idx]);
-    if (curEff === Infinity) return null;
-    for (let j = idx + 1; j < solves.length; j++) {
-      const prevEff = effectiveMs(solves[j]);
-      if (prevEff !== Infinity) return formatDelta(curEff - prevEff);
-    }
-    return null;
-  }
-
-  function calcWcaAvg(solves, n) {
-    if (solves.length < n) return null;
-    const vals = solves.slice(0, n).map(effectiveMs);
-    const trim = n <= 12 ? 1 : Math.ceil(n * 0.05);
-    let dnfs = 0;
-    for (let i = 0; i < vals.length; i++) if (vals[i] === Infinity) dnfs++;
-    if (dnfs > trim) return Infinity;
-    vals.sort((a, b) => a - b);
-    let sum = 0;
-    for (let i = trim; i < n - trim; i++) sum += vals[i];
-    return sum / (n - 2 * trim);
-  }
-
-  function computeStats(solves) {
-    let best = Infinity, sum = 0, valid = 0;
-    for (let i = 0; i < solves.length; i++) {
-      const e = effectiveMs(solves[i]);
-      if (e < best) best = e;
-      if (e !== Infinity) { sum += e; valid++; }
-    }
-    return { best, mean: valid > 0 ? sum / valid : null, ao5: calcWcaAvg(solves, 5), ao12: calcWcaAvg(solves, 12), ao100: calcWcaAvg(solves, 100), ao500: calcWcaAvg(solves, 500) };
-  }
-
-  function renderSidebar() {
-    const sess = getActiveSession();
-    const solves = sess.solves;
-    const st = computeStats(solves);
-
-    document.getElementById('statBest').textContent = st.best === Infinity ? '-' : formatTime(st.best);
-    document.getElementById('statMean').textContent = st.mean === null ? '-' : formatTime(st.mean);
-    document.getElementById('statAo5').textContent = st.ao5 === null ? '-' : formatTime(st.ao5);
-    document.getElementById('statAo12').textContent = st.ao12 === null ? '-' : formatTime(st.ao12);
-    document.getElementById('statAo100').textContent = st.ao100 === null ? '-' : formatTime(st.ao100);
-    document.getElementById('statAo500').textContent = st.ao500 === null ? '-' : formatTime(st.ao500);
-    document.getElementById('solveCount').textContent = String(solves.length);
-
-    const sel = document.getElementById('sessionSelect');
-    sel.innerHTML = '';
-    state.sessions.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = s.name;
-      if (s.id === state.activeSessionId) opt.selected = true;
-      sel.appendChild(opt);
-    });
-
-    const listEl = document.getElementById('solvesList');
-    listEl.innerHTML = '';
-    if (solves.length === 0) {
-      listEl.innerHTML = `<div class="empty-history">No solves yet.</div>`;
-    } else {
-      solves.forEach((sv, idx) => {
-        const row = document.createElement('div');
-        row.className = 'solve-row';
-        const d = getDeltaForIndex(solves, idx);
-        const dHtml = d ? `<span class="row-delta ${d.cls}">${d.short}</span>` : '';
-        row.innerHTML = `<div class="solve-row-left"><span class="solve-idx">#${solves.length - idx}</span><span class="solve-time">${formatTime(sv.timeMs, sv.penalty)}</span></div><div class="solve-row-right">${dHtml}</div>`;
-        row.addEventListener('click', () => openInspector(idx));
-        listEl.appendChild(row);
-      });
-    }
-    saveState();
-  }
-
-  /* ============================================================================
-   * 9. TOASTS, CONFIRM DIALOG & CLIPBOARD
-   * ============================================================================ */
-  function showToast(msg) {
-    const c = document.getElementById('toastContainer');
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.textContent = msg;
-    c.appendChild(el);
-    setTimeout(() => el.remove(), 3000);
-  }
-
-  function confirmDialog(title, message, okText = 'Confirm') {
-    return new Promise((resolve) => {
-      const modal = document.getElementById('dialogModal');
-      document.getElementById('dialogTitle').textContent = title;
-      document.getElementById('dialogMessage').textContent = message;
-      const okBtn = document.getElementById('btnDialogOk');
-      const cancelBtn = document.getElementById('btnDialogCancel');
-      okBtn.textContent = okText;
-      modal.classList.add('open');
-      function done(v) { modal.classList.remove('open'); okBtn.onclick = null; cancelBtn.onclick = null; resolve(v); }
-      okBtn.onclick = () => done(true);
-      cancelBtn.onclick = () => done(false);
-    });
-  }
-
-  function copyToClipboard(text, btnEl = null) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      if (btnEl) {
-        const orig = btnEl.textContent;
-        btnEl.textContent = 'Copied!';
-        setTimeout(() => { btnEl.textContent = orig; }, 1200);
-      } else showToast('Copied to clipboard');
-    } catch (_) {}
-    ta.remove();
-  }
-
-  /* ============================================================================
-   * 10. TIMER & 15s WCA INSPECTION STATE MACHINE (STRICT SPACEBAR ONLY)
-   * ============================================================================ */
-  const HOLD_MS = 1000;
-  let timerState = 'IDLE'; // IDLE | INSPECTING | HOLDING | READY | SOLVING | COOLDOWN
-  let holdTimeout = null, inspectRaf = null, solveRaf = null;
-  let inspectionWaitRelease = false, holdingFromInspection = false;
-  let inspectStart = 0, inspectPenalty = null;
-  let fired8 = false, fired12 = false, fired15 = false;
-  let solveStart = 0;
-
-  const stageEl = document.getElementById('mainStage');
-  const readoutEl = document.getElementById('timerReadout');
-  const deltaEl = document.getElementById('timerDelta');
-  const promptEl = document.getElementById('timerPrompt');
-
-  function clearGlows() { stageEl.classList.remove('flash-8s', 'glow-12s', 'glow-15s'); }
-
-  function updateIdleDisplay() {
-    clearGlows();
-    const sess = getActiveSession();
-    const latest = sess.solves[0];
-    readoutEl.className = 'timer-readout';
-    readoutEl.textContent = latest ? formatTime(latest.timeMs, latest.penalty) : '0.00';
-
-    const d = latest ? getDeltaForIndex(sess.solves, 0) : null;
-    if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; }
-    else deltaEl.className = 'timer-delta';
-
-    promptEl.className = 'timer-prompt';
-    promptEl.textContent = isInspectionAllowed() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
-  }
-
-  function cancelToIdle() {
-    clearTimeout(holdTimeout);
-    cancelAnimationFrame(inspectRaf);
-    cancelAnimationFrame(solveRaf);
-    timerState = 'IDLE';
-    inspectionWaitRelease = false;
-    holdingFromInspection = false;
-    inspectPenalty = null;
-    document.body.classList.remove('zen');
-    updateIdleDisplay();
-  }
-
-  function logSolveAndAdvance(rawMs, pen) {
-    const sess = getActiveSession();
-    const prevSt = computeStats(sess.solves);
-    const sv = {
-      timeMs: rawMs,
-      penalty: pen,
-      scramble: currentBundle ? currentBundle.scramble : '',
-      mode: sess.mode,
-      hints: currentBundle ? (currentBundle.hints || []) : [],
-      svg: currentBundle ? currentBundle.svg : '',
-      timestamp: Date.now()
-    };
-    sess.solves.unshift(sv);
-    const nextSt = computeStats(sess.solves);
-
-    const pbs = [];
-    const curEff = effectiveMs(sv);
-    if (sess.solves.length > 1 && curEff < prevSt.best) pbs.push(`Single (${formatTime(curEff)})`);
-    if (sess.solves.length >= 5 && nextSt.ao5 !== null && nextSt.ao5 !== Infinity && (prevSt.ao5 === null || nextSt.ao5 < prevSt.ao5)) pbs.push(`Ao5 (${formatTime(nextSt.ao5)})`);
-    if (sess.solves.length >= 12 && nextSt.ao12 !== null && nextSt.ao12 !== Infinity && (prevSt.ao12 === null || nextSt.ao12 < prevSt.ao12)) pbs.push(`Ao12 (${formatTime(nextSt.ao12)})`);
-    if (pbs.length > 0) showToast('NEW PB: ' + pbs.join(' • '));
-
-    renderSidebar();
-    loadNewScramble();
-    updateIdleDisplay();
-  }
-
-  function startInspection() {
-    timerState = 'INSPECTING';
-    inspectionWaitRelease = true;
-    holdingFromInspection = false;
-    inspectStart = performance.now();
-    inspectPenalty = null;
-    fired8 = false; fired12 = false; fired15 = false;
-    deltaEl.className = 'timer-delta';
-    clearGlows();
-
-    readoutEl.className = 'timer-readout inspecting';
-    readoutEl.textContent = '15';
-    promptEl.className = 'timer-prompt inspecting';
-    promptEl.textContent = 'INSPECTING — Hold SPACEBAR (1.0s) to Start';
-
-    function tick() {
-      if (timerState !== 'INSPECTING' && !(holdingFromInspection && (timerState === 'HOLDING' || timerState === 'READY'))) return;
-      const elapsed = (performance.now() - inspectStart) / 1000;
-
-      if (elapsed >= 8 && !fired8) {
-        fired8 = true; SFX.cue8s(); speakCue('8 seconds');
-        stageEl.classList.add('flash-8s');
-        setTimeout(() => stageEl.classList.remove('flash-8s'), 450);
-      }
-      if (elapsed >= 12 && !fired12) {
-        fired12 = true; SFX.cue12s(); speakCue('12 seconds');
-        stageEl.classList.add('glow-12s');
-      }
-      if (elapsed >= 15 && !fired15) {
-        fired15 = true; inspectPenalty = '+2'; SFX.cue15s(); speakCue('plus 2');
-        stageEl.classList.remove('glow-12s'); stageEl.classList.add('glow-15s');
-      }
-      if (elapsed >= 17) {
-        clearTimeout(holdTimeout); cancelAnimationFrame(inspectRaf);
-        SFX.cue17s(); speakCue('DNF'); clearGlows();
-        timerState = 'COOLDOWN'; holdingFromInspection = false; inspectionWaitRelease = false;
-        logSolveAndAdvance(0, 'DNF');
-        setTimeout(() => { if (timerState === 'COOLDOWN') timerState = 'IDLE'; }, 350);
-        return;
-      }
-
-      if (timerState === 'INSPECTING') {
-        if (elapsed < 15) {
-          readoutEl.className = 'timer-readout inspecting';
-          readoutEl.textContent = String(Math.ceil(15 - elapsed));
-        } else {
-          readoutEl.className = 'timer-readout inspecting-pen';
-          readoutEl.textContent = '+2';
-        }
-      }
-      inspectRaf = requestAnimationFrame(tick);
-    }
-    cancelAnimationFrame(inspectRaf);
-    inspectRaf = requestAnimationFrame(tick);
-  }
-
-  function startSolve() {
-    cancelAnimationFrame(inspectRaf);
-    clearGlows();
-    holdingFromInspection = false;
-    solveStart = performance.now();
-    timerState = 'SOLVING';
-    document.body.classList.add('zen');
-    deltaEl.className = 'timer-delta';
-
-    if (state.settings.hideSolving) {
-      readoutEl.className = 'timer-readout solving-blind';
-      readoutEl.textContent = 'SOLVING...';
-    } else {
-      readoutEl.className = 'timer-readout';
-      function tickSolve() {
-        if (timerState !== 'SOLVING') return;
-        readoutEl.textContent = formatTime(performance.now() - solveStart);
-        solveRaf = requestAnimationFrame(tickSolve);
-      }
-      solveRaf = requestAnimationFrame(tickSolve);
-    }
-    promptEl.className = 'timer-prompt';
-    promptEl.textContent = 'SOLVING... (Press any key to Stop)';
-  }
-
-  function stopSolve() {
-    cancelAnimationFrame(solveRaf);
-    const finalMs = performance.now() - solveStart;
-    timerState = 'COOLDOWN';
-    document.body.classList.remove('zen');
-    const pen = inspectPenalty;
-    inspectPenalty = null;
-    logSolveAndAdvance(finalMs, pen);
-    setTimeout(() => { if (timerState === 'COOLDOWN') timerState = 'IDLE'; }, 350);
-  }
-
-  /* ============================================================================
-   * 11. SOLVE & SCRAMBLE INSPECTOR MODAL
-   * ============================================================================ */
-  let inspectedIdx = -1;
-
-  function openInspector(idx) {
-    const sess = getActiveSession();
-    const sv = sess.solves[idx];
-    if (!sv) return;
-    inspectedIdx = idx;
-
-    document.getElementById('inspectTitle').textContent = `Solve #${sess.solves.length - idx}`;
-    document.getElementById('inspectTime').textContent = formatTime(sv.timeMs, sv.penalty);
-
-    const d = getDeltaForIndex(sess.solves, idx);
-    const dEl = document.getElementById('inspectDelta');
-    if (d) { dEl.textContent = d.text; dEl.className = `row-delta ${d.cls}`; }
-    else dEl.textContent = '';
-
-    const mInfo = getModeInfo(sv.mode);
-    document.getElementById('inspectMeta').textContent = `${mInfo.name} • ${new Date(sv.timestamp).toLocaleString()}`;
-
-    const rawEl = document.getElementById('inspectRaw');
-    if (sv.penalty === '+2' || sv.penalty === 'DNF') {
-      rawEl.style.display = 'block';
-      rawEl.textContent = `Raw time: ${formatTime(sv.timeMs)}`;
-    } else rawEl.style.display = 'none';
-
-    document.getElementById('inspectScramble').textContent = sv.scramble || 'N/A';
-    document.getElementById('inspectHints').innerHTML = (sv.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
-    document.getElementById('inspectSvgBox').innerHTML = sv.svg || '';
-
-    document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
-    document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
-    document.getElementById('inspectModal').classList.add('open');
-  }
-
-  function closeInspector() {
-    document.getElementById('inspectModal').classList.remove('open');
-    inspectedIdx = -1;
-  }
-
-  /* ============================================================================
-   * 12. POPULATE EVENT DROPDOWN, NEW SESSION CARDS & 30 THEMES
-   * ============================================================================ */
-  function buildEventUI() {
-    const sel = document.getElementById('modeSelect');
-    const grid = document.getElementById('eventCardsGrid');
-    sel.innerHTML = '';
-    grid.innerHTML = '';
-
-    EVENT_GROUPS.forEach(group => {
-      const og = document.createElement('optgroup');
-      og.label = group.event;
-      const card = document.createElement('div');
-      card.className = 'event-card';
-      card.innerHTML = `<div class="event-card-title">${group.event}</div>`;
-      const btnsDiv = document.createElement('div');
-      btnsDiv.className = 'event-card-btns';
-
-      group.modes.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = m.name;
-        og.appendChild(opt);
-
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn mode-pick-btn';
-        b.textContent = m.name;
-        b.addEventListener('click', () => {
-          b.blur();
-          document.getElementById('newSessionModal').classList.remove('open');
-          createSessionForMode(m.id);
-        });
-        btnsDiv.appendChild(b);
-      });
-
-      sel.appendChild(og);
-      card.appendChild(btnsDiv);
-      grid.appendChild(card);
-    });
-
-    const mbldSel = document.getElementById('mbldCountSelect');
-    for (let n = 2; n <= 20; n++) {
-      const o = document.createElement('option');
-      o.value = String(n);
-      o.textContent = String(n);
-      if (n === (state.settings.mbldCount || 3)) o.selected = true;
-      mbldSel.appendChild(o);
-    }
-  }
-
-  function createSessionForMode(modeId) {
-    const base = getModeInfo(modeId).name;
-    const existing = new Set(state.sessions.map(s => s.name));
-    let name = base, num = 2;
-    while (existing.has(name)) {
-      name = `${base} ${num}`;
-      num++;
-    }
-    const id = 'sess_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-    state.sessions.push({ id, name, mode: modeId, solves: [] });
-    state.activeSessionId = id;
-    saveState();
-    syncUI();
-    renderSidebar();
-    loadNewScramble();
-    updateIdleDisplay();
-    showToast(`Created: ${name}`);
-  }
-
   function applyTheme(themeId) {
     const t = THEMES.find(x => x.id === themeId) || THEMES[0];
-    state.settings.theme = t.id;
     const r = document.documentElement.style;
     r.setProperty('--bg', t.bg);
     r.setProperty('--surface', t.s1);
@@ -2527,178 +2151,695 @@
     r.setProperty('--accent-glow', t.ac + '2e');
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t.bg);
-    saveState();
-    renderThemesGrid();
   }
 
-  function renderThemesGrid() {
-    const grid = document.getElementById('themesGrid');
+  function showToast(msg) {
+    const box = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => { el.remove(); }, 2500);
+  }
+
+  let dialogResolve = null;
+  function customConfirm(title, message) {
+    return new Promise(resolve => {
+      dialogResolve = resolve;
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+      document.getElementById('dialogModal').classList.add('open');
+    });
+  }
+  document.getElementById('btnDialogCancel').addEventListener('click', () => {
+    document.getElementById('dialogModal').classList.remove('open');
+    if (dialogResolve) { dialogResolve(false); dialogResolve = null; }
+  });
+  document.getElementById('btnDialogOk').addEventListener('click', () => {
+    document.getElementById('dialogModal').classList.remove('open');
+    if (dialogResolve) { dialogResolve(true); dialogResolve = null; }
+  });
+
+  function isAnyModalOpen() {
+    return !!document.querySelector('.modal-backdrop.open');
+  }
+
+  /* ============================================================================
+   * 8. TIME FORMATTING, DELTAS & WCA STATS
+   * ============================================================================ */
+  function effectiveMs(solve) {
+    if (!solve || solve.penalty === 'DNF') return Infinity;
+    return solve.timeMs + (solve.penalty === '+2' ? 2000 : 0);
+  }
+
+  function formatMs(ms, showSign = false) {
+    if (!Number.isFinite(ms)) return 'DNF';
+    const sign = ms < 0 ? '-' : (showSign && ms > 0 ? '+' : '');
+    const abs = Math.abs(ms);
+    const totalCs = Math.round(abs / 10);
+    const cs = totalCs % 100;
+    const totalSec = Math.floor(totalCs / 100);
+    const sec = totalSec % 60;
+    const min = Math.floor(totalSec / 60);
+    const csStr = String(cs).padStart(2, '0');
+    if (min > 0) {
+      return `${sign}${min}:${String(sec).padStart(2, '0')}.${csStr}`;
+    }
+    return `${sign}${sec}.${csStr}`;
+  }
+
+  function formatSolveDisplay(solve) {
+    if (!solve) return '0.00';
+    if (solve.penalty === 'DNF') return 'DNF';
+    const eff = effectiveMs(solve);
+    return formatMs(eff) + (solve.penalty === '+2' ? '+' : '');
+  }
+
+  function formatDelta(curSolve, prevSolve) {
+    if (!curSolve || !prevSolve) return null;
+    const cEff = effectiveMs(curSolve);
+    const pEff = effectiveMs(prevSolve);
+    if (!Number.isFinite(cEff) || !Number.isFinite(pEff)) return null;
+    const diff = cEff - pEff;
+    const absSec = Math.abs(diff) / 1000;
+    let body;
+    if (absSec >= 60) {
+      const mins = Math.floor(absSec / 60);
+      const rem = (absSec - mins * 60).toFixed(2).padStart(5, '0');
+      body = `${mins}m ${rem}s`;
+    } else {
+      body = `${absSec.toFixed(2)}s`;
+    }
+    if (diff < -4) return { text: `(-${body})`, cls: 'faster' };
+    if (diff > 4) return { text: `(+${body})`, cls: 'slower' };
+    return { text: `(0.00s)`, cls: 'tied' };
+  }
+
+  function calcWcaAverage(solves, n) {
+    if (solves.length < n) return null;
+    const slice = solves.slice(-n).map(effectiveMs);
+    const dnfCount = slice.filter(v => !Number.isFinite(v)).length;
+    const trim = n >= 100 ? Math.ceil(n * 0.05) : 1;
+    if (dnfCount > trim) return Infinity;
+    const sorted = slice.slice().sort((a, b) => a - b);
+    const kept = sorted.slice(trim, n - trim);
+    const sum = kept.reduce((acc, v) => acc + v, 0);
+    return sum / kept.length;
+  }
+
+  function calcStats(solves) {
+    const valid = solves.map(effectiveMs).filter(Number.isFinite);
+    const best = valid.length ? Math.min(...valid) : null;
+    const mean = valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
+    return {
+      best,
+      mean,
+      ao5: calcWcaAverage(solves, 5),
+      ao12: calcWcaAverage(solves, 12),
+      ao100: calcWcaAverage(solves, 100),
+      ao500: calcWcaAverage(solves, 500)
+    };
+  }
+
+  /* ============================================================================
+   * 9. SCRAMBLE STATE & RENDERING
+   * ============================================================================ */
+  let currentScrambleObj = null;
+  let mbldActiveIdx = 0;
+
+  function setNewScramble(forcedObj = null) {
+    const sess = getActiveSession();
+    currentScrambleObj = forcedObj || generateForMode(sess.mode);
+    mbldActiveIdx = 0;
+    renderScramble();
+  }
+
+  function renderScramble() {
+    if (!currentScrambleObj) return;
+    const sess = getActiveSession();
+    const info = getModeInfo(sess.mode);
+    const scrEl = document.getElementById('scrambleText');
+    const mbldBar = document.getElementById('mbldBar');
+
+    if (currentScrambleObj.isMbld && Array.isArray(currentScrambleObj.cubes)) {
+      mbldBar.classList.add('visible');
+      const total = currentScrambleObj.cubes.length;
+      if (mbldActiveIdx >= total) mbldActiveIdx = 0;
+      document.getElementById('mbldCubeLabel').textContent = `Cube ${mbldActiveIdx + 1} / ${total}`;
+      scrEl.className = 'scramble-string compact-long';
+      scrEl.textContent = currentScrambleObj.scramble;
+    } else {
+      mbldBar.classList.remove('visible');
+      const len = currentScrambleObj.scramble.length;
+      if (info.puzzle === 'mega') scrEl.className = 'scramble-string mega-lines';
+      else if (len > 95) scrEl.className = 'scramble-string compact-long';
+      else scrEl.className = 'scramble-string';
+      scrEl.textContent = currentScrambleObj.scramble;
+    }
+
+    const hintsRow = document.getElementById('hintsRow');
+    hintsRow.innerHTML = '';
+    if (state.settings.showHints && Array.isArray(currentScrambleObj.hints)) {
+      hintsRow.classList.remove('hidden');
+      currentScrambleObj.hints.forEach(h => {
+        const pill = document.createElement('span');
+        pill.className = 'hint-pill';
+        pill.innerHTML = `${h.k}: <strong>${h.v}</strong>`;
+        hintsRow.appendChild(pill);
+      });
+    } else {
+      hintsRow.classList.add('hidden');
+    }
+
+    const svgPanel = document.getElementById('svgPreviewPanel');
+    const svgBox = document.getElementById('svgPreviewBox');
+    if (state.settings.showScramble) {
+      svgPanel.classList.remove('hidden');
+      if (currentScrambleObj.isMbld && currentScrambleObj.cubes[mbldActiveIdx]) {
+        svgBox.innerHTML = currentScrambleObj.cubes[mbldActiveIdx].svg;
+      } else {
+        svgBox.innerHTML = currentScrambleObj.svg || '';
+      }
+    } else {
+      svgPanel.classList.add('hidden');
+    }
+  }
+
+  /* ============================================================================
+   * 10. SIDEBAR, DROPDOWNS & SOLVE INSPECTOR RENDERING
+   * ============================================================================ */
+  function populateModeDropdowns() {
+    const modeSel = document.getElementById('modeSelect');
+    modeSel.innerHTML = '';
+    EVENT_GROUPS.forEach(grp => {
+      const og = document.createElement('optgroup');
+      og.label = grp.event;
+      grp.modes.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.name;
+        og.appendChild(opt);
+      });
+      modeSel.appendChild(og);
+    });
+
+    const mbldSel = document.getElementById('mbldCountSelect');
+    mbldSel.innerHTML = '';
+    for (let i = 2; i <= 20; i++) {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `${i} Cubes`;
+      mbldSel.appendChild(opt);
+    }
+    mbldSel.value = String(state.settings.mbldCount || 3);
+
+    const grid = document.getElementById('eventCardsGrid');
     grid.innerHTML = '';
-    THEMES.forEach(t => {
+    EVENT_GROUPS.forEach(grp => {
       const card = document.createElement('div');
-      card.className = 'theme-card' + (state.settings.theme === t.id ? ' active' : '');
-      card.style.background = t.bg;
-      card.style.color = t.tx;
-      card.innerHTML = `<div class="theme-dots"><span class="theme-dot" style="background:${t.s1}"></span><span class="theme-dot" style="background:${t.ac}"></span><span class="theme-dot" style="background:${t.tx}"></span></div><div class="theme-name">${t.name}</div>`;
-      card.addEventListener('click', () => applyTheme(t.id));
+      card.className = 'event-card';
+      const title = document.createElement('div');
+      title.className = 'event-card-title';
+      title.textContent = grp.event;
+      card.appendChild(title);
+
+      const btns = document.createElement('div');
+      btns.className = 'event-card-btns';
+      grp.modes.forEach(m => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn mode-pick-btn';
+        b.textContent = m.name;
+        b.addEventListener('click', () => {
+          createSessionForMode(m.id);
+          document.getElementById('newSessionModal').classList.remove('open');
+        });
+        btns.appendChild(b);
+      });
+      card.appendChild(btns);
       grid.appendChild(card);
     });
   }
 
-  function syncUI() {
-    const sess = getActiveSession();
-    const info = getModeInfo(sess.mode);
-    document.getElementById('modeSelect').value = sess.mode;
-
-    const inspBtn = document.getElementById('btnSidebarInspect');
-    const inspStateEl = document.getElementById('sidebarInspectState');
-    if (info.bld) {
-      inspBtn.classList.remove('active-pill');
-      inspBtn.classList.add('locked-bld');
-      inspBtn.disabled = true;
-      inspStateEl.textContent = 'OFF (BLD Rule)';
-    } else {
-      inspBtn.disabled = false;
-      inspBtn.classList.remove('locked-bld');
-      inspBtn.classList.toggle('active-pill', state.settings.inspection);
-      inspStateEl.textContent = state.settings.inspection ? 'ON' : 'OFF';
+  function createSessionForMode(modeId) {
+    const info = getModeInfo(modeId);
+    const base = info.name;
+    const existing = new Set(state.sessions.map(s => s.name));
+    let name = base;
+    let idx = 2;
+    while (existing.has(name)) {
+      name = `${base} ${idx++}`;
     }
-
-    const sndBtn = document.getElementById('btnSidebarSound');
-    sndBtn.textContent = state.settings.sound ? '🔊' : '🔇';
-    sndBtn.classList.toggle('active-pill', state.settings.sound);
-
-    document.getElementById('optShowScramble').checked = state.settings.showScramble;
-    document.getElementById('optShowHints').checked = state.settings.showHints;
-    document.getElementById('optVoice').checked = state.settings.voice;
-    document.getElementById('optHideSolving').checked = state.settings.hideSolving;
-
-    document.getElementById('svgPreviewPanel').classList.toggle('hidden', !state.settings.showScramble);
-    document.getElementById('hintsRow').classList.toggle('hidden', !state.settings.showHints);
-
-    if (timerState === 'IDLE') updateIdleDisplay();
+    const newSess = {
+      id: 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      name,
+      mode: modeId,
+      solves: []
+    };
+    state.sessions.push(newSess);
+    state.activeSessionId = newSess.id;
+    saveState();
+    setNewScramble();
+    syncUI();
+    showToast(`Created ${name}`);
   }
 
-  /* ============================================================================
-   * 13. EVENT LISTENERS (STRICT SPACEBAR, SAFE FOCUS HANDLING)
-   * ============================================================================ */
-  function isAnyModalOpen() { return document.querySelector('.modal-backdrop.open') !== null; }
+  function renderSidebar() {
+    const sess = getActiveSession();
+    const sessSel = document.getElementById('sessionSelect');
+    sessSel.innerHTML = '';
+    state.sessions.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.name;
+      sessSel.appendChild(opt);
+    });
+    sessSel.value = sess.id;
+    document.getElementById('modeSelect').value = sess.mode;
+    document.getElementById('btnDeleteSession').disabled = state.sessions.length <= 1;
 
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (btn) btn.blur();
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (isAnyModalOpen()) {
-        closeInspector();
-        document.getElementById('settingsModal').classList.remove('open');
-        document.getElementById('newSessionModal').classList.remove('open');
-        return;
+    const isBld = getModeInfo(sess.mode).bld;
+    const inspBtn = document.getElementById('btnSidebarInspect');
+    const inspState = document.getElementById('sidebarInspectState');
+    const sndBtn = document.getElementById('btnSidebarSound');
+    if (isBld) {
+      inspBtn.classList.add('locked-bld');
+      inspBtn.classList.remove('active-pill');
+      inspState.textContent = 'OFF (BLD)';
+      sndBtn.classList.add('hidden');
+    } else {
+      inspBtn.classList.remove('locked-bld');
+      if (state.settings.inspection) {
+        inspBtn.classList.add('active-pill');
+        inspState.textContent = 'ON';
+        sndBtn.classList.remove('hidden');
+      } else {
+        inspBtn.classList.remove('active-pill');
+        inspState.textContent = 'OFF';
+        sndBtn.classList.add('hidden');
       }
-      if (timerState !== 'IDLE') { e.preventDefault(); cancelToIdle(); return; }
     }
-    if (isAnyModalOpen()) return;
 
-    if (timerState === 'SOLVING') {
-      e.preventDefault();
-      stopSolve();
+    sndBtn.textContent = state.settings.sound ? '🔊' : '🔇';
+    sndBtn.classList.toggle('active-pill', !!state.settings.sound);
+
+    const st = calcStats(sess.solves);
+    document.getElementById('statBest').textContent = st.best === null ? '-' : formatMs(st.best);
+    document.getElementById('statMean').textContent = st.mean === null ? '-' : formatMs(st.mean);
+    document.getElementById('statAo5').textContent = st.ao5 === null ? '-' : formatMs(st.ao5);
+    document.getElementById('statAo12').textContent = st.ao12 === null ? '-' : formatMs(st.ao12);
+    document.getElementById('statAo100').textContent = st.ao100 === null ? '-' : formatMs(st.ao100);
+    document.getElementById('statAo500').textContent = st.ao500 === null ? '-' : formatMs(st.ao500);
+    document.getElementById('solveCount').textContent = String(sess.solves.length);
+
+    const list = document.getElementById('solvesList');
+    list.innerHTML = '';
+    if (!sess.solves.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-history';
+      empty.textContent = 'No solves yet. Hold SPACEBAR to start.';
+      list.appendChild(empty);
       return;
     }
 
-    if (e.code === 'Space') {
-      e.preventDefault();
-      if (e.repeat || timerState === 'COOLDOWN') return;
+    for (let i = sess.solves.length - 1; i >= 0; i--) {
+      const sv = sess.solves[i];
+      const prev = i > 0 ? sess.solves[i - 1] : null;
+      const row = document.createElement('div');
+      row.className = 'solve-row';
+      const delta = formatDelta(sv, prev);
+      row.innerHTML = `
+        <div class="solve-row-left">
+          <span class="solve-idx">#${i + 1}</span>
+          <span class="solve-time">${formatSolveDisplay(sv)}</span>
+        </div>
+        <div class="solve-row-right">
+          ${delta ? `<span class="row-delta ${delta.cls}">${delta.text}</span>` : ''}
+        </div>
+      `;
+      row.addEventListener('click', () => openSolveInspector(i));
+      list.appendChild(row);
+    }
+  }
 
-      if (timerState === 'IDLE') {
-        ensureAudio();
-        if (isInspectionAllowed()) { startInspection(); return; }
+  let inspectedSolveIndex = -1;
+  function openSolveInspector(idx) {
+    const sess = getActiveSession();
+    const sv = sess.solves[idx];
+    if (!sv) return;
+    inspectedSolveIndex = idx;
+    document.getElementById('inspectTitle').textContent = `${sess.name} — Solve #${idx + 1}`;
+    document.getElementById('inspectTime').textContent = formatSolveDisplay(sv);
 
-        timerState = 'HOLDING';
-        holdingFromInspection = false;
-        deltaEl.className = 'timer-delta';
-        readoutEl.className = 'timer-readout holding';
-        promptEl.className = 'timer-prompt holding';
-        promptEl.textContent = 'HOLD...';
+    const deltaEl = document.getElementById('inspectDelta');
+    const prev = idx > 0 ? sess.solves[idx - 1] : null;
+    const d = formatDelta(sv, prev);
+    if (d) {
+      deltaEl.textContent = d.text;
+      deltaEl.style.color = d.cls === 'faster' ? 'var(--success)' : (d.cls === 'slower' ? 'var(--danger)' : 'var(--muted)');
+    } else {
+      deltaEl.textContent = '';
+    }
 
-        clearTimeout(holdTimeout);
-        holdTimeout = setTimeout(() => {
-          if (timerState !== 'HOLDING') return;
-          timerState = 'READY';
-          readoutEl.className = 'timer-readout ready';
-          readoutEl.textContent = '0.00';
-          promptEl.className = 'timer-prompt ready';
-          promptEl.textContent = 'GO — Release SPACEBAR';
-          SFX.ready();
-        }, HOLD_MS);
+    const dt = sv.timestamp ? new Date(sv.timestamp).toLocaleString() : '';
+    document.getElementById('inspectMeta').textContent = `${getModeInfo(sv.mode || sess.mode).name}${dt ? ' • ' + dt : ''}`;
+
+    const rawEl = document.getElementById('inspectRaw');
+    if (sv.penalty === '+2' || sv.penalty === 'DNF') {
+      rawEl.style.display = 'block';
+      rawEl.textContent = `Raw time: ${formatMs(sv.timeMs)} (${sv.penalty})`;
+    } else {
+      rawEl.style.display = 'none';
+    }
+
+    document.getElementById('inspectScramble').textContent = sv.scramble || '';
+    const hBox = document.getElementById('inspectHints');
+    hBox.innerHTML = '';
+    (sv.hints || []).forEach(h => {
+      const p = document.createElement('span');
+      p.className = 'hint-pill';
+      p.innerHTML = `${h.k}: <strong>${h.v}</strong>`;
+      hBox.appendChild(p);
+    });
+    document.getElementById('inspectSvgBox').innerHTML = sv.svg || '';
+    document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
+    document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
+    document.getElementById('inspectModal').classList.add('open');
+  }
+
+  function syncUI() {
+    applyTheme(state.settings.theme);
+    document.getElementById('optShowScramble').checked = !!state.settings.showScramble;
+    document.getElementById('optShowHints').checked = !!state.settings.showHints;
+    document.getElementById('optVoice').checked = !!state.settings.voice;
+    document.getElementById('optHideSolving').checked = !!state.settings.hideSolving;
+    renderSidebar();
+    renderScramble();
+    updateIdlePrompt();
+  }
+
+  /* ============================================================================
+   * 11. STACKMAT TIMER & 15s WCA INSPECTION ENGINE (SPACEBAR-ONLY)
+   * ============================================================================ */
+  const HOLD_DURATION_MS = 1000;
+  let timerPhase = 'IDLE'; // IDLE | HOLDING_TO_INSPECT | INSPECTING | HOLDING_TO_START | READY_TO_START | RUNNING | STOPPED_COOLDOWN
+  let holdTimerId = null;
+  let inspectRafId = null;
+  let solveRafId = null;
+  let inspectStartTs = 0;
+  let solveStartTs = 0;
+  let inspectPenalty = null;
+  let fired8s = false, fired12s = false, fired15s = false;
+
+  const readoutEl = document.getElementById('timerReadout');
+  const deltaEl = document.getElementById('timerDelta');
+  const promptEl = document.getElementById('timerPrompt');
+  const stageEl = document.getElementById('mainStage');
+
+  function clearStageGlows() {
+    stageEl.classList.remove('flash-8s', 'glow-12s', 'glow-15s');
+  }
+
+  function isInspectionEnabledForSession() {
+    const sess = getActiveSession();
+    if (getModeInfo(sess.mode).bld) return false;
+    return !!state.settings.inspection;
+  }
+
+  function updateIdlePrompt() {
+    if (timerPhase !== 'IDLE') return;
+    promptEl.className = 'timer-prompt';
+    promptEl.textContent = isInspectionEnabledForSession() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
+  }
+
+  function startInspection() {
+    timerPhase = 'INSPECTING';
+    inspectStartTs = performance.now();
+    inspectPenalty = null;
+    fired8s = false; fired12s = false; fired15s = false;
+    deltaEl.classList.remove('visible');
+    clearStageGlows();
+
+    const tickInspect = (now) => {
+      if (timerPhase !== 'INSPECTING' && timerPhase !== 'HOLDING_TO_START' && timerPhase !== 'READY_TO_START') return;
+      const elapsed = (now - inspectStartTs) / 1000;
+
+      if (elapsed >= 8 && !fired8s) {
+        fired8s = true;
+        SFX.cue8s();
+        speakCue('8 seconds');
+        stageEl.classList.add('flash-8s');
+        setTimeout(() => stageEl.classList.remove('flash-8s'), 450);
+      }
+      if (elapsed >= 12 && !fired12s) {
+        fired12s = true;
+        SFX.cue12s();
+        speakCue('12 seconds');
+        stageEl.classList.add('glow-12s');
+      }
+      if (elapsed >= 15 && !fired15s) {
+        fired15s = true;
+        inspectPenalty = '+2';
+        SFX.cue15s();
+        speakCue('+2');
+        stageEl.classList.remove('glow-12s');
+        stageEl.classList.add('glow-15s');
+      }
+      if (elapsed >= 17) {
+        cancelAnimationFrame(inspectRafId);
+        clearTimeout(holdTimerId);
+        clearStageGlows();
+        SFX.cue17s();
+        speakCue('DNF');
+        recordSolve(0, 'DNF');
+        timerPhase = 'IDLE';
+        readoutEl.className = 'timer-readout';
+        readoutEl.textContent = 'DNF';
+        promptEl.className = 'timer-prompt';
+        promptEl.textContent = 'Inspection DNF (>17s)';
         return;
       }
 
-      if (timerState === 'INSPECTING') {
-        if (inspectionWaitRelease) return;
-        timerState = 'HOLDING';
-        holdingFromInspection = true;
-        readoutEl.className = 'timer-readout holding';
-        promptEl.className = 'timer-prompt holding';
-        promptEl.textContent = 'HOLD...';
-
-        clearTimeout(holdTimeout);
-        holdTimeout = setTimeout(() => {
-          if (timerState !== 'HOLDING') return;
-          timerState = 'READY';
-          readoutEl.className = 'timer-readout ready';
-          promptEl.className = 'timer-prompt ready';
-          promptEl.textContent = 'GO — Release SPACEBAR';
-          SFX.ready();
-        }, HOLD_MS);
+      if (timerPhase === 'INSPECTING') {
+        if (elapsed < 15) {
+          const rem = Math.ceil(15 - elapsed);
+          readoutEl.className = 'timer-readout inspecting';
+          readoutEl.textContent = String(rem);
+          promptEl.className = 'timer-prompt inspecting';
+          promptEl.textContent = 'Inspecting — Hold SPACEBAR to Ready';
+        } else {
+          readoutEl.className = 'timer-readout inspecting-pen';
+          readoutEl.textContent = '+2';
+          promptEl.className = 'timer-prompt inspecting';
+          promptEl.textContent = '+2 Penalty — Hold SPACEBAR Now!';
+        }
       }
+      inspectRafId = requestAnimationFrame(tickInspect);
+    };
+    inspectRafId = requestAnimationFrame(tickInspect);
+  }
+
+  function beginHoldToStart() {
+    timerPhase = 'HOLDING_TO_START';
+    deltaEl.classList.remove('visible');
+    readoutEl.className = 'timer-readout holding';
+    if (!inspectStartTs) readoutEl.textContent = '0.00';
+    promptEl.className = 'timer-prompt holding';
+    promptEl.textContent = 'HOLD...';
+
+    clearTimeout(holdTimerId);
+    holdTimerId = setTimeout(() => {
+      if (timerPhase === 'HOLDING_TO_START') {
+        timerPhase = 'READY_TO_START';
+        readoutEl.className = 'timer-readout ready';
+        readoutEl.textContent = '0.00';
+        promptEl.className = 'timer-prompt ready';
+        promptEl.textContent = 'GO';
+        SFX.ready();
+      }
+    }, HOLD_DURATION_MS);
+  }
+
+  function startSolve() {
+    cancelAnimationFrame(inspectRafId);
+    clearStageGlows();
+    timerPhase = 'RUNNING';
+    solveStartTs = performance.now();
+    document.body.classList.add('zen');
+    deltaEl.classList.remove('visible');
+    promptEl.className = 'timer-prompt';
+    promptEl.textContent = 'Press SPACEBAR to Stop';
+
+    if (state.settings.hideSolving) {
+      readoutEl.className = 'timer-readout solving-blind';
+      readoutEl.textContent = 'SOLVING';
+    } else {
+      readoutEl.className = 'timer-readout';
+    }
+
+    const tickSolve = (now) => {
+      if (timerPhase !== 'RUNNING') return;
+      if (!state.settings.hideSolving) {
+        readoutEl.textContent = formatMs(now - solveStartTs);
+      }
+      solveRafId = requestAnimationFrame(tickSolve);
+    };
+    solveRafId = requestAnimationFrame(tickSolve);
+  }
+
+  function stopSolve() {
+    const elapsedMs = Math.max(10, Math.round(performance.now() - solveStartTs));
+    cancelAnimationFrame(solveRafId);
+    document.body.classList.remove('zen');
+    timerPhase = 'STOPPED_COOLDOWN';
+    setTimeout(() => { if (timerPhase === 'STOPPED_COOLDOWN') timerPhase = 'IDLE'; }, 250);
+
+    const pen = inspectPenalty || null;
+    inspectStartTs = 0;
+    inspectPenalty = null;
+
+    const saved = recordSolve(elapsedMs, pen);
+    readoutEl.className = 'timer-readout';
+    readoutEl.textContent = formatSolveDisplay(saved);
+
+    const sess = getActiveSession();
+    const prev = sess.solves.length >= 2 ? sess.solves[sess.solves.length - 2] : null;
+    const d = formatDelta(saved, prev);
+    if (d) {
+      deltaEl.textContent = d.text;
+      deltaEl.className = `timer-delta visible ${d.cls}`;
+    } else {
+      deltaEl.className = 'timer-delta';
+    }
+
+    promptEl.className = 'timer-prompt';
+    promptEl.textContent = isInspectionEnabledForSession() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
+  }
+
+  function recordSolve(timeMs, penalty) {
+    const sess = getActiveSession();
+    const sv = {
+      id: 'sv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      timeMs,
+      penalty: penalty || null,
+      scramble: currentScrambleObj ? currentScrambleObj.scramble : '',
+      hints: currentScrambleObj ? currentScrambleObj.hints : [],
+      svg: currentScrambleObj ? currentScrambleObj.svg : '',
+      mode: sess.mode,
+      timestamp: Date.now()
+    };
+    sess.solves.push(sv);
+    saveState();
+    renderSidebar();
+    setNewScramble();
+    return sv;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') {
+      if (e.key === 'Escape' && isAnyModalOpen()) {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+      return;
+    }
+    if (isAnyModalOpen()) return;
+    if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+    e.preventDefault();
+    if (e.repeat) return;
+    ensureAudio();
+
+    if (timerPhase === 'RUNNING') {
+      stopSolve();
+      return;
+    }
+    if (timerPhase === 'IDLE') {
+      if (isInspectionEnabledForSession()) {
+        timerPhase = 'HOLDING_TO_INSPECT';
+      } else {
+        inspectStartTs = 0;
+        inspectPenalty = null;
+        beginHoldToStart();
+      }
+      return;
+    }
+    if (timerPhase === 'INSPECTING') {
+      beginHoldToStart();
     }
   });
 
-  window.addEventListener('keyup', (e) => {
-    if (e.code !== 'Space' || isAnyModalOpen()) return;
+  document.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space') return;
+    if (isAnyModalOpen()) return;
     e.preventDefault();
 
-    if (inspectionWaitRelease) { inspectionWaitRelease = false; return; }
-    clearTimeout(holdTimeout);
-
-    if (timerState === 'READY') {
-      startSolve();
-    } else if (timerState === 'HOLDING') {
-      if (holdingFromInspection) {
-        timerState = 'INSPECTING';
-        holdingFromInspection = false;
-        promptEl.className = 'timer-prompt inspecting';
-        promptEl.textContent = 'INSPECTING — Hold SPACEBAR (1.0s) to Start';
+    if (timerPhase === 'HOLDING_TO_INSPECT') {
+      startInspection();
+      return;
+    }
+    if (timerPhase === 'HOLDING_TO_START') {
+      clearTimeout(holdTimerId);
+      if (inspectStartTs > 0) {
+        timerPhase = 'INSPECTING';
       } else {
-        timerState = 'IDLE';
-        updateIdleDisplay();
+        timerPhase = 'IDLE';
+        readoutEl.className = 'timer-readout';
+        updateIdlePrompt();
       }
+      return;
+    }
+    if (timerPhase === 'READY_TO_START') {
+      startSolve();
     }
   });
 
-  readoutEl.addEventListener('click', () => {
-    if (timerState === 'IDLE' && getActiveSession().solves.length > 0) openInspector(0);
-  });
-
-  document.getElementById('modeSelect').addEventListener('change', (e) => {
-    getActiveSession().mode = e.target.value;
-    e.target.blur();
-    saveState();
-    syncUI();
-    loadNewScramble();
+  /* ============================================================================
+   * 12. EVENT LISTENERS & SETTINGS / THEMES WIRING
+   * ============================================================================ */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn) btn.blur();
   });
 
   document.getElementById('sessionSelect').addEventListener('change', (e) => {
     state.activeSessionId = e.target.value;
     e.target.blur();
     saveState();
+    setNewScramble();
     syncUI();
-    renderSidebar();
-    loadNewScramble();
-    updateIdleDisplay();
   });
+
+  document.getElementById('modeSelect').addEventListener('change', (e) => {
+    const sess = getActiveSession();
+    sess.mode = e.target.value;
+    e.target.blur();
+    saveState();
+    setNewScramble();
+    syncUI();
+  });
+
+  document.getElementById('mbldCountSelect').addEventListener('change', (e) => {
+    state.settings.mbldCount = parseInt(e.target.value, 10) || 3;
+    e.target.blur();
+    saveState();
+    setNewScramble();
+  });
+
+  document.getElementById('btnMbldPrev').addEventListener('click', () => {
+    if (!currentScrambleObj || !currentScrambleObj.isMbld) return;
+    const total = currentScrambleObj.cubes.length;
+    mbldActiveIdx = (mbldActiveIdx - 1 + total) % total;
+    renderScramble();
+  });
+
+  document.getElementById('btnMbldNext').addEventListener('click', () => {
+    if (!currentScrambleObj || !currentScrambleObj.isMbld) return;
+    const total = currentScrambleObj.cubes.length;
+    mbldActiveIdx = (mbldActiveIdx + 1) % total;
+    renderScramble();
+  });
+
+  document.getElementById('btnNewScramble').addEventListener('click', () => setNewScramble());
 
   document.getElementById('btnNewSession').addEventListener('click', () => {
     document.getElementById('newSessionModal').classList.add('open');
@@ -2706,181 +2847,236 @@
   document.getElementById('btnCloseNewSession').addEventListener('click', () => {
     document.getElementById('newSessionModal').classList.remove('open');
   });
-  document.getElementById('newSessionModal').addEventListener('click', (e) => {
-    if (e.target.id === 'newSessionModal') e.target.classList.remove('open');
-  });
 
   document.getElementById('btnDeleteSession').addEventListener('click', async () => {
+    if (state.sessions.length <= 1) return;
     const sess = getActiveSession();
-    const ok = await confirmDialog('Delete Session', `Delete "${sess.name}" and its ${sess.solves.length} solves?`, 'Delete');
+    const ok = await customConfirm('Delete Session', `Delete "${sess.name}" and all its solves permanently?`);
     if (!ok) return;
     state.sessions = state.sessions.filter(s => s.id !== sess.id);
-    if (state.sessions.length === 0) {
-      state.sessions.push({ id: 'sess_' + Date.now(), name: 'CFOP Nightmare', mode: 'cfop_wy', solves: [] });
-    }
     state.activeSessionId = state.sessions[0].id;
-    saveState(); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
+    saveState();
+    setNewScramble();
+    syncUI();
+    showToast(`Deleted ${sess.name}`);
   });
 
   document.getElementById('btnClearSession').addEventListener('click', async () => {
     const sess = getActiveSession();
-    if (sess.solves.length === 0) return;
-    const ok = await confirmDialog('Clear Session', `Clear all ${sess.solves.length} solves from "${sess.name}"?`, 'Clear');
+    if (!sess.solves.length) return;
+    const ok = await customConfirm('Clear Session', `Clear all ${sess.solves.length} solves from "${sess.name}"?`);
     if (!ok) return;
     sess.solves = [];
-    renderSidebar(); updateIdleDisplay();
+    deltaEl.className = 'timer-delta';
+    readoutEl.textContent = '0.00';
+    saveState();
+    syncUI();
     showToast('Session cleared');
   });
 
   document.getElementById('btnSidebarInspect').addEventListener('click', () => {
     if (getModeInfo(getActiveSession().mode).bld) return;
     state.settings.inspection = !state.settings.inspection;
-    saveState(); syncUI();
+    state.settings.sound = state.settings.inspection;
+    saveState();
+    syncUI();
   });
+
   document.getElementById('btnSidebarSound').addEventListener('click', () => {
     state.settings.sound = !state.settings.sound;
-    saveState(); syncUI();
-  });
-
-  document.getElementById('btnNewScramble').addEventListener('click', loadNewScramble);
-
-  // MBLD Controls
-  document.getElementById('mbldCountSelect').addEventListener('change', (e) => {
-    state.settings.mbldCount = parseInt(e.target.value, 10) || 3;
-    e.target.blur();
+    if (state.settings.sound) ensureAudio();
     saveState();
-    loadNewScramble();
-  });
-  document.getElementById('btnMbldPrev').addEventListener('click', () => {
-    if (!currentBundle || !currentBundle.isMbld) return;
-    mbldViewIdx = (mbldViewIdx - 1 + currentBundle.cubes.length) % currentBundle.cubes.length;
-    renderCurrentScramble();
-  });
-  document.getElementById('btnMbldNext').addEventListener('click', () => {
-    if (!currentBundle || !currentBundle.isMbld) return;
-    mbldViewIdx = (mbldViewIdx + 1) % currentBundle.cubes.length;
-    renderCurrentScramble();
+    syncUI();
   });
 
-  // Inspector Modal
-  document.getElementById('btnCloseInspect').addEventListener('click', closeInspector);
-  document.getElementById('inspectModal').addEventListener('click', (e) => { if (e.target.id === 'inspectModal') closeInspector(); });
-  document.getElementById('btnInspectCopy').addEventListener('click', (e) => {
-    const sv = getActiveSession().solves[inspectedIdx];
-    if (sv) copyToClipboard(sv.scramble, e.currentTarget);
+  readoutEl.addEventListener('click', () => {
+    if (timerPhase !== 'IDLE') return;
+    const sess = getActiveSession();
+    if (sess.solves.length > 0) openSolveInspector(sess.solves.length - 1);
   });
+
+  // Solve Inspector Actions
+  document.getElementById('btnCloseInspect').addEventListener('click', () => {
+    document.getElementById('inspectModal').classList.remove('open');
+  });
+
   document.getElementById('btnInspectPlus2').addEventListener('click', () => {
-    const sv = getActiveSession().solves[inspectedIdx];
+    const sess = getActiveSession();
+    const sv = sess.solves[inspectedSolveIndex];
     if (!sv) return;
     sv.penalty = sv.penalty === '+2' ? null : '+2';
-    renderSidebar(); updateIdleDisplay(); openInspector(inspectedIdx);
+    saveState(); renderSidebar(); openSolveInspector(inspectedSolveIndex);
   });
+
   document.getElementById('btnInspectDNF').addEventListener('click', () => {
-    const sv = getActiveSession().solves[inspectedIdx];
+    const sess = getActiveSession();
+    const sv = sess.solves[inspectedSolveIndex];
     if (!sv) return;
     sv.penalty = sv.penalty === 'DNF' ? null : 'DNF';
-    renderSidebar(); updateIdleDisplay(); openInspector(inspectedIdx);
+    saveState(); renderSidebar(); openSolveInspector(inspectedSolveIndex);
   });
-  document.getElementById('btnInspectRetry').addEventListener('click', () => {
-    const sv = getActiveSession().solves[inspectedIdx];
+
+  document.getElementById('btnInspectCopy').addEventListener('click', () => {
+    const sv = getActiveSession().solves[inspectedSolveIndex];
     if (!sv) return;
-    currentBundle = { scramble: sv.scramble, hints: sv.hints || [], svg: sv.svg || '' };
-    renderCurrentScramble();
-    closeInspector();
-    showToast('Scramble loaded for retry');
+    const ta = document.createElement('textarea');
+    ta.value = sv.scramble;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Scramble copied'); } catch (_) {}
+    ta.remove();
   });
+
+  document.getElementById('btnInspectRetry').addEventListener('click', () => {
+    const sv = getActiveSession().solves[inspectedSolveIndex];
+    if (!sv) return;
+    document.getElementById('inspectModal').classList.remove('open');
+    setNewScramble({ scramble: sv.scramble, hints: sv.hints || [], svg: sv.svg || '' });
+    showToast('Loaded scramble for retry');
+  });
+
   document.getElementById('btnInspectDelete').addEventListener('click', () => {
-    if (inspectedIdx < 0) return;
-    getActiveSession().solves.splice(inspectedIdx, 1);
-    renderSidebar(); updateIdleDisplay(); closeInspector();
+    const sess = getActiveSession();
+    if (inspectedSolveIndex < 0 || inspectedSolveIndex >= sess.solves.length) return;
+    sess.solves.splice(inspectedSolveIndex, 1);
+    document.getElementById('inspectModal').classList.remove('open');
+    saveState(); renderSidebar();
     showToast('Solve deleted');
   });
 
-  // Settings Modal
+  // Settings & Themes
+  function renderThemeCards() {
+    const grid = document.getElementById('themesGrid');
+    grid.innerHTML = '';
+    THEMES.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'theme-card' + (state.settings.theme === t.id ? ' active' : '');
+      card.style.background = t.s1;
+      card.style.borderColor = state.settings.theme === t.id ? t.ac : t.bd;
+      card.style.color = t.tx;
+      card.innerHTML = `
+        <div class="theme-dots">
+          <span class="theme-dot" style="background:${t.bg}"></span>
+          <span class="theme-dot" style="background:${t.ac}"></span>
+          <span class="theme-dot" style="background:${t.tx}"></span>
+        </div>
+        <div class="theme-name">${t.name}</div>
+      `;
+      card.addEventListener('click', () => {
+        state.settings.theme = t.id;
+        saveState();
+        applyTheme(t.id);
+        renderThemeCards();
+      });
+      grid.appendChild(card);
+    });
+  }
+
   document.getElementById('btnOpenSettings').addEventListener('click', () => {
+    renderThemeCards();
     document.getElementById('settingsModal').classList.add('open');
   });
   document.getElementById('btnCloseSettings').addEventListener('click', () => {
     document.getElementById('settingsModal').classList.remove('open');
   });
-  document.getElementById('settingsModal').addEventListener('click', (e) => {
-    if (e.target.id === 'settingsModal') e.target.classList.remove('open');
-  });
 
   document.getElementById('optShowScramble').addEventListener('change', (e) => {
-    state.settings.showScramble = e.target.checked; saveState(); syncUI();
+    state.settings.showScramble = e.target.checked;
+    saveState(); renderScramble();
   });
   document.getElementById('optShowHints').addEventListener('change', (e) => {
-    state.settings.showHints = e.target.checked; saveState(); syncUI();
+    state.settings.showHints = e.target.checked;
+    saveState(); renderScramble();
   });
   document.getElementById('optVoice').addEventListener('change', (e) => {
-    state.settings.voice = e.target.checked; saveState(); syncUI();
+    state.settings.voice = e.target.checked;
+    saveState();
   });
   document.getElementById('optHideSolving').addEventListener('change', (e) => {
-    state.settings.hideSolving = e.target.checked; saveState(); syncUI();
+    state.settings.hideSolving = e.target.checked;
+    saveState();
   });
 
-  // JSON & csTimer Export / Import
+  // JSON / csTimer Export & Import
   document.getElementById('btnExportJson').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'nightmare-timer-backup.json';
+    a.download = `nightmare-timer-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     showToast('Backup exported');
   });
+
   document.getElementById('btnImportJson').addEventListener('click', () => {
     document.getElementById('importFileInput').click();
   });
+
   document.getElementById('importFileInput').addEventListener('change', (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
-        if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
-          state = parsed;
-          saveState(); applyTheme(state.settings.theme); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
-          showToast('Backup imported');
-        } else if (parsed && parsed.session1 && Array.isArray(parsed.session1)) {
-          const imported = [];
-          Object.keys(parsed).forEach(k => {
-            if (k.startsWith('session') && Array.isArray(parsed[k]) && parsed[k].length > 0) {
-              const solves = parsed[k].map(item => ({
-                timeMs: item[0][1],
-                penalty: item[0][0] === -1 ? 'DNF' : (item[0][0] === 2000 ? '+2' : null),
-                scramble: item[1] || '',
-                mode: 'wca_3x3',
-                hints: [],
-                svg: '',
-                timestamp: item[3] ? item[3] * 1000 : Date.now()
-              })).reverse();
-              imported.push({ id: 'cs_' + k + '_' + Date.now(), name: 'csTimer ' + k, mode: 'wca_3x3', solves });
+        const data = JSON.parse(String(reader.result));
+        if (data && Array.isArray(data.sessions) && data.sessions.length > 0) {
+          state = data;
+          saveState(); setNewScramble(); syncUI();
+          showToast('Nightmare Timer backup restored');
+        } else if (data && typeof data === 'object') {
+          let importedCount = 0;
+          Object.keys(data).forEach(k => {
+            if (k.startsWith('session') && Array.isArray(data[k]) && data[k].length > 0) {
+              const solves = data[k].map(row => {
+                const pen = row[0][0] === -1 ? 'DNF' : (row[0][0] === 2000 ? '+2' : null);
+                return {
+                  id: 'imp_' + Math.random().toString(36).slice(2, 8),
+                  timeMs: row[0][1] || 0,
+                  penalty: pen,
+                  scramble: row[1] || '',
+                  hints: [],
+                  svg: '',
+                  mode: 'cfop_wy',
+                  timestamp: (row[3] || Math.floor(Date.now() / 1000)) * 1000
+                };
+              });
+              state.sessions.push({
+                id: 'sess_imp_' + Date.now() + '_' + importedCount,
+                name: `Imported ${k}`,
+                mode: 'cfop_wy',
+                solves
+              });
+              importedCount++;
             }
           });
-          if (imported.length > 0) {
-            state.sessions = state.sessions.concat(imported);
-            state.activeSessionId = imported[0].id;
-            saveState(); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
-            showToast(`Imported ${imported.length} csTimer session(s)`);
-          } else showToast('No solves found');
-        } else showToast('Unrecognized JSON format');
-      } catch (_) { showToast('Invalid JSON file'); }
+          if (importedCount > 0) {
+            state.activeSessionId = state.sessions[state.sessions.length - 1].id;
+            saveState(); setNewScramble(); syncUI();
+            showToast(`Imported ${importedCount} csTimer session(s)`);
+          } else {
+            showToast('Unrecognized JSON format');
+          }
+        }
+      } catch (_) {
+        showToast('Invalid JSON file');
+      }
+      e.target.value = '';
     };
     reader.readAsText(file);
-    e.target.value = '';
+  });
+
+  // Close backdrops on outside click
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd && bd.id !== 'dialogModal') bd.classList.remove('open');
+    });
   });
 
   /* ============================================================================
-   * 14. INSTANT BOOTSTRAP
+   * 13. INSTANT BOOT
    * ============================================================================ */
-  buildEventUI();
-  applyTheme(state.settings.theme);
+  populateModeDropdowns();
+  setNewScramble();
   syncUI();
-  renderSidebar();
-  loadNewScramble();
-  updateIdleDisplay();
 })();
 </script>
 </body>
