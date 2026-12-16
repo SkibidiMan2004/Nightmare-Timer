@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nightmare Timer" />
+  <title>NIGHTMARE TIMER</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface2: #1b2130;
+      --border: #262e40;
+      --text: #eef2f9;
+      --muted: #8a95ab;
+      --accent: #ff4757;
+      --accent-glow: rgba(255, 71, 87, 0.18);
+      --danger: #ff4757;
+      --success: #2ed573;
+      --warn: #ffa502;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      user-select: none;
+      -webkit-user-select: none;
+      overscroll-behavior: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    /* =========================================================================
+     * HEADER
+     * ========================================================================= */
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      flex-shrink: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .brand-title {
+      font-size: clamp(1.6rem, 2.3vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      font-family: var(--font-sans);
+      outline: none;
+      max-width: 260px;
+      transition: border-color 0.12s ease;
+    }
+    select:focus { border-color: var(--accent); }
+
+    .btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface2); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+    .btn.active-pill { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+    .btn.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+    .btn.compact { padding: 5px 9px; font-size: 0.74rem; }
+
+    /* =========================================================================
+     * WORKSPACE & SIDEBAR
+     * ========================================================================= */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    aside.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 13px;
+      gap: 11px;
+      min-height: 0;
+      overflow: hidden;
+      transition: opacity 0.12s ease;
+    }
+
+    .sidebar-block { display: flex; flex-direction: column; gap: 7px; }
+    .block-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #sessionSelect { width: 100%; max-width: none; }
+
+    .session-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .inspect-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+    .inspect-toggle-btn {
+      flex: 1;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+    .inspect-toggle-btn.locked-bld { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
+    .sound-icon-btn { width: 36px; padding: 6px 0; font-size: 0.92rem; border-radius: 7px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .stat-name { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .solves-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 3px;
+      min-height: 0;
+    }
+    .solves-list::-webkit-scrollbar { width: 5px; }
+    .solves-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .solve-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.1s ease, background 0.1s ease;
+    }
+    .solve-row:hover { border-color: var(--accent); background: var(--surface2); }
+    .solve-row-left { display: flex; align-items: baseline; gap: 7px; }
+    .solve-idx { font-size: 0.68rem; color: var(--muted); min-width: 26px; }
+    .solve-time { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .solve-row-right { display: flex; align-items: center; gap: 6px; }
+    .row-delta { font-size: 0.67rem; font-weight: 700; }
+    .row-delta.faster { color: var(--success); }
+    .row-delta.slower { color: var(--danger); }
+    .row-delta.tied { color: var(--muted); }
+    .empty-history {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 18px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    /* =========================================================================
+     * MAIN TIMER STAGE
+     * ========================================================================= */
+    main.stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px 16px;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      transition: box-shadow 0.15s ease;
+    }
+    main.stage.flash-8s { box-shadow: inset 0 0 0 4px var(--warn); }
+    main.stage.glow-12s { box-shadow: inset 0 0 0 5px #f97316, inset 0 0 42px rgba(249, 115, 22, 0.25); }
+    main.stage.glow-15s { box-shadow: inset 0 0 0 5px var(--danger), inset 0 0 48px rgba(255, 71, 87, 0.3); }
+
+    .scramble-panel {
+      width: 100%;
+      max-width: 960px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.12s ease;
+    }
+
+    .mbld-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+    .mbld-bar.visible { display: flex; }
+    .mbld-bar select { padding: 3px 7px; font-size: 0.74rem; }
+
+    .scramble-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .scramble-string {
+      font-family: var(--font-mono);
+      font-size: clamp(1.02rem, 1.9vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      line-height: 1.42;
+      text-align: center;
+      color: var(--text);
+      user-select: text;
+      -webkit-user-select: text;
+      white-space: pre-wrap;
+      max-height: 22vh;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .scramble-string.compact-long {
+      font-size: clamp(0.76rem, 1.15vw, 0.94rem);
+      line-height: 1.38;
+      letter-spacing: 0.3px;
+    }
+    .scramble-string.mega-lines {
+      font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+      line-height: 1.32;
+      text-align: center;
+    }
+
+    .hints-row {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+    .hints-row.hidden { display: none; }
+    .hint-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      color: var(--muted);
+    }
+    .hint-pill strong { color: var(--accent); font-weight: 700; }
+
+    /* Center Timer */
+    .timer-center {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(4.2rem, 10.5vw, 8.2rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: var(--text);
+      transition: color 0.08s ease, transform 0.08s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+    .timer-readout.holding { color: var(--danger); }
+    .timer-readout.ready { color: var(--success); transform: scale(1.03); }
+    .timer-readout.inspecting { color: var(--warn); }
+    .timer-readout.inspecting-pen { color: var(--danger); }
+    .timer-readout.solving-blind {
+      color: var(--muted);
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      letter-spacing: 5px;
+      cursor: default;
+    }
+
+    .timer-delta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: none;
+    }
+    .timer-delta.visible { display: inline-block; }
+    .timer-delta.faster { color: var(--success); }
+    .timer-delta.slower { color: var(--danger); }
+    .timer-delta.tied { color: var(--muted); }
+
+    .timer-prompt {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.5px;
+      min-height: 1.3em;
+    }
+    .timer-prompt.holding { color: var(--danger); font-weight: 800; font-size: 1.05rem; letter-spacing: 2px; }
+    .timer-prompt.ready { color: var(--success); font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; }
+    .timer-prompt.inspecting { color: var(--warn); font-weight: 700; }
+
+    /* 2D SVG Scramble Preview */
+    .svg-preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      max-width: 100%;
+      transition: opacity 0.12s ease;
+    }
+    .svg-preview-panel.hidden { display: none; }
+    .svg-preview-box svg {
+      display: block;
+      max-height: 156px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    /* Zen Mode while solving */
+    body.zen header.app-header,
+    body.zen aside.sidebar,
+    body.zen .scramble-panel,
+    body.zen .svg-preview-panel {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+     * TOASTS & MODALS
+     * ========================================================================= */
+    .toast-container {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 300;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.6);
+    }
+    .modal.wide { max-width: 820px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-scramble-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .modal-svg-box {
+      display: flex;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .modal-svg-box svg { max-height: 165px; width: auto; max-width: 100%; }
+
+    .modal-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* New Session Event Cards */
+    .event-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      max-height: 68vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .event-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .event-card-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .event-card-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mode-pick-btn {
+      justify-content: flex-start;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      text-align: left;
+    }
+
+    /* Settings */
+    .settings-heading {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-top: 2px;
+    }
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .toggle-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 8px;
+    }
+    .toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .theme-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+    .theme-card:hover { transform: translateY(-1px); }
+    .theme-card.active { border-width: 2px; border-color: var(--accent); }
+    .theme-dots { display: flex; gap: 4px; }
+    .theme-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.35); }
+    .theme-name { font-size: 0.69rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    @media (max-width: 860px) {
+      header.app-header { flex-wrap: wrap; padding: 10px 14px; }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 36vh; }
+      aside.sidebar { order: 2; border-right: none; border-top: 1px solid var(--border); }
+      main.stage { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-title">
+      <span class="brand-mark"></span>
+      <span>NIGHTMARE TIMER</span>
+    </div>
+    <div class="header-controls">
+      <select id="modeSelect" aria-label="Active WCA Event and Mode"></select>
+      <button class="btn" id="btnOpenSettings" type="button">⚙ Settings</button>
+    </div>
+  </header>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- 1. Sessions -->
+      <div class="sidebar-block">
+        <div class="block-label"><span>Session</span></div>
+        <select id="sessionSelect" aria-label="Active Session"></select>
+        <div class="session-actions">
+          <button class="btn compact primary" id="btnNewSession" type="button">+ New</button>
+          <button class="btn compact danger" id="btnDeleteSession" type="button">Delete</button>
+          <button class="btn compact danger" id="btnClearSession" type="button">Clear</button>
+        </div>
+      </div>
+
+      <!-- 2. Inspection & Audio Bar -->
+      <div class="sidebar-block">
+        <div class="inspect-bar">
+          <button class="btn inspect-toggle-btn" id="btnSidebarInspect" type="button">
+            <span>15s Inspection</span>
+            <strong id="sidebarInspectState">OFF</strong>
+          </button>
+          <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
+        </div>
+      </div>
+
+      <!-- 3. Stats -->
+      <div class="sidebar-block">
+        <div class="block-label"><span>WCA Stats</span></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-name">Best</div><div class="stat-value" id="statBest">-</div></div>
+          <div class="stat-card"><div class="stat-name">Mean</div><div class="stat-value" id="statMean">-</div></div>
+          <div class="stat-card"><div class="stat-name">Ao5</div><div class="stat-value" id="statAo5">-</div></div>
+          <div class="stat-card"><div class="stat-name">Ao12</div><div class="stat-value" id="statAo12">-</div></div>
+          <div class="stat-card"><div class="stat-name">Ao100</div><div class="stat-value" id="statAo100">-</div></div>
+          <div class="stat-card"><div class="stat-name">Ao500</div><div class="stat-value" id="statAo500">-</div></div>
+        </div>
+      </div>
+
+      <!-- 4. Solve History -->
+      <div class="block-label">
+        <span>Solves</span>
+        <span id="solveCount">0</span>
+      </div>
+      <div class="solves-list" id="solvesList"></div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="stage" id="mainStage">
+      <div class="scramble-panel">
+        <!-- MBLD Bar -->
+        <div class="mbld-bar" id="mbldBar">
+          <span>Cubes:</span>
+          <select id="mbldCountSelect"></select>
+          <button class="btn compact" id="btnMbldPrev" type="button">←</button>
+          <strong id="mbldCubeLabel">Cube 1 / 3</strong>
+          <button class="btn compact" id="btnMbldNext" type="button">→</button>
+        </div>
+
+        <div class="scramble-header-row">
+          <div class="scramble-string" id="scrambleText"></div>
+          <button class="btn compact" id="btnNewScramble" type="button" title="Generate New Scramble">↻</button>
+        </div>
+        <div class="hints-row hidden" id="hintsRow"></div>
+      </div>
+
+      <div class="timer-center">
+        <div class="timer-line">
+          <div class="timer-readout" id="timerReadout" title="Click to inspect latest solve">0.00</div>
+          <span class="timer-delta" id="timerDelta"></span>
+        </div>
+        <div class="timer-prompt" id="timerPrompt">Hold SPACEBAR</div>
+      </div>
+
+      <div class="svg-preview-panel" id="svgPreviewPanel">
+        <div class="svg-preview-box" id="svgPreviewBox"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- New Session Modal (All 17 WCA Events) -->
+  <div class="modal-backdrop" id="newSessionModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <span>Create New Session — All 17 WCA Events</span>
+        <button class="btn compact" id="btnCloseNewSession" type="button">✕ Close</button>
+      </div>
+      <div class="event-cards-grid" id="eventCardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Solve & Scramble Inspector Modal -->
+  <div class="modal-backdrop" id="inspectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="inspectTitle">Solve #1</span>
+        <button class="btn compact" id="btnCloseInspect" type="button">✕ Close</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <span style="font-family:var(--font-mono); font-size:1.85rem; font-weight:800;" id="inspectTime">0.00</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700;" id="inspectDelta"></span>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);" id="inspectMeta"></div>
+      </div>
+      <div id="inspectRaw" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); display:none;"></div>
+      <div class="modal-scramble-box" id="inspectScramble"></div>
+      <div class="hints-row" id="inspectHints" style="justify-content:flex-start;"></div>
+      <div class="modal-svg-box" id="inspectSvgBox"></div>
+      <div class="modal-btn-grid">
+        <button class="btn" id="btnInspectPlus2" type="button">+2 Penalty</button>
+        <button class="btn" id="btnInspectDNF" type="button">DNF Penalty</button>
+        <button class="btn" id="btnInspectCopy" type="button">Copy Scramble</button>
+        <button class="btn primary" id="btnInspectRetry" type="button">Retry This Scramble</button>
+      </div>
+      <button class="btn danger" id="btnInspectDelete" type="button" style="width:100%;">Delete Solve</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <span>Settings &amp; 30 Preset Themes</span>
+        <button class="btn compact" id="btnCloseSettings" type="button">✕ Close</button>
+      </div>
+      <div class="settings-heading">Display &amp; Timer Options</div>
+      <div class="toggles-grid">
+        <label class="toggle-row">
+          <span>Show Scramble (2D SVG Preview)</span>
+          <input type="checkbox" id="optShowScramble" />
+        </label>
+        <label class="toggle-row">
+          <span>Show Hints (Diagnostic Badges)</span>
+          <input type="checkbox" id="optShowHints" />
+        </label>
+        <label class="toggle-row">
+          <span>Inspection Voice Callouts</span>
+          <input type="checkbox" id="optVoice" />
+        </label>
+        <label class="toggle-row">
+          <span>Hide Time While Solving</span>
+          <input type="checkbox" id="optHideSolving" />
+        </label>
+      </div>
+
+      <div class="settings-heading">30 Curated Theme Presets</div>
+      <div class="themes-grid" id="themesGrid"></div>
+
+      <div class="settings-heading">Backup &amp; Restore (JSON / csTimer)</div>
+      <div class="modal-btn-grid">
+        <button class="btn" id="btnExportJson" type="button">Export JSON</button>
+        <button class="btn" id="btnImportJson" type="button">Import JSON / csTimer</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,.txt" style="display:none;" />
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div class="modal-backdrop" id="dialogModal">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-header"><span id="dialogTitle">Confirm</span></div>
+      <div id="dialogMessage" style="font-size:0.84rem; color:var(--muted); line-height:1.45;"></div>
+      <div class="modal-btn-grid">
+        <button class="btn" id="btnDialogCancel" type="button">Cancel</button>
+        <button class="btn primary" id="btnDialogOk" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================================
+   * 1. DYNAMIC INLINE PWA MANIFEST
+   * ============================================================================ */
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#0b0d12"/><rect x="20" y="20" width="26" height="26" rx="5" fill="#ff4757"/><rect x="51" y="20" width="26" height="26" rx="5" fill="#ffffff"/><rect x="82" y="20" width="26" height="26" rx="5" fill="#ffd60a"/><rect x="20" y="51" width="26" height="26" rx="5" fill="#00b85c"/><rect x="51" y="51" width="26" height="26" rx="5" fill="#ff4757"/><rect x="82" y="51" width="26" height="26" rx="5" fill="#1d6ef5"/><rect x="20" y="82" width="26" height="26" rx="5" fill="#ff8c00"/><rect x="51" y="82" width="26" height="26" rx="5" fill="#e63946"/><rect x="82" y="82" width="26" height="26" rx="5" fill="#ff4757"/></svg>`;
+    const mBlob = new Blob([JSON.stringify({
+      name: 'Nightmare Timer',
+      short_name: 'Nightmare',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#0b0d12',
+      theme_color: '#0b0d12',
+      icons: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon), sizes: '128x128', type: 'image/svg+xml', purpose: 'any maskable' }]
+    })], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(link);
+  } catch (_) {}
+
+  /* ============================================================================
+   * 2. ALL 17 WCA EVENTS & MODE CATALOG (BRACKET-FREE NAMES)
+   * ============================================================================ */
+  const EVENT_GROUPS = [
+    {
+      event: '3x3x3 Cube',
+      modes: [
+        { id: 'cfop_wy', name: 'CFOP Nightmare', puzzle: '3x3', bld: false },
+        { id: 'cfop_cn', name: 'CFOP CN Nightmare', puzzle: '3x3', bld: false },
+        { id: 'roux', name: 'Roux Nightmare', puzzle: '3x3', bld: false },
+        { id: 'zz', name: 'ZZ Nightmare', puzzle: '3x3', bld: false },
+        { id: 'petrus', name: 'Petrus Nightmare', puzzle: '3x3', bld: false },
+        { id: 'wca_3x3', name: '3x3 WCA Standard', puzzle: '3x3', bld: false }
+      ]
+    },
+    {
+      event: '3x3x3 One-Handed',
+      modes: [
+        { id: 'oh_cfop', name: 'OH CFOP Nightmare', puzzle: '3x3', bld: false },
+        { id: 'oh_roux', name: 'OH Roux Nightmare', puzzle: '3x3', bld: false }
+      ]
+    },
+    {
+      event: '3x3x3 Blindfolded',
+      modes: [
+        { id: 'bld_3style', name: '3-Style Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_m2op', name: 'M2/OP Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_op', name: 'OP Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_orozco', name: 'Orozco/Eka Nightmare', puzzle: '3x3', bld: true }
+      ]
+    },
+    {
+      event: '3x3x3 Fewest Moves',
+      modes: [
+        { id: 'fmc_block', name: 'FMC Blockbuilding Nightmare', puzzle: '3x3', bld: false },
+        { id: 'fmc_dr', name: 'FMC DR Nightmare', puzzle: '3x3', bld: false }
+      ]
+    },
+    {
+      event: '2x2x2 Cube',
+      modes: [
+        { id: '2x2_ortega', name: '2x2 Ortega Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_cll', name: '2x2 CLL Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_eg', name: '2x2 EG Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_std', name: '2x2 WCA Standard', puzzle: '2x2', bld: false }
+      ]
+    },
+    {
+      event: 'Pyraminx',
+      modes: [
+        { id: 'pyra_l4e', name: 'Pyraminx L4E Nightmare', puzzle: 'pyra', bld: false },
+        { id: 'pyra_top', name: 'Pyraminx Top-First Nightmare', puzzle: 'pyra', bld: false },
+        { id: 'pyra_std', name: 'Pyraminx WCA Standard', puzzle: 'pyra', bld: false }
+      ]
+    },
+    {
+      event: 'Skewb',
+      modes: [
+        { id: 'skewb_int', name: 'Skewb Sarah Int Nightmare', puzzle: 'skewb', bld: false },
+        { id: 'skewb_adv', name: 'Skewb Sarah Adv Nightmare', puzzle: 'skewb', bld: false },
+        { id: 'skewb_std', name: 'Skewb WCA Standard', puzzle: 'skewb', bld: false }
+      ]
+    },
+    {
+      event: 'Clock',
+      modes: [
+        { id: 'clock_flip', name: 'Clock Flip Nightmare', puzzle: 'clock', bld: false },
+        { id: 'clock_noflip', name: 'Clock No-Flip Nightmare', puzzle: 'clock', bld: false },
+        { id: 'clock_std', name: 'Clock WCA Standard', puzzle: 'clock', bld: false }
+      ]
+    },
+    {
+      event: 'Square-1',
+      modes: [
+        { id: 'sq1_vdb', name: 'Sq-1 Vandenbergh Nightmare', puzzle: 'sq1', bld: false },
+        { id: 'sq1_lin', name: 'Sq-1 Lin Nightmare', puzzle: 'sq1', bld: false },
+        { id: 'sq1_std', name: 'Sq-1 WCA Standard', puzzle: 'sq1', bld: false }
+      ]
+    },
+    {
+      event: '3x3x3 Multi-Blind',
+      modes: [
+        { id: 'mbld_3style', name: 'MBLD 3-Style Nightmare', puzzle: 'mbld', bld: true },
+        { id: 'mbld_m2op', name: 'MBLD M2/OP Nightmare', puzzle: 'mbld', bld: true }
+      ]
+    },
+    {
+      event: '4x4x4 Cube',
+      modes: [
+        { id: '4x4_yau', name: '4x4 Yau Nightmare', puzzle: '4x4', bld: false },
+        { id: '4x4_std', name: '4x4 WCA Standard', puzzle: '4x4', bld: false }
+      ]
+    },
+    {
+      event: '5x5x5 Cube',
+      modes: [
+        { id: '5x5_redux', name: '5x5 Redux Nightmare', puzzle: '5x5', bld: false },
+        { id: '5x5_std', name: '5x5 WCA Standard', puzzle: '5x5', bld: false }
+      ]
+    },
+    {
+      event: '6x6x6 Cube',
+      modes: [{ id: '6x6_std', name: '6x6 WCA Standard', puzzle: '6x6', bld: false }]
+    },
+    {
+      event: '7x7x7 Cube',
+      modes: [{ id: '7x7_std', name: '7x7 WCA Standard', puzzle: '7x7', bld: false }]
+    },
+    {
+      event: 'Megaminx',
+      modes: [{ id: 'mega_std', name: 'Megaminx WCA Standard', puzzle: 'mega', bld: false }]
+    },
+    {
+      event: '4x4x4 Blindfolded',
+      modes: [{ id: '4bld_std', name: '4BLD WCA Standard', puzzle: '4x4', bld: true }]
+    },
+    {
+      event: '5x5x5 Blindfolded',
+      modes: [{ id: '5bld_std', name: '5BLD WCA Standard', puzzle: '5x5', bld: true }]
+    }
+  ];
+
+  const MODE_MAP = {};
+  EVENT_GROUPS.forEach(g => g.modes.forEach(m => { MODE_MAP[m.id] = Object.assign({ event: g.event }, m); }));
+  function getModeInfo(id) { return MODE_MAP[id] || MODE_MAP['cfop_wy']; }
+
+  /* ============================================================================
+   * 3. 30 CURATED PRESET THEMES
+   * ============================================================================ */
+  const THEMES = [
+    { id: 'obsidian_night', name: 'Obsidian Night', bg: '#0b0d12', s1: '#131720', s2: '#1b2130', bd: '#262e40', tx: '#eef2f9', mu: '#8a95ab', ac: '#ff4757' },
+    { id: 'blood_moon', name: 'Blood Moon', bg: '#120709', s1: '#1d0b0e', s2: '#291015', bd: '#421921', tx: '#fce8ec', mu: '#b07882', ac: '#e11d48' },
+    { id: 'terminal_green', name: 'Terminal Green', bg: '#050a06', s1: '#0a140c', s2: '#102114', bd: '#1d3d24', tx: '#b8f7c4', mu: '#529460', ac: '#00ff66' },
+    { id: 'cyber_cyan', name: 'Cyber Cyan', bg: '#06111c', s1: '#0b1d2e', s2: '#112a42', bd: '#1c4063', tx: '#e0f2fe', mu: '#7aa5c7', ac: '#06b6d4' },
+    { id: 'tokyo_neon', name: 'Tokyo Neon', bg: '#1a1b26', s1: '#24283b', s2: '#2c324a', bd: '#3b4261', tx: '#c0caf5', mu: '#7aa2f7', ac: '#f7768e' },
+    { id: 'dracula', name: 'Dracula', bg: '#282a36', s1: '#313442', s2: '#3b3e4f', bd: '#44475a', tx: '#f8f8f2', mu: '#9ca3c4', ac: '#bd93f9' },
+    { id: 'nord_frost', name: 'Nord Frost', bg: '#2e3440', s1: '#3b4252', s2: '#434c5e', bd: '#4c566a', tx: '#eceff4', mu: '#9aa5b8', ac: '#88c0d0' },
+    { id: 'gruvbox_dark', name: 'Gruvbox Dark', bg: '#1d2021', s1: '#282828', s2: '#32302f', bd: '#504945', tx: '#ebdbb2', mu: '#a89984', ac: '#fe8019' },
+    { id: 'solarized_dark', name: 'Solarized Dark', bg: '#002b36', s1: '#073642', s2: '#0d4250', bd: '#185363', tx: '#eee8d5', mu: '#839496', ac: '#2aa198' },
+    { id: 'catppuccin_mocha', name: 'Catppuccin Mocha', bg: '#1e1e2e', s1: '#27273a', s2: '#313244', bd: '#45475a', tx: '#cdd6f4', mu: '#9399b2', ac: '#cba6f7' },
+    { id: 'synthwave', name: 'Synthwave', bg: '#181028', s1: '#23173a', s2: '#2e1f4d', bd: '#472f73', tx: '#ffe8ff', mu: '#b894d6', ac: '#ff7edb' },
+    { id: 'carbon_gold', name: 'Carbon Gold', bg: '#0a0a0c', s1: '#141418', s2: '#1f1f26', bd: '#333022', tx: '#faf6e6', mu: '#a69d7e', ac: '#fbbf24' },
+    { id: 'crimson_steel', name: 'Crimson Steel', bg: '#121317', s1: '#1b1d24', s2: '#242730', bd: '#363a47', tx: '#eef0f5', mu: '#8e95a8', ac: '#ef4444' },
+    { id: 'deep_ocean', name: 'Deep Ocean', bg: '#07131f', s1: '#0d1f33', s2: '#142d47', bd: '#20446b', tx: '#dbeafe', mu: '#7da2cc', ac: '#38bdf8' },
+    { id: 'forest_moss', name: 'Forest Moss', bg: '#0b140e', s1: '#122117', s2: '#1a2e20', bd: '#294733', tx: '#e6f5ea', mu: '#7ea88b', ac: '#22c55e' },
+    { id: 'lavender_dusk', name: 'Lavender Dusk', bg: '#14121f', s1: '#1e1b2e', s2: '#28243d', bd: '#3d375c', tx: '#efebff', mu: '#9b91c4', ac: '#a78bfa' },
+    { id: 'sunset_ember', name: 'Sunset Ember', bg: '#1a100c', s1: '#261712', s2: '#331f18', bd: '#4f3025', tx: '#ffede6', mu: '#b88b7d', ac: '#f97316' },
+    { id: 'paper_light', name: 'Paper Light', bg: '#f5f6f8', s1: '#ffffff', s2: '#edf0f4', bd: '#d8dee9', tx: '#1a202c', mu: '#64748b', ac: '#e11d48' },
+    { id: 'arctic_white', name: 'Arctic White', bg: '#eef5fb', s1: '#ffffff', s2: '#e1edf7', bd: '#c5d9eb', tx: '#0f2537', mu: '#54738c', ac: '#0284c7' },
+    { id: 'matcha_cream', name: 'Matcha Cream', bg: '#f3f6f0', s1: '#ffffff', s2: '#e6ede0', bd: '#cddbc2', tx: '#1c2b1a', mu: '#5c7559', ac: '#16a34a' },
+    { id: 'espresso', name: 'Espresso', bg: '#16110e', s1: '#211915', s2: '#2e231d', bd: '#47362d', tx: '#f5ebe4', mu: '#a89285', ac: '#d97706' },
+    { id: 'midnight_violet', name: 'Midnight Violet', bg: '#0d0614', s1: '#180c24', s2: '#241236', bd: '#3f1e5e', tx: '#f5e6ff', mu: '#a47ec4', ac: '#c084fc' },
+    { id: 'matrix_acid', name: 'Matrix Acid', bg: '#0a0e0a', s1: '#121a12', s2: '#1a261a', bd: '#293d29', tx: '#ecffec', mu: '#7fa87f', ac: '#84cc16' },
+    { id: 'desert_sand', name: 'Desert Sand', bg: '#1a1510', s1: '#261f17', s2: '#33291f', bd: '#4d3e2f', tx: '#f5eadf', mu: '#b09b84', ac: '#eab308' },
+    { id: 'slate_mono', name: 'Slate Mono', bg: '#0f1115', s1: '#181b21', s2: '#22262e', bd: '#343a46', tx: '#f1f5f9', mu: '#94a3b8', ac: '#e2e8f0' },
+    { id: 'cherry_blossom', name: 'Cherry Blossom', bg: '#170f14', s1: '#24171f', s2: '#301f29', bd: '#4a303f', tx: '#fcebf5', mu: '#b588a2', ac: '#f472b6' },
+    { id: 'cobalt_pro', name: 'Cobalt Pro', bg: '#0a1428', s1: '#101f3d', s2: '#172b52', bd: '#244075', tx: '#e6f0ff', mu: '#82a0d1', ac: '#3b82f6' },
+    { id: 'magma_core', name: 'Magma Core', bg: '#140c0a', s1: '#211310', s2: '#2e1b16', bd: '#4a2b23', tx: '#ffece6', mu: '#b58476', ac: '#ff5722' },
+    { id: 'emerald_vault', name: 'Emerald Vault', bg: '#071410', s1: '#0d211b', s2: '#132e26', bd: '#1e473b', tx: '#e6faf3', mu: '#76ab99', ac: '#10b981' },
+    { id: 'rose_quartz', name: 'Rose Quartz', bg: '#191014', s1: '#26181e', s2: '#332028', bd: '#4f323f', tx: '#fdf0f5', mu: '#b88c9e', ac: '#fb7185' }
+  ];
+
+  /* ============================================================================
+   * 4. OFFLINE WEB AUDIO SYNTHESIZER + VOICE CALLOUTS
+   * ============================================================================ */
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playBeep(freq, dur, type = 'sine', vol = 0.15, delaySec = 0) {
+    if (!state.settings.sound) return;
+    try {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delaySec;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    } catch (_) {}
+  }
+
+  const SFX = {
+    ready() { playBeep(880, 0.09, 'triangle', 0.16, 0); },
+    cue8s() { playBeep(660, 0.11, 'sine', 0.16, 0); },
+    cue12s() {
+      playBeep(880, 0.09, 'triangle', 0.16, 0);
+      playBeep(880, 0.11, 'triangle', 0.18, 0.13);
+    },
+    cue15s() {
+      playBeep(440, 0.12, 'sawtooth', 0.13, 0);
+      playBeep(330, 0.18, 'sawtooth', 0.14, 0.13);
+    },
+    cue17s() {
+      if (!state.settings.sound) return;
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.35);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } catch (_) {}
+    }
+  };
+
+  function speakCue(text) {
+    if (!state.settings.sound || !state.settings.voice) return;
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.12;
+        u.volume = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (_) {}
+  }
+
+  /* ============================================================================
+   * 5. PUZZLE SIMULATORS & 2D SVG RENDERERS (ALL 17 WCA EVENTS)
+   * ============================================================================ */
+  const WCA_COLORS = ['#ffffff', '#e63946', '#00b85c', '#ffd60a', '#ff8c00', '#1d6ef5']; // 0:U, 1:R, 2:F, 3:D, 4:L, 5:B
+
+  /* ---- 5A. GENERIC NxN SIMULATOR (2x2 through 7x7) ---- */
+  function createNxN(n) {
+    const f = [];
+    for (let i = 0; i < 6; i++) {
+      const arr = new Uint8Array(n * n);
+      arr.fill(i);
+      f.push(arr);
+    }
+    return { n, f };
+  }
+
+  function rotFaceCW(arr, n) {
+    const out = new Uint8Array(n * n);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        out[c * n + (n - 1 - r)] = arr[r * n + c];
+      }
+    }
+    arr.set(out);
+  }
+
+  function applyNxNSingle(cube, faceIdx, width) {
+    const n = cube.n, f = cube.f;
+    // Rotate outer face CW
+    rotFaceCW(f[faceIdx], n);
+    if (width === n) {
+      // Opposite face rotates CCW (3 CW)
+      const opp = (faceIdx + 3) % 6;
+      rotFaceCW(f[opp], n); rotFaceCW(f[opp], n); rotFaceCW(f[opp], n);
+    }
+    const tmp = new Uint8Array(n);
+    for (let d = 0; d < width; d++) {
+      const k = n - 1 - d;
+      if (faceIdx === 0) { // U: F->L->B->R->F on row d
+        for (let i = 0; i < n; i++) tmp[i] = f[2][d * n + i];
+        for (let i = 0; i < n; i++) f[2][d * n + i] = f[1][d * n + i];
+        for (let i = 0; i < n; i++) f[1][d * n + i] = f[5][d * n + i];
+        for (let i = 0; i < n; i++) f[5][d * n + i] = f[4][d * n + i];
+        for (let i = 0; i < n; i++) f[4][d * n + i] = tmp[i];
+      } else if (faceIdx === 3) { // D: F->R->B->L->F on row k
+        for (let i = 0; i < n; i++) tmp[i] = f[2][k * n + i];
+        for (let i = 0; i < n; i++) f[2][k * n + i] = f[4][k * n + i];
+        for (let i = 0; i < n; i++) f[4][k * n + i] = f[5][k * n + i];
+        for (let i = 0; i < n; i++) f[5][k * n + i] = f[1][k * n + i];
+        for (let i = 0; i < n; i++) f[1][k * n + i] = tmp[i];
+      } else if (faceIdx === 1) { // R: F col k -> U col k -> B col d (rev) -> D col k -> F col k
+        for (let i = 0; i < n; i++) tmp[i] = f[2][i * n + k];
+        for (let i = 0; i < n; i++) f[2][i * n + k] = f[3][i * n + k];
+        for (let i = 0; i < n; i++) f[3][i * n + k] = f[5][(n - 1 - i) * n + d];
+        for (let i = 0; i < n; i++) f[5][(n - 1 - i) * n + d] = f[0][i * n + k];
+        for (let i = 0; i < n; i++) f[0][i * n + k] = tmp[i];
+      } else if (faceIdx === 4) { // L: U col d -> F col d -> D col d -> B col k (rev) -> U col d
+        for (let i = 0; i < n; i++) tmp[i] = f[0][i * n + d];
+        for (let i = 0; i < n; i++) f[0][i * n + d] = f[5][(n - 1 - i) * n + k];
+        for (let i = 0; i < n; i++) f[5][(n - 1 - i) * n + k] = f[3][i * n + d];
+        for (let i = 0; i < n; i++) f[3][i * n + d] = f[2][i * n + d];
+        for (let i = 0; i < n; i++) f[2][i * n + d] = tmp[i];
+      } else if (faceIdx === 2) { // F: U row k -> R col d -> D row d (rev) -> L col k (rev) -> U row k
+        for (let i = 0; i < n; i++) tmp[i] = f[0][k * n + i];
+        for (let i = 0; i < n; i++) f[0][k * n + i] = f[4][(n - 1 - i) * n + k];
+        for (let i = 0; i < n; i++) f[4][(n - 1 - i) * n + k] = f[3][d * n + (n - 1 - i)];
+        for (let i = 0; i < n; i++) f[3][d * n + (n - 1 - i)] = f[1][i * n + d];
+        for (let i = 0; i < n; i++) f[1][i * n + d] = tmp[i];
+      } else if (faceIdx === 5) { // B: U row d -> L col d (rev) -> D row k -> R col k (rev) -> U row d
+        for (let i = 0; i < n; i++) tmp[i] = f[0][d * n + i];
+        for (let i = 0; i < n; i++) f[0][d * n + i] = f[1][i * n + k];
+        for (let i = 0; i < n; i++) f[1][i * n + k] = f[3][k * n + (n - 1 - i)];
+        for (let i = 0; i < n; i++) f[3][k * n + (n - 1 - i)] = f[4][(n - 1 - i) * n + d];
+        for (let i = 0; i < n; i++) f[4][(n - 1 - i) * n + d] = tmp[i];
+      }
+    }
+  }
+
+  function applyNxNMoveStr(cube, tok) {
+    if (!tok) return;
+    const m = tok.match(/^([23]?)([URFDLB])(w?)([2']?)$/);
+    if (!m) return;
+    const faceIdx = 'URFDLB'.indexOf(m[2]);
+    let width = 1;
+    if (m[3] === 'w') width = m[1] ? parseInt(m[1], 10) : 2;
+    const reps = m[4] === '2' ? 2 : (m[4] === "'" ? 3 : 1);
+    for (let r = 0; r < reps; r++) applyNxNSingle(cube, faceIdx, width);
+  }
+
+  function applyNxNScramble(n, str) {
+    const c = createNxN(n);
+    const toks = (str || '').trim().split(/\s+/).filter(Boolean);
+    for (let i = 0; i < toks.length; i++) applyNxNMoveStr(c, toks[i]);
+    return c;
+  }
+
+  function renderNxNSVG(cube) {
+    const n = cube.n;
+    const cell = n <= 3 ? 16 : (n === 4 ? 12 : (n === 5 ? 10 : (n === 6 ? 8.5 : 7.5)));
+    const gap = n <= 4 ? 1.5 : 1;
+    const fSize = n * cell + (n - 1) * gap;
+    const pad = 5;
+    const W = fSize * 4 + pad * 5;
+    const H = fSize * 3 + pad * 4;
+    const layout = [[0,1,0],[4,0,1],[2,1,1],[1,2,1],[5,3,1],[3,1,2]];
+    let rects = '';
+    for (const [fi, gx, gy] of layout) {
+      const ox = pad + gx * (fSize + pad);
+      const oy = pad + gy * (fSize + pad);
+      const arr = cube.f[fi];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const x = (ox + c * (cell + gap)).toFixed(1);
+          const y = (oy + r * (cell + gap)).toFixed(1);
+          rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="${n <= 4 ? 2 : 1}" fill="${WCA_COLORS[arr[r * n + c]]}" stroke="#111" stroke-width="0.6"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  }
+
+  /* ---- 5B. 3x3 CUBIE + NIGHTMARE EVALUATOR ---- */
+  const MOVE_FACES = ['U', 'R', 'F', 'D', 'L', 'B'];
+  const MOVE_MODS = ['', '2', "'"];
+  const BASE_CP = [
+    [3,0,1,2,4,5,6,7],[4,1,2,0,7,5,6,3],[1,5,2,3,0,4,6,7],
+    [0,1,2,3,5,6,7,4],[0,2,6,3,4,1,5,7],[0,1,3,7,4,5,2,6]
+  ];
+  const BASE_CO = [
+    [0,0,0,0,0,0,0,0],[2,0,0,1,1,0,0,2],[1,2,0,0,2,1,0,0],
+    [0,0,0,0,0,0,0,0],[0,1,2,0,0,2,1,0],[0,0,1,2,0,0,2,1]
+  ];
+  const BASE_EP = [
+    [3,0,1,2,4,5,6,7,8,9,10,11],[8,1,2,3,11,5,6,7,4,9,10,0],[0,9,2,3,4,8,6,7,1,5,10,11],
+    [0,1,2,3,5,6,7,4,8,9,10,11],[0,1,10,3,4,5,9,7,8,2,6,11],[0,1,2,11,4,5,6,10,8,9,3,7]
+  ];
+  const BASE_EO = [
+    [0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,1,0,0,1,1,0,0],
+    [0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,1,1]
+  ];
+
+  function mulCubie(a, b) {
+    const cp = new Uint8Array(8), co = new Uint8Array(8), ep = new Uint8Array(12), eo = new Uint8Array(12);
+    for (let i = 0; i < 8; i++) { cp[i] = a.cp[b.cp[i]]; co[i] = (a.co[b.cp[i]] + b.co[i]) % 3; }
+    for (let i = 0; i < 12; i++) { ep[i] = a.ep[b.ep[i]]; eo[i] = (a.eo[b.ep[i]] + b.eo[i]) & 1; }
+    return { cp, co, ep, eo };
+  }
+  const MOVES_18 = [];
+  for (let f = 0; f < 6; f++) {
+    const m1 = { cp: Uint8Array.from(BASE_CP[f]), co: Uint8Array.from(BASE_CO[f]), ep: Uint8Array.from(BASE_EP[f]), eo: Uint8Array.from(BASE_EO[f]) };
+    const m2 = mulCubie(m1, m1);
+    const m3 = mulCubie(m2, m1);
+    MOVES_18.push(m1, m2, m3);
+  }
+  const CORNER_F = [[8,9,20],[6,18,38],[0,36,47],[2,45,11],[29,26,15],[27,44,24],[33,53,42],[35,17,51]];
+  const CORNER_C = [[0,1,2],[0,2,4],[0,4,5],[0,5,1],[3,2,1],[3,4,2],[3,5,4],[3,1,5]];
+  const EDGE_F = [[5,10],[7,19],[3,37],[1,46],[32,16],[28,25],[30,43],[34,52],[23,12],[21,41],[50,39],[48,14]];
+  const EDGE_C = [[0,1],[0,2],[0,4],[0,5],[3,1],[3,2],[3,4],[3,5],[2,1],[2,4],[5,4],[5,1]];
+  const STICKER_EDGES = [
+    [7,19,0,2],[5,10,0,1],[1,46,0,5],[3,37,0,4],[28,25,3,2],[32,16,3,1],
+    [34,52,3,5],[30,43,3,4],[23,12,2,1],[21,41,2,4],[48,14,5,1],[50,39,5,4]
+  ];
+  const CORNER_ADJ_E = [[0,1,8],[1,2,9],[2,3,10],[3,0,11],[4,5,8],[5,6,9],[6,7,10],[7,4,11]];
+
+  function applyMove18(c, idx, tCp, tCo, tEp, tEo) {
+    const m = MOVES_18[idx];
+    for (let i = 0; i < 8; i++) { const s = m.cp[i]; tCp[i] = c.cp[s]; tCo[i] = (c.co[s] + m.co[i]) % 3; }
+    for (let i = 0; i < 12; i++) { const s = m.ep[i]; tEp[i] = c.ep[s]; tEo[i] = (c.eo[s] + m.eo[i]) & 1; }
+    c.cp.set(tCp); c.co.set(tCo); c.ep.set(tEp); c.eo.set(tEo);
+  }
+
+  function cubieTo54(c) {
+    const s = new Uint8Array(54);
+    for (let f = 0; f < 6; f++) s[f * 9 + 4] = f;
+    for (let i = 0; i < 8; i++) {
+      const p = c.cp[i], o = c.co[i];
+      for (let k = 0; k < 3; k++) s[CORNER_F[i][(k + o) % 3]] = CORNER_C[p][k];
+    }
+    for (let i = 0; i < 12; i++) {
+      const p = c.ep[i], o = c.eo[i];
+      for (let k = 0; k < 2; k++) s[EDGE_F[i][(k + o) & 1]] = EDGE_C[p][k];
+    }
+    return s;
+  }
+
+  function genCanonicalMoves(len, facesCount = 6) {
+    const out = new Uint8Array(len);
+    let last = -1, prev = -1;
+    for (let i = 0; i < len; i++) {
+      let f;
+      while (true) {
+        f = (Math.random() * facesCount) | 0;
+        if (f === last) continue;
+        if (prev !== -1 && (last % 3 === prev % 3) && f === prev) continue;
+        break;
+      }
+      out[i] = f * 3 + ((Math.random() * 3) | 0);
+      prev = last; last = f;
+    }
+    return out;
+  }
+
+  function faceCrossPain(s, col) {
+    let pain = 0, solved = 0, trapped = 0;
+    const opp = (col + 3) % 6;
+    for (const [a, b, fa, fb] of STICKER_EDGES) {
+      const ca = s[a], cb = s[b];
+      if (ca !== col && cb !== col) continue;
+      const onA = ca === col;
+      const cf = onA ? fa : fb, sf = onA ? fb : fa, sc = onA ? cb : ca;
+      if (cf === col) { if (sc === sf) { solved++; pain -= 15; } else pain += 5; }
+      else if (cf === opp) pain += 4;
+      else { if (sf === col) { trapped++; pain += 9; } else pain += 6; }
+    }
+    if (solved > 0) pain -= 14;
+    return { pain, solved, trapped };
+  }
+
+  function analyzeCycles(perm, ori, bufIdx) {
+    const n = perm.length, vis = new Uint8Array(n);
+    let cycles = 0, solved = 0, inPlaceBad = 0, swaps = 0;
+    const bufSolved = perm[bufIdx] === bufIdx;
+    for (let i = 0; i < n; i++) {
+      if (perm[i] === i) { if (ori[i] === 0) solved++; else inPlaceBad++; vis[i] = 1; }
+    }
+    for (let i = 0; i < n; i++) {
+      if (!vis[i]) {
+        let len = 0, cur = i;
+        while (!vis[cur]) { vis[cur] = 1; cur = perm[cur]; len++; }
+        cycles++; swaps += (len - 1);
+      }
+    }
+    return { cycles, solved, inPlaceBad, parity: swaps & 1, breaks: Math.max(0, cycles - (bufSolved ? 0 : 1)), bufSolved };
+  }
+
+  function eval3x3(c, s, mode) {
+    if (mode === 'wca_3x3') return { score: 0, hints: [{ k: 'Type', v: 'WCA Standard' }, { k: 'Length', v: '20 Moves' }] };
+    let badE = 0, blocks = 0;
+    for (let i = 0; i < 12; i++) if (c.eo[i]) badE++;
+    for (let ci = 0; ci < 8; ci++) {
+      if (c.cp[ci] === ci && c.co[ci] === 0) {
+        for (const ei of CORNER_ADJ_E[ci]) if (c.ep[ei] === ei && c.eo[ei] === 0) blocks++;
+      }
+    }
+    if (mode === 'cfop_wy' || mode === 'oh_cfop') {
+      const dC = faceCrossPain(s, 3), uC = faceCrossPain(s, 0);
+      const minP = Math.min(dC.pain, uC.pain);
+      const score = minP * 2.2 + Math.max(dC.pain, uC.pain) * 0.7 - blocks * 22 + (mode === 'oh_cfop' ? badE * 5 : 0);
+      return { score, hints: [{ k: 'W/Y Cross', v: minP >= 22 ? '7+ moves' : '6-7 moves' }, { k: 'F2L Pairs', v: String(blocks) }, { k: 'Trapped', v: String(dC.trapped + uC.trapped) }] };
+    }
+    if (mode === 'cfop_cn') {
+      let minAll = 999;
+      for (let f = 0; f < 6; f++) { const p = faceCrossPain(s, f).pain; if (p < minAll) minAll = p; }
+      return { score: minAll * 3 - blocks * 24, hints: [{ k: 'All-6 Cross', v: minAll >= 20 ? '7+ moves' : '6-7 moves' }, { k: 'F2L Pairs', v: String(blocks) }] };
+    }
+    if (mode === 'roux' || mode === 'oh_roux') {
+      const dl = c.ep.indexOf(6), dr = c.ep.indexOf(4);
+      const sc = (dl !== 6 ? 8 : 0) + (dr !== 4 ? 8 : 0) + (c.eo[dl] ? 5 : 0) + (c.eo[dr] ? 5 : 0);
+      let mBad = 0; for (const idx of [1,3,5,7]) if (c.eo[idx]) mBad++;
+      return { score: sc + mBad * 7 + badE * 2.5 - blocks * 24, hints: [{ k: 'FB Pairs', v: String(blocks) }, { k: 'M-Slice EO', v: `${mBad}/4 bad` }] };
+    }
+    if (mode === 'zz' || mode === 'fmc_dr') {
+      const df = c.ep.indexOf(5), db = c.ep.indexOf(7);
+      const line = (df !== 5 ? 6 : 0) + (db !== 7 ? 6 : 0) + (c.eo[df] ? 6 : 0) + (c.eo[db] ? 6 : 0);
+      return { score: badE * 12 + line, hints: [{ k: 'Bad Edges', v: `${badE}/12` }, { k: mode === 'zz' ? 'EOLine' : 'DR Trigger', v: 'Disrupted' }] };
+    }
+    if (mode === 'petrus' || mode === 'fmc_block') {
+      let solvedE = 0; for (let i = 0; i < 12; i++) if (c.ep[i] === i && c.eo[i] === 0) solvedE++;
+      return { score: badE * 8 - blocks * 32 - solvedE * 12 + 40, hints: [{ k: '2x2x2 Blocks', v: String(blocks) }, { k: 'Bad Edges', v: `${badE}/12` }] };
+    }
+    // 3BLD modes
+    let eBuf = 1, cBuf = 0;
+    if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; }
+    else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; }
+    const eA = analyzeCycles(c.ep, c.eo, eBuf), cA = analyzeCycles(c.cp, c.co, cBuf);
+    const twists = eA.inPlaceBad + cA.inPlaceBad, breaks = eA.breaks + cA.breaks;
+    let score = (eA.parity ? 26 : 0) + breaks * 14 + twists * 15 - (eA.solved + cA.solved) * 10;
+    if (eA.bufSolved) score += 14;
+    if (cA.bufSolved) score += 14;
+    return { score, hints: [{ k: 'Parity', v: eA.parity ? 'ODD' : 'EVEN' }, { k: 'Cycle Breaks', v: String(breaks) }, { k: 'Twists/Flips', v: String(twists) }] };
+  }
+
+  function generate3x3(mode) {
+    const batch = mode === 'wca_3x3' ? 1 : 220;
+    const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const mv = genCanonicalMoves(20, 6);
+      const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
+      for (let m = 0; m < 20; m++) applyMove18(c, mv[m], tCp, tCo, tEp, tEo);
+      const s54 = cubieTo54(c);
+      const ev = eval3x3(c, s54, mode);
+      if (!best || ev.score > best.score) {
+        const str = Array.from(mv).map(x => MOVE_FACES[(x/3)|0] + MOVE_MODS[x%3]).join(' ');
+        best = { scramble: str, score: ev.score, hints: ev.hints };
+      }
+    }
+    return {
+      scramble: best.scramble,
+      hints: best.hints,
+      svg: renderNxNSVG(applyNxNScramble(3, best.scramble))
+    };
+  }
+
+  /* ---- 5C. 2x2x2 NIGHTMARE GENERATOR ---- */
+  function eval2x2(cube, mode) {
+    if (mode === '2x2_std') return { score: 0, hints: [{ k: 'Type', v: 'WCA Standard' }] };
+    let maxFaceSame = 0, bars = 0;
+    for (let fi = 0; fi < 6; fi++) {
+      const a = cube.f[fi];
+      const counts = [0,0,0,0,0,0];
+      for (let i = 0; i < 4; i++) counts[a[i]]++;
+      for (let c = 0; c < 6; c++) if (counts[c] > maxFaceSame) maxFaceSame = counts[c];
+      if (a[0] === a[1]) bars++;
+      if (a[2] === a[3]) bars++;
+      if (a[0] === a[2]) bars++;
+      if (a[1] === a[3]) bars++;
+    }
+    const score = (4 - maxFaceSame) * 35 - bars * 10;
+    return { score, hints: [{ k: 'Max Face Match', v: `${maxFaceSame}/4` }, { k: 'Pre-Made Bars', v: String(bars) }] };
+  }
+
+  function generate2x2(mode) {
+    const batch = mode === '2x2_std' ? 1 : 180;
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const mv = genCanonicalMoves(11, 3); // U, R, F
+      const str = Array.from(mv).map(x => MOVE_FACES[(x/3)|0] + MOVE_MODS[x%3]).join(' ');
+      const cube = applyNxNScramble(2, str);
+      const ev = eval2x2(cube, mode);
+      if (!best || ev.score > best.score) best = { scramble: str, cube, score: ev.score, hints: ev.hints };
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderNxNSVG(best.cube) };
+  }
+
+  /* ---- 5D. 4x4, 5x5, 6x6, 7x7 GENERATOR ---- */
+  function genBigCubeScramble(n, len, bldSuffix = false) {
+    const baseFaces = ['U','R','F','D','L','B'];
+    const mods = ['', '2', "'"];
+    const out = [];
+    let lastAxis = -1, lastMove = '';
+    for (let i = 0; i < len; i++) {
+      let fIdx, w, tok;
+      while (true) {
+        fIdx = (Math.random() * 6) | 0;
+        const axis = fIdx % 3;
+        if (axis === lastAxis) continue;
+        const maxW = Math.floor(n / 2);
+        w = 1 + ((Math.random() * maxW) | 0);
+        if (w === 1) tok = baseFaces[fIdx];
+        else if (w === 2) tok = baseFaces[fIdx] + 'w';
+        else tok = w + baseFaces[fIdx] + 'w';
+        if (tok === lastMove) continue;
+        lastAxis = axis;
+        lastMove = tok;
+        break;
+      }
+      out.push(tok + mods[(Math.random() * 3) | 0]);
+    }
+    if (bldSuffix) {
+      const wide = n === 4 ? ['Rw','Uw','Fw'] : ['3Rw','3Uw','3Fw'];
+      if (Math.random() < 0.7) out.push(wide[(Math.random() * 3) | 0] + mods[(Math.random() * 3) | 0]);
+    }
+    return out.join(' ');
+  }
+
+  function countCenterBars(cube) {
+    const n = cube.n;
+    let bars = 0;
+    for (const fi of [0, 3]) { // White & Yellow centers
+      const a = cube.f[fi];
+      for (let r = 1; r < n - 1; r++) {
+        for (let c = 1; c < n - 2; c++) {
+          if (a[r * n + c] === fi && a[r * n + c + 1] === fi) bars++;
+        }
+      }
+      for (let r = 1; r < n - 2; r++) {
+        for (let c = 1; c < n - 1; c++) {
+          if (a[r * n + c] === fi && a[(r + 1) * n + c] === fi) bars++;
+        }
+      }
+    }
+    return bars;
+  }
+
+  function generateBigCube(n, mode) {
+    const len = n === 4 ? 42 : (n === 5 ? 60 : (n === 6 ? 80 : 100));
+    const isBld = mode === '4bld_std' || mode === '5bld_std';
+    const batch = mode === '4x4_yau' ? 60 : (mode === '5x5_redux' ? 30 : 1);
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const str = genBigCubeScramble(n, len, isBld);
+      const cube = applyNxNScramble(n, str);
+      const bars = batch > 1 ? countCenterBars(cube) : 0;
+      const score = -bars;
+      if (!best || score > best.score) {
+        best = {
+          scramble: str,
+          cube,
+          score,
+          hints: batch > 1 ? [{ k: 'W/Y Center Bars', v: String(bars) }, { k: 'Length', v: `${len} Moves` }] : [{ k: 'Type', v: 'WCA Standard' }, { k: 'Length', v: `${len} Moves` }]
+        };
+      }
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderNxNSVG(best.cube) };
+  }
+
+  /* ---- 5E. PYRAMINX SIMULATOR & 2D SVG ---- */
+  // Faces: 0:F(Green #00b85c), 1:L(Red #e63946), 2:R(Blue #1d6ef5), 3:D(Yellow #ffd60a)
+  // 9 triangles per face: 0(top), 1(mid-L), 2(mid-C), 3(mid-R), 4(bot-L), 5(bot-LC), 6(bot-C), 7(bot-RC), 8(bot-R)
+  const PYRA_COLORS = ['#00b85c', '#e63946', '#1d6ef5', '#ffd60a'];
+
+  function createPyra() {
+    return [0,1,2,3].map(c => new Uint8Array(9).fill(c));
+  }
+  function cyc3(p, a, b, c) {
+    const t = p[a[0]][a[1]];
+    p[a[0]][a[1]] = p[c[0]][c[1]];
+    p[c[0]][c[1]] = p[b[0]][b[1]];
+    p[b[0]][b[1]] = t;
+  }
+  function applyPyraMove(p, tok) {
+    const ch = tok[0], prime = tok.endsWith("'");
+    const reps = prime ? 2 : 1;
+    const isTip = ch === ch.toLowerCase();
+    const m = ch.toUpperCase();
+    for (let r = 0; r < reps; r++) {
+      if (m === 'U') {
+        cyc3(p, [0,0], [1,0], [2,0]);
+        if (!isTip) {
+          cyc3(p, [0,1], [1,1], [2,1]);
+          cyc3(p, [0,2], [1,2], [2,2]);
+          cyc3(p, [0,3], [1,3], [2,3]);
+        }
+      } else if (m === 'L') {
+        cyc3(p, [0,4], [3,4], [1,8]);
+        if (!isTip) {
+          cyc3(p, [0,1], [3,5], [1,7]);
+          cyc3(p, [0,5], [3,6], [1,6]);
+          cyc3(p, [0,6], [3,7], [1,3]);
+        }
+      } else if (m === 'R') {
+        cyc3(p, [0,8], [2,4], [3,8]);
+        if (!isTip) {
+          cyc3(p, [0,3], [2,6], [3,7]);
+          cyc3(p, [0,7], [2,5], [3,6]);
+          cyc3(p, [0,6], [2,1], [3,5]);
+        }
+      } else if (m === 'B') {
+        cyc3(p, [1,4], [3,0], [2,8]);
+        if (!isTip) {
+          cyc3(p, [1,1], [3,1], [2,7]);
+          cyc3(p, [1,5], [3,2], [2,6]);
+          cyc3(p, [1,6], [3,3], [2,3]);
+        }
+      }
+    }
+  }
+
+  function renderPyraSVG(p) {
+    const s = 18, h = s * Math.sqrt(3) / 2;
+    function drawUpFace(arr, ox, oy) {
+      let g = '';
+      // Row 0: 0
+      const pts = [
+        [[1.5,0],[1,1],[2,1]], // 0
+        [[1,1],[0.5,2],[1.5,2]], // 1
+        [[1,1],[2,1],[1.5,2]], // 2 (down)
+        [[2,1],[1.5,2],[2.5,2]], // 3
+        [[0.5,2],[0,3],[1,3]], // 4
+        [[0.5,2],[1.5,2],[1,3]], // 5 (down)
+        [[1.5,2],[1,3],[2,3]], // 6
+        [[1.5,2],[2.5,2],[2,3]], // 7 (down)
+        [[2.5,2],[2,3],[3,3]]  // 8
+      ];
+      for (let i = 0; i < 9; i++) {
+        const poly = pts[i].map(([px,py]) => `${(ox + px * s).toFixed(1)},${(oy + py * h).toFixed(1)}`).join(' ');
+        g += `<polygon points="${poly}" fill="${PYRA_COLORS[arr[i]]}" stroke="#111" stroke-width="1"/>`;
+      }
+      return g;
+    }
+    function drawDownFace(arr, ox, oy) {
+      let g = '';
+      const pts = [
+        [[1,2],[2,2],[1.5,3]], // 0 (bottom tip)
+        [[0.5,1],[1.5,1],[1,2]], // 1
+        [[1.5,1],[1,2],[2,2]], // 2 (up)
+        [[1.5,1],[2.5,1],[2,2]], // 3
+        [[0,0],[1,0],[0.5,1]], // 4
+        [[1,0],[0.5,1],[1.5,1]], // 5 (up)
+        [[1,0],[2,0],[1.5,1]], // 6
+        [[2,0],[1.5,1],[2.5,1]], // 7 (up)
+        [[2,0],[3,0],[2.5,1]]  // 8
+      ];
+      for (let i = 0; i < 9; i++) {
+        const poly = pts[i].map(([px,py]) => `${(ox + px * s).toFixed(1)},${(oy + py * h).toFixed(1)}`).join(' ');
+        g += `<polygon points="${poly}" fill="${PYRA_COLORS[arr[i]]}" stroke="#111" stroke-width="1"/>`;
+      }
+      return g;
+    }
+    const fw = 3 * s, fh = 3 * h;
+    let svg = '';
+    svg += drawUpFace(p[1], 6, 6); // L
+    svg += drawUpFace(p[0], 6 + fw + 8, 6); // F
+    svg += drawUpFace(p[2], 6 + (fw + 8) * 2, 6); // R
+    svg += drawDownFace(p[3], 6 + fw + 8, 6 + fh + 6); // D
+    return `<svg viewBox="0 0 ${(6 * 2 + fw * 3 + 16).toFixed(1)} ${(6 * 2 + fh * 2 + 6).toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+  }
+
+  function generatePyra(mode) {
+    const batch = mode === 'pyra_std' ? 1 : 140;
+    const axes = ['U','L','R','B'], tips = ['u','l','r','b'];
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const mvs = [];
+      let last = -1;
+      for (let k = 0; k < 11; k++) {
+        let a; do { a = (Math.random() * 4) | 0; } while (a === last);
+        last = a;
+        mvs.push(axes[a] + (Math.random() < 0.5 ? '' : "'"));
+      }
+      for (let t = 0; t < 4; t++) {
+        if (mode !== 'pyra_std') {
+          mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
+        } else if (Math.random() < 0.66) {
+          mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
+        }
+      }
+      const p = createPyra();
+      mvs.forEach(m => applyPyraMove(p, m));
+      let solvedCenters = 0;
+      for (let f = 0; f < 4; f++) {
+        if (p[f][2] === f) solvedCenters++;
+        if (p[f][5] === f) solvedCenters++;
+        if (p[f][7] === f) solvedCenters++;
+      }
+      const score = -solvedCenters * 12;
+      if (!best || score > best.score) {
+        best = { scramble: mvs.join(' '), p, score, hints: [{ k: 'Solved Centers', v: String(solvedCenters) }, { k: 'Tips Twisted', v: mode === 'pyra_std' ? 'Random' : '4/4' }] };
+      }
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderPyraSVG(best.p) };
+  }
+
+  /* ---- 5F. SKEWB SIMULATOR & 2D SVG ---- */
+  // 6 faces (0:U, 1:R, 2:F, 3:D, 4:L, 5:B), each 5 stickers: 0:center, 1:TL, 2:TR, 3:BR, 4:BL
+  function createSkewb() { return [0,1,2,3,4,5].map(c => new Uint8Array(5).fill(c)); }
+  function applySkewbMove(s, tok) {
+    const ch = tok[0], reps = tok.endsWith("'") ? 2 : 1;
+    for (let r = 0; r < reps; r++) {
+      if (ch === 'U') { // ULB corner: U, L, B centers
+        cyc3(s, [0,0], [5,0], [4,0]);
+        cyc3(s, [0,1], [5,2], [4,1]);
+        cyc3(s, [0,2], [5,1], [4,4]);
+        cyc3(s, [0,4], [5,3], [4,2]);
+      } else if (ch === 'R') { // DRB corner: D, R, B centers
+        cyc3(s, [3,0], [5,0], [1,0]);
+        cyc3(s, [3,3], [5,4], [1,3]);
+        cyc3(s, [3,2], [5,1], [1,2]);
+        cyc3(s, [3,4], [5,3], [1,4]);
+      } else if (ch === 'L') { // DLF corner: D, L, F centers
+        cyc3(s, [3,0], [4,0], [2,0]);
+        cyc3(s, [3,1], [4,3], [2,4]);
+        cyc3(s, [3,2], [4,2], [2,3]);
+        cyc3(s, [3,4], [4,4], [2,1]);
+      } else if (ch === 'B') { // DBL corner: D, B, L centers
+        cyc3(s, [3,0], [4,0], [5,0]);
+        cyc3(s, [3,4], [4,4], [5,3]);
+        cyc3(s, [3,1], [4,1], [5,2]);
+        cyc3(s, [3,3], [4,3], [5,4]);
+      }
+    }
+  }
+
+  function renderSkewbSVG(s) {
+    const sz = 44, pad = 5;
+    const layout = [[0,1,0],[4,0,1],[2,1,1],[1,2,1],[5,3,1],[3,1,2]];
+    let g = '';
+    for (const [fi, gx, gy] of layout) {
+      const x = pad + gx * (sz + pad), y = pad + gy * (sz + pad), h = sz / 2;
+      const a = s[fi];
+      // 4 corner triangles + central diamond
+      g += `<polygon points="${x},${y} ${x+h},${y} ${x},${y+h}" fill="${WCA_COLORS[a[1]]}" stroke="#111" stroke-width="0.9"/>`;
+      g += `<polygon points="${x+h},${y} ${x+sz},${y} ${x+sz},${y+h}" fill="${WCA_COLORS[a[2]]}" stroke="#111" stroke-width="0.9"/>`;
+      g += `<polygon points="${x+sz},${y+h} ${x+sz},${y+sz} ${x+h},${y+sz}" fill="${WCA_COLORS[a[3]]}" stroke="#111" stroke-width="0.9"/>`;
+      g += `<polygon points="${x},${y+h} ${x+h},${y+sz} ${x},${y+sz}" fill="${WCA_COLORS[a[4]]}" stroke="#111" stroke-width="0.9"/>`;
+      g += `<polygon points="${x+h},${y} ${x+sz},${y+h} ${x+h},${y+sz} ${x},${y+h}" fill="${WCA_COLORS[a[0]]}" stroke="#111" stroke-width="0.9"/>`;
+    }
+    const W = pad * 5 + sz * 4, H = pad * 4 + sz * 3;
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+  }
+
+  function generateSkewb(mode) {
+    const batch = mode === 'skewb_std' ? 1 : 140;
+    const axes = ['U','R','L','B'];
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const mvs = []; let last = -1;
+      for (let k = 0; k < 11; k++) {
+        let a; do { a = (Math.random() * 4) | 0; } while (a === last);
+        last = a;
+        mvs.push(axes[a] + (Math.random() < 0.5 ? '' : "'"));
+      }
+      const s = createSkewb();
+      mvs.forEach(m => applySkewbMove(s, m));
+      let solvedCenters = 0, solvedCorners = 0;
+      for (let f = 0; f < 6; f++) {
+        if (s[f][0] === f) solvedCenters++;
+        for (let c = 1; c <= 4; c++) if (s[f][c] === f) solvedCorners++;
+      }
+      const score = -solvedCenters * 16 - solvedCorners * 3;
+      if (!best || score > best.score) {
+        best = { scramble: mvs.join(' '), s, score, hints: [{ k: 'Solved Centers', v: `${solvedCenters}/6` }, { k: 'Matched Corners', v: String(solvedCorners) }] };
+      }
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderSkewbSVG(best.s) };
+  }
+
+  /* ---- 5G. CLOCK SIMULATOR & 2D SVG ---- */
+  function createClock() { return new Int8Array(18); } // 0..8 front, 9..17 back (0..11)
+  function addDial(cl, idx, v) { cl[idx] = ((cl[idx] + v) % 12 + 12) % 12; }
+  function applyClockScramble(str) {
+    const cl = createClock();
+    const toks = (str || '').trim().split(/\s+/).filter(Boolean);
+    let back = false;
+    const frontMap = {
+      UR: [1,2,4,5], DR: [4,5,7,8], DL: [3,4,6,7], UL: [0,1,3,4],
+      U: [0,1,2,3,4,5], R: [1,2,4,5,7,8], D: [3,4,5,6,7,8], L: [0,1,3,4,6,7],
+      ALL: [0,1,2,3,4,5,6,7,8]
+    };
+    const cornerLink = { 0: 11, 2: 9, 6: 17, 8: 15 };
+    for (const tok of toks) {
+      if (tok === 'y2') { back = true; continue; }
+      const m = tok.match(/^(UR|DR|DL|UL|ALL|U|R|D|L)(\d)([+-])$/);
+      if (!m) continue;
+      const pin = m[1], val = parseInt(m[2], 10) * (m[3] === '-' ? -1 : 1);
+      const idxs = frontMap[pin];
+      if (!back) {
+        idxs.forEach(i => {
+          addDial(cl, i, val);
+          if (cornerLink[i] !== undefined) addDial(cl, cornerLink[i], -val);
+        });
+      } else {
+        idxs.forEach(i => {
+          const bi = i + 9;
+          addDial(cl, bi, val);
+          if (i === 0) addDial(cl, 2, -val);
+          else if (i === 2) addDial(cl, 0, -val);
+          else if (i === 6) addDial(cl, 8, -val);
+          else if (i === 8) addDial(cl, 6, -val);
+        });
+      }
+    }
+    return cl;
+  }
+
+  function renderClockSVG(cl) {
+    let g = '';
+    const drawSide = (offset, ox, bg, dialBg, handCol) => {
+      g += `<circle cx="${ox + 60}" cy="60" r="56" fill="${bg}" stroke="#334155" stroke-width="2"/>`;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const cx = ox + 26 + c * 34, cy = 26 + r * 34;
+          const val = cl[offset + r * 3 + c];
+          const ang = (val * 30 - 90) * Math.PI / 180;
+          const hx = cx + Math.cos(ang) * 11, hy = cy + Math.sin(ang) * 11;
+          g += `<circle cx="${cx}" cy="${cy}" r="14" fill="${dialBg}" stroke="#111" stroke-width="1"/>`;
+          g += `<circle cx="${cx}" cy="${cy - 11.5}" r="1.5" fill="#ef4444"/>`;
+          g += `<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${handCol}" stroke-width="2.2" stroke-linecap="round"/>`;
+          g += `<circle cx="${cx}" cy="${cy}" r="2" fill="${handCol}"/>`;
+        }
+      }
+    };
+    drawSide(0, 6, '#1e3a5f', '#e2e8f0', '#0f172a');
+    drawSide(9, 138, '#cbd5e1', '#1e293b', '#f8fafc');
+    return `<svg viewBox="0 0 264 120" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+  }
+
+  function generateClock(mode) {
+    const batch = mode === 'clock_std' ? 1 : 160;
+    const seq1 = ['UR','DR','DL','UL','U','R','D','L','ALL'];
+    const seq2 = ['U','R','D','L','ALL'];
+    const rVal = () => {
+      const v = ((Math.random() * 12) | 0) - 5; // -5..6
+      return Math.abs(v) + (v < 0 ? '-' : '+');
+    };
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const str = seq1.map(p => p + rVal()).join(' ') + ' y2 ' + seq2.map(p => p + rVal()).join(' ');
+      const cl = applyClockScramble(str);
+      let solved = 0, adjMatch = 0;
+      for (let k = 0; k < 18; k++) if (cl[k] === 0) solved++;
+      for (const off of [0, 9]) {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const idx = off + r * 3 + c;
+            if (c < 2 && cl[idx] === cl[idx + 1]) adjMatch++;
+            if (r < 2 && cl[idx] === cl[idx + 3]) adjMatch++;
+          }
+        }
+      }
+      const score = -solved * 20 - adjMatch * 12;
+      if (!best || score > best.score) {
+        best = { scramble: str, cl, score, hints: [{ k: '12-o-Clock Dials', v: String(solved) }, { k: 'Adjacent Matches', v: String(adjMatch) }] };
+      }
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderClockSVG(best.cl) };
+  }
+
+  /* ---- 5H. SQUARE-1 SIMULATOR & 2D SVG ---- */
+  // Pieces: 0..7 corners (size 2), 8..15 edges (size 1)
+  // Top starts [0,0, 8, 1,1, 9, 2,2, 10, 3,3, 11], Bot starts [4,4, 12, 5,5, 13, 6,6, 14, 7,7, 15]
+  function createSq1() {
+    return {
+      top: [0,0,8,1,1,9,2,2,10,3,3,11],
+      bot: [4,4,12,5,5,13,6,6,14,7,7,15]
+    };
+  }
+  function rotArr(arr, shift) {
+    const s = ((shift % 12) + 12) % 12;
+    return arr.slice(12 - s).concat(arr.slice(0, 12 - s));
+  }
+  function canSlice(layer) {
+    return layer[0] !== layer[11] && layer[6] !== layer[5];
+  }
+  function doSlice(sq) {
+    const tR = sq.top.slice(6, 12).reverse();
+    const bR = sq.bot.slice(6, 12).reverse();
+    for (let i = 0; i < 6; i++) { sq.top[6 + i] = bR[i]; sq.bot[6 + i] = tR[i]; }
+  }
+  function applySq1Scramble(str) {
+    const sq = createSq1();
+    const toks = (str || '').trim().split(/\s+/).filter(Boolean);
+    for (const tok of toks) {
+      if (tok === '/') { if (canSlice(sq.top) && canSlice(sq.bot)) doSlice(sq); }
+      else {
+        const m = tok.match(/^\((-?\d+),(-?\d+)\)$/);
+        if (m) {
+          sq.top = rotArr(sq.top, parseInt(m[1], 10));
+          sq.bot = rotArr(sq.bot, parseInt(m[2], 10));
+        }
+      }
+    }
+    return sq;
+  }
+
+  function renderSq1SVG(sq) {
+    const drawLayer = (arr, cx, cy, isTop) => {
+      let g = '';
+      const R = 44;
+      let i = 0;
+      while (i < 12) {
+        const p = arr[i];
+        const isCorner = p < 8;
+        const span = isCorner ? 2 : 1;
+        const a1 = (i * 30 - 90) * Math.PI / 180;
+        const a2 = ((i + span) * 30 - 90) * Math.PI / 180;
+        const x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
+        const x2 = cx + Math.cos(a2) * R, y2 = cy + Math.sin(a2) * R;
+        const fill = (p < 4 || (p >= 8 && p < 12)) ? '#ffffff' : '#ffd60a';
+        const rim = isCorner ? '#e63946' : '#00b85c';
+        g += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fill}" stroke="#111" stroke-width="1"/>`;
+        g += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${rim}" stroke-width="4"/>`;
+        i += span;
+      }
+      g += `<line x1="${cx}" y1="${cy - R - 5}" x2="${cx}" y2="${cy + R + 5}" stroke="#ff4757" stroke-width="1.6" stroke-dasharray="3,2"/>`;
+      return g;
+    };
+    return `<svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top, 55, 55, true)}${drawLayer(sq.bot, 165, 55, false)}</svg>`;
+  }
+
+  function generateSq1(mode) {
+    const batch = mode === 'sq1_std' ? 1 : 60;
+    let best = null;
+    for (let i = 0; i < batch; i++) {
+      const sq = createSq1();
+      const parts = [];
+      for (let step = 0; step < 12; step++) {
+        let u = 0, d = 0, tries = 0;
+        while (tries++ < 40) {
+          u = ((Math.random() * 12) | 0) - 5;
+          d = ((Math.random() * 12) | 0) - 5;
+          if (u === 0 && d === 0) continue;
+          const nt = rotArr(sq.top, u), nb = rotArr(sq.bot, d);
+          if (canSlice(nt) && canSlice(nb)) {
+            sq.top = nt; sq.bot = nb;
+            parts.push(`(${u},${d})`);
+            doSlice(sq);
+            parts.push('/');
+            break;
+          }
+        }
+      }
+      // Count corners on top (4 = cube/kite/barrel/etc, 2 or 6 = asymmetric high-slice)
+      let topC = 0, badCO = 0;
+      for (let k = 0; k < 12; k++) {
+        if (sq.top[k] < 8) topC++;
+        if (sq.top[k] >= 4 && sq.top[k] < 8) badCO++;
+        if (sq.top[k] >= 12) badCO++;
+      }
+      topC = topC / 2;
+      const nonCube = topC !== 4 ? 30 : 0;
+      const score = nonCube + badCO * 4;
+      if (!best || score > best.score) {
+        best = { scramble: parts.join(' '), sq, score, hints: [{ k: 'Top Corners', v: String(topC) }, { k: 'Mixed CO/EO', v: String(badCO) }] };
+      }
+    }
+    return { scramble: best.scramble, hints: best.hints, svg: renderSq1SVG(best.sq) };
+  }
+
+  /* ---- 5I. MEGAMINX SIMULATOR & 2D SVG (70-MOVE POCHMANN) ---- */
+  const MEGA_COLORS = ['#ffffff','#00b85c','#e63946','#1d6ef5','#ffd60a','#8b5cf6','#94a3b8','#f97316','#ec4899','#14b8a6','#84cc16','#facc15'];
+  function generateMegaminx() {
+    const lines = [];
+    for (let l = 0; l < 7; l++) {
+      const row = [];
+      for (let k = 0; k < 5; k++) {
+        row.push(Math.random() < 0.5 ? 'R++' : 'R--');
+        row.push(Math.random() < 0.5 ? 'D++' : 'D--');
+      }
+      row.push(Math.random() < 0.5 ? 'U' : "U'");
+      lines.push(row.join(' '));
+    }
+    const str = lines.join('\n');
+    // Deterministic 12-face visual state seeded from scramble string
+    let seed = 0;
+    for (let i = 0; i < str.length; i++) seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
+    const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+    const drawPent = (cx, cy, r, centerCol) => {
+      let g = '';
+      const pts = [];
+      for (let i = 0; i < 5; i++) {
+        const a = (i * 72 - 90) * Math.PI / 180;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      g += `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${MEGA_COLORS[centerCol]}" stroke="#111" stroke-width="1"/>`;
+      for (let i = 0; i < 5; i++) {
+        const p1 = pts[i], p2 = pts[(i + 1) % 5];
+        const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+        const cCol = MEGA_COLORS[(rng() * 12) | 0];
+        g += `<circle cx="${((cx + p1[0] * 2) / 3).toFixed(1)}" cy="${((cy + p1[1] * 2) / 3).toFixed(1)}" r="${(r * 0.2).toFixed(1)}" fill="${cCol}" stroke="#111" stroke-width="0.6"/>`;
+        const eCol = MEGA_COLORS[(rng() * 12) | 0];
+        g += `<circle cx="${((cx + mx * 2) / 3).toFixed(1)}" cy="${((cy + my * 2) / 3).toFixed(1)}" r="${(r * 0.17).toFixed(1)}" fill="${eCol}" stroke="#111" stroke-width="0.6"/>`;
+      }
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.34).toFixed(1)}" fill="${MEGA_COLORS[centerCol]}" stroke="#111" stroke-width="0.8"/>`;
+      return g;
+    };
+
+    let svg = '';
+    const r = 19, dist = 36;
+    // Left hemisphere (U + 5 upper)
+    svg += drawPent(62, 62, r, 0);
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 - 90) * Math.PI / 180;
+      svg += drawPent(62 + Math.cos(a) * dist, 62 + Math.sin(a) * dist, r, i + 1);
+    }
+    // Right hemisphere (D + 5 lower)
+    svg += drawPent(186, 62, r, 6);
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 + 90) * Math.PI / 180;
+      svg += drawPent(186 + Math.cos(a) * dist, 62 + Math.sin(a) * dist, r, i + 7);
+    }
+    return {
+      scramble: str,
+      hints: [{ k: 'Format', v: '70-Move Pochmann' }, { k: 'Type', v: 'WCA Standard' }],
+      svg: `<svg viewBox="0 0 248 124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`
+    };
+  }
+
+  /* ---- 5J. MASTER DISPATCHER ---- */
+  function generateForMode(modeId) {
+    const info = getModeInfo(modeId);
+    if (info.puzzle === '3x3') return generate3x3(modeId);
+    if (info.puzzle === '2x2') return generate2x2(modeId);
+    if (info.puzzle === '4x4') return generateBigCube(4, modeId);
+    if (info.puzzle === '5x5') return generateBigCube(5, modeId);
+    if (info.puzzle === '6x6') return generateBigCube(6, modeId);
+    if (info.puzzle === '7x7') return generateBigCube(7, modeId);
+    if (info.puzzle === 'pyra') return generatePyra(modeId);
+    if (info.puzzle === 'skewb') return generateSkewb(modeId);
+    if (info.puzzle === 'clock') return generateClock(modeId);
+    if (info.puzzle === 'sq1') return generateSq1(modeId);
+    if (info.puzzle === 'mega') return generateMegaminx();
+    if (info.puzzle === 'mbld') {
+      const count = state.settings.mbldCount || 3;
+      const subMode = modeId === 'mbld_m2op' ? 'bld_m2op' : 'bld_3style';
+      const cubes = [];
+      for (let i = 0; i < count; i++) cubes.push(generate3x3(subMode));
+      return {
+        isMbld: true,
+        cubes,
+        scramble: cubes.map((c, idx) => `Cube ${idx + 1}: ${c.scramble}`).join('\n'),
+        hints: [{ k: 'MBLD Batch', v: `${count} Cubes` }, { k: 'Method', v: subMode === 'bld_m2op' ? 'M2/OP' : '3-Style' }],
+        svg: cubes[0].svg
+      };
+    }
+    return generate3x3('cfop_wy');
+  }
+
+  /* ============================================================================
+   * 6. PERSISTENCE & STATE (WITH GRACEFUL MIGRATION)
+   * ============================================================================ */
+  const STORAGE_KEY = 'nightmare_timer_v4';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nightmare_timer_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return {
+      activeSessionId: 'sess_default',
+      sessions: [{ id: 'sess_default', name: 'CFOP Nightmare', mode: 'cfop_wy', solves: [] }],
+      settings: {
+        theme: 'obsidian_night',
+        inspection: false,
+        sound: true,
+        voice: true,
+        showScramble: true,
+        showHints: false,
+        hideSolving: true,
+        mbldCount: 3
+      }
+    };
+  }
+
+  let state = loadState();
+  state.settings = Object.assign({
+    theme: 'obsidian_night',
+    inspection: false,
+    sound: true,
+    voice: true,
+    showScramble: true,
+    showHints: false,
+    hideSolving: true,
+    mbldCount: 3
+  }, state.settings || {});
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function getActiveSession() {
+    let s = state.sessions.find(x => x.id === state.activeSessionId);
+    if (!s) { s = state.sessions[0]; state.activeSessionId = s.id; }
+    if (!MODE_MAP[s.mode]) s.mode = 'cfop_wy';
+    return s;
+  }
+
+  function isInspectionAllowed() {
+    return state.settings.inspection && !getModeInfo(getActiveSession().mode).bld;
+  }
+
+  /* ============================================================================
+   * 7. CURRENT SCRAMBLE & MBLD VIEWER
+   * ============================================================================ */
+  let currentBundle = null;
+  let mbldViewIdx = 0;
+
+  function loadNewScramble() {
+    const mode = getActiveSession().mode;
+    currentBundle = generateForMode(mode);
+    mbldViewIdx = 0;
+    renderCurrentScramble();
+  }
+
+  function renderCurrentScramble() {
+    if (!currentBundle) return;
+    const mode = getActiveSession().mode;
+    const info = getModeInfo(mode);
+    const scEl = document.getElementById('scrambleText');
+    const hintsEl = document.getElementById('hintsRow');
+    const svgBox = document.getElementById('svgPreviewBox');
+    const mbldBar = document.getElementById('mbldBar');
+
+    scEl.className = 'scramble-string';
+
+    if (currentBundle.isMbld) {
+      mbldBar.classList.add('visible');
+      const total = currentBundle.cubes.length;
+      if (mbldViewIdx >= total) mbldViewIdx = 0;
+      const activeCube = currentBundle.cubes[mbldViewIdx];
+      document.getElementById('mbldCubeLabel').textContent = `Cube ${mbldViewIdx + 1} / ${total}`;
+      scEl.textContent = activeCube.scramble;
+      hintsEl.innerHTML = (activeCube.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
+      svgBox.innerHTML = activeCube.svg;
+    } else {
+      mbldBar.classList.remove('visible');
+      if (info.puzzle === 'mega') scEl.classList.add('mega-lines');
+      else if (['4x4','5x5','6x6','7x7'].includes(info.puzzle)) scEl.classList.add('compact-long');
+      scEl.textContent = currentBundle.scramble;
+      hintsEl.innerHTML = (currentBundle.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
+      svgBox.innerHTML = currentBundle.svg;
+    }
+  }
+
+  /* ============================================================================
+   * 8. WCA FORMATTING, STATS & SOLVE-TO-SOLVE DELTA
+   * ============================================================================ */
+  function effectiveMs(sv) {
+    if (!sv || sv.penalty === 'DNF') return Infinity;
+    return sv.timeMs + (sv.penalty === '+2' ? 2000 : 0);
+  }
+
+  function formatTime(ms, penalty = null) {
+    if (penalty === 'DNF' || ms === Infinity) return 'DNF';
+    const total = ms + (penalty === '+2' ? 2000 : 0);
+    const secs = total / 1000;
+    if (secs < 60) return secs.toFixed(2) + (penalty === '+2' ? '+' : '');
+    const mins = Math.floor(secs / 60);
+    const rem = (secs % 60).toFixed(2).padStart(5, '0');
+    return `${mins}:${rem}${penalty === '+2' ? '+' : ''}`;
+  }
+
+  function formatDelta(diffMs) {
+    const abs = Math.abs(diffMs);
+    const sign = diffMs < -5 ? '-' : (diffMs > 5 ? '+' : '');
+    const cls = diffMs < -5 ? 'faster' : (diffMs > 5 ? 'slower' : 'tied');
+    if (abs < 60000) return { text: `(${sign}${(abs / 1000).toFixed(2)}s)`, short: `${sign}${(abs / 1000).toFixed(2)}s`, cls };
+    const mins = Math.floor(abs / 60000);
+    const rem = ((abs % 60000) / 1000).toFixed(2).padStart(5, '0');
+    return { text: `(${sign}${mins}m ${rem}s)`, short: `${sign}${mins}m${rem}s`, cls };
+  }
+
+  function getDeltaForIndex(solves, idx) {
+    const curEff = effectiveMs(solves[idx]);
+    if (curEff === Infinity) return null;
+    for (let j = idx + 1; j < solves.length; j++) {
+      const prevEff = effectiveMs(solves[j]);
+      if (prevEff !== Infinity) return formatDelta(curEff - prevEff);
+    }
+    return null;
+  }
+
+  function calcWcaAvg(solves, n) {
+    if (solves.length < n) return null;
+    const vals = solves.slice(0, n).map(effectiveMs);
+    const trim = n <= 12 ? 1 : Math.ceil(n * 0.05);
+    let dnfs = 0;
+    for (let i = 0; i < vals.length; i++) if (vals[i] === Infinity) dnfs++;
+    if (dnfs > trim) return Infinity;
+    vals.sort((a, b) => a - b);
+    let sum = 0;
+    for (let i = trim; i < n - trim; i++) sum += vals[i];
+    return sum / (n - 2 * trim);
+  }
+
+  function computeStats(solves) {
+    let best = Infinity, sum = 0, valid = 0;
+    for (let i = 0; i < solves.length; i++) {
+      const e = effectiveMs(solves[i]);
+      if (e < best) best = e;
+      if (e !== Infinity) { sum += e; valid++; }
+    }
+    return { best, mean: valid > 0 ? sum / valid : null, ao5: calcWcaAvg(solves, 5), ao12: calcWcaAvg(solves, 12), ao100: calcWcaAvg(solves, 100), ao500: calcWcaAvg(solves, 500) };
+  }
+
+  function renderSidebar() {
+    const sess = getActiveSession();
+    const solves = sess.solves;
+    const st = computeStats(solves);
+
+    document.getElementById('statBest').textContent = st.best === Infinity ? '-' : formatTime(st.best);
+    document.getElementById('statMean').textContent = st.mean === null ? '-' : formatTime(st.mean);
+    document.getElementById('statAo5').textContent = st.ao5 === null ? '-' : formatTime(st.ao5);
+    document.getElementById('statAo12').textContent = st.ao12 === null ? '-' : formatTime(st.ao12);
+    document.getElementById('statAo100').textContent = st.ao100 === null ? '-' : formatTime(st.ao100);
+    document.getElementById('statAo500').textContent = st.ao500 === null ? '-' : formatTime(st.ao500);
+    document.getElementById('solveCount').textContent = String(solves.length);
+
+    const sel = document.getElementById('sessionSelect');
+    sel.innerHTML = '';
+    state.sessions.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.name;
+      if (s.id === state.activeSessionId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    const listEl = document.getElementById('solvesList');
+    listEl.innerHTML = '';
+    if (solves.length === 0) {
+      listEl.innerHTML = `<div class="empty-history">No solves yet.</div>`;
+    } else {
+      solves.forEach((sv, idx) => {
+        const row = document.createElement('div');
+        row.className = 'solve-row';
+        const d = getDeltaForIndex(solves, idx);
+        const dHtml = d ? `<span class="row-delta ${d.cls}">${d.short}</span>` : '';
+        row.innerHTML = `<div class="solve-row-left"><span class="solve-idx">#${solves.length - idx}</span><span class="solve-time">${formatTime(sv.timeMs, sv.penalty)}</span></div><div class="solve-row-right">${dHtml}</div>`;
+        row.addEventListener('click', () => openInspector(idx));
+        listEl.appendChild(row);
+      });
+    }
+    saveState();
+  }
+
+  /* ============================================================================
+   * 9. TOASTS, CONFIRM DIALOG & CLIPBOARD
+   * ============================================================================ */
+  function showToast(msg) {
+    const c = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    c.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  function confirmDialog(title, message, okText = 'Confirm') {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('dialogModal');
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+      const okBtn = document.getElementById('btnDialogOk');
+      const cancelBtn = document.getElementById('btnDialogCancel');
+      okBtn.textContent = okText;
+      modal.classList.add('open');
+      function done(v) { modal.classList.remove('open'); okBtn.onclick = null; cancelBtn.onclick = null; resolve(v); }
+      okBtn.onclick = () => done(true);
+      cancelBtn.onclick = () => done(false);
+    });
+  }
+
+  function copyToClipboard(text, btnEl = null) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'Copied!';
+        setTimeout(() => { btnEl.textContent = orig; }, 1200);
+      } else showToast('Copied to clipboard');
+    } catch (_) {}
+    ta.remove();
+  }
+
+  /* ============================================================================
+   * 10. TIMER & 15s WCA INSPECTION STATE MACHINE (STRICT SPACEBAR ONLY)
+   * ============================================================================ */
+  const HOLD_MS = 1000;
+  let timerState = 'IDLE'; // IDLE | INSPECTING | HOLDING | READY | SOLVING | COOLDOWN
+  let holdTimeout = null, inspectRaf = null, solveRaf = null;
+  let inspectionWaitRelease = false, holdingFromInspection = false;
+  let inspectStart = 0, inspectPenalty = null;
+  let fired8 = false, fired12 = false, fired15 = false;
+  let solveStart = 0;
+
+  const stageEl = document.getElementById('mainStage');
+  const readoutEl = document.getElementById('timerReadout');
+  const deltaEl = document.getElementById('timerDelta');
+  const promptEl = document.getElementById('timerPrompt');
+
+  function clearGlows() { stageEl.classList.remove('flash-8s', 'glow-12s', 'glow-15s'); }
+
+  function updateIdleDisplay() {
+    clearGlows();
+    const sess = getActiveSession();
+    const latest = sess.solves[0];
+    readoutEl.className = 'timer-readout';
+    readoutEl.textContent = latest ? formatTime(latest.timeMs, latest.penalty) : '0.00';
+
+    const d = latest ? getDeltaForIndex(sess.solves, 0) : null;
+    if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; }
+    else deltaEl.className = 'timer-delta';
+
+    promptEl.className = 'timer-prompt';
+    promptEl.textContent = isInspectionAllowed() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
+  }
+
+  function cancelToIdle() {
+    clearTimeout(holdTimeout);
+    cancelAnimationFrame(inspectRaf);
+    cancelAnimationFrame(solveRaf);
+    timerState = 'IDLE';
+    inspectionWaitRelease = false;
+    holdingFromInspection = false;
+    inspectPenalty = null;
+    document.body.classList.remove('zen');
+    updateIdleDisplay();
+  }
+
+  function logSolveAndAdvance(rawMs, pen) {
+    const sess = getActiveSession();
+    const prevSt = computeStats(sess.solves);
+    const sv = {
+      timeMs: rawMs,
+      penalty: pen,
+      scramble: currentBundle ? currentBundle.scramble : '',
+      mode: sess.mode,
+      hints: currentBundle ? (currentBundle.hints || []) : [],
+      svg: currentBundle ? currentBundle.svg : '',
+      timestamp: Date.now()
+    };
+    sess.solves.unshift(sv);
+    const nextSt = computeStats(sess.solves);
+
+    const pbs = [];
+    const curEff = effectiveMs(sv);
+    if (sess.solves.length > 1 && curEff < prevSt.best) pbs.push(`Single (${formatTime(curEff)})`);
+    if (sess.solves.length >= 5 && nextSt.ao5 !== null && nextSt.ao5 !== Infinity && (prevSt.ao5 === null || nextSt.ao5 < prevSt.ao5)) pbs.push(`Ao5 (${formatTime(nextSt.ao5)})`);
+    if (sess.solves.length >= 12 && nextSt.ao12 !== null && nextSt.ao12 !== Infinity && (prevSt.ao12 === null || nextSt.ao12 < prevSt.ao12)) pbs.push(`Ao12 (${formatTime(nextSt.ao12)})`);
+    if (pbs.length > 0) showToast('NEW PB: ' + pbs.join(' • '));
+
+    renderSidebar();
+    loadNewScramble();
+    updateIdleDisplay();
+  }
+
+  function startInspection() {
+    timerState = 'INSPECTING';
+    inspectionWaitRelease = true;
+    holdingFromInspection = false;
+    inspectStart = performance.now();
+    inspectPenalty = null;
+    fired8 = false; fired12 = false; fired15 = false;
+    deltaEl.className = 'timer-delta';
+    clearGlows();
+
+    readoutEl.className = 'timer-readout inspecting';
+    readoutEl.textContent = '15';
+    promptEl.className = 'timer-prompt inspecting';
+    promptEl.textContent = 'INSPECTING — Hold SPACEBAR (1.0s) to Start';
+
+    function tick() {
+      if (timerState !== 'INSPECTING' && !(holdingFromInspection && (timerState === 'HOLDING' || timerState === 'READY'))) return;
+      const elapsed = (performance.now() - inspectStart) / 1000;
+
+      if (elapsed >= 8 && !fired8) {
+        fired8 = true; SFX.cue8s(); speakCue('8 seconds');
+        stageEl.classList.add('flash-8s');
+        setTimeout(() => stageEl.classList.remove('flash-8s'), 450);
+      }
+      if (elapsed >= 12 && !fired12) {
+        fired12 = true; SFX.cue12s(); speakCue('12 seconds');
+        stageEl.classList.add('glow-12s');
+      }
+      if (elapsed >= 15 && !fired15) {
+        fired15 = true; inspectPenalty = '+2'; SFX.cue15s(); speakCue('plus 2');
+        stageEl.classList.remove('glow-12s'); stageEl.classList.add('glow-15s');
+      }
+      if (elapsed >= 17) {
+        clearTimeout(holdTimeout); cancelAnimationFrame(inspectRaf);
+        SFX.cue17s(); speakCue('DNF'); clearGlows();
+        timerState = 'COOLDOWN'; holdingFromInspection = false; inspectionWaitRelease = false;
+        logSolveAndAdvance(0, 'DNF');
+        setTimeout(() => { if (timerState === 'COOLDOWN') timerState = 'IDLE'; }, 350);
+        return;
+      }
+
+      if (timerState === 'INSPECTING') {
+        if (elapsed < 15) {
+          readoutEl.className = 'timer-readout inspecting';
+          readoutEl.textContent = String(Math.ceil(15 - elapsed));
+        } else {
+          readoutEl.className = 'timer-readout inspecting-pen';
+          readoutEl.textContent = '+2';
+        }
+      }
+      inspectRaf = requestAnimationFrame(tick);
+    }
+    cancelAnimationFrame(inspectRaf);
+    inspectRaf = requestAnimationFrame(tick);
+  }
+
+  function startSolve() {
+    cancelAnimationFrame(inspectRaf);
+    clearGlows();
+    holdingFromInspection = false;
+    solveStart = performance.now();
+    timerState = 'SOLVING';
+    document.body.classList.add('zen');
+    deltaEl.className = 'timer-delta';
+
+    if (state.settings.hideSolving) {
+      readoutEl.className = 'timer-readout solving-blind';
+      readoutEl.textContent = 'SOLVING...';
+    } else {
+      readoutEl.className = 'timer-readout';
+      function tickSolve() {
+        if (timerState !== 'SOLVING') return;
+        readoutEl.textContent = formatTime(performance.now() - solveStart);
+        solveRaf = requestAnimationFrame(tickSolve);
+      }
+      solveRaf = requestAnimationFrame(tickSolve);
+    }
+    promptEl.className = 'timer-prompt';
+    promptEl.textContent = 'SOLVING... (Press any key to Stop)';
+  }
+
+  function stopSolve() {
+    cancelAnimationFrame(solveRaf);
+    const finalMs = performance.now() - solveStart;
+    timerState = 'COOLDOWN';
+    document.body.classList.remove('zen');
+    const pen = inspectPenalty;
+    inspectPenalty = null;
+    logSolveAndAdvance(finalMs, pen);
+    setTimeout(() => { if (timerState === 'COOLDOWN') timerState = 'IDLE'; }, 350);
+  }
+
+  /* ============================================================================
+   * 11. SOLVE & SCRAMBLE INSPECTOR MODAL
+   * ============================================================================ */
+  let inspectedIdx = -1;
+
+  function openInspector(idx) {
+    const sess = getActiveSession();
+    const sv = sess.solves[idx];
+    if (!sv) return;
+    inspectedIdx = idx;
+
+    document.getElementById('inspectTitle').textContent = `Solve #${sess.solves.length - idx}`;
+    document.getElementById('inspectTime').textContent = formatTime(sv.timeMs, sv.penalty);
+
+    const d = getDeltaForIndex(sess.solves, idx);
+    const dEl = document.getElementById('inspectDelta');
+    if (d) { dEl.textContent = d.text; dEl.className = `row-delta ${d.cls}`; }
+    else dEl.textContent = '';
+
+    const mInfo = getModeInfo(sv.mode);
+    document.getElementById('inspectMeta').textContent = `${mInfo.name} • ${new Date(sv.timestamp).toLocaleString()}`;
+
+    const rawEl = document.getElementById('inspectRaw');
+    if (sv.penalty === '+2' || sv.penalty === 'DNF') {
+      rawEl.style.display = 'block';
+      rawEl.textContent = `Raw time: ${formatTime(sv.timeMs)}`;
+    } else rawEl.style.display = 'none';
+
+    document.getElementById('inspectScramble').textContent = sv.scramble || 'N/A';
+    document.getElementById('inspectHints').innerHTML = (sv.hints || []).map(h => `<span class="hint-pill">${h.k}: <strong>${h.v}</strong></span>`).join('');
+    document.getElementById('inspectSvgBox').innerHTML = sv.svg || '';
+
+    document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
+    document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
+    document.getElementById('inspectModal').classList.add('open');
+  }
+
+  function closeInspector() {
+    document.getElementById('inspectModal').classList.remove('open');
+    inspectedIdx = -1;
+  }
+
+  /* ============================================================================
+   * 12. POPULATE EVENT DROPDOWN, NEW SESSION CARDS & 30 THEMES
+   * ============================================================================ */
+  function buildEventUI() {
+    const sel = document.getElementById('modeSelect');
+    const grid = document.getElementById('eventCardsGrid');
+    sel.innerHTML = '';
+    grid.innerHTML = '';
+
+    EVENT_GROUPS.forEach(group => {
+      const og = document.createElement('optgroup');
+      og.label = group.event;
+      const card = document.createElement('div');
+      card.className = 'event-card';
+      card.innerHTML = `<div class="event-card-title">${group.event}</div>`;
+      const btnsDiv = document.createElement('div');
+      btnsDiv.className = 'event-card-btns';
+
+      group.modes.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.name;
+        og.appendChild(opt);
+
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn mode-pick-btn';
+        b.textContent = m.name;
+        b.addEventListener('click', () => {
+          b.blur();
+          document.getElementById('newSessionModal').classList.remove('open');
+          createSessionForMode(m.id);
+        });
+        btnsDiv.appendChild(b);
+      });
+
+      sel.appendChild(og);
+      card.appendChild(btnsDiv);
+      grid.appendChild(card);
+    });
+
+    const mbldSel = document.getElementById('mbldCountSelect');
+    for (let n = 2; n <= 20; n++) {
+      const o = document.createElement('option');
+      o.value = String(n);
+      o.textContent = String(n);
+      if (n === (state.settings.mbldCount || 3)) o.selected = true;
+      mbldSel.appendChild(o);
+    }
+  }
+
+  function createSessionForMode(modeId) {
+    const base = getModeInfo(modeId).name;
+    const existing = new Set(state.sessions.map(s => s.name));
+    let name = base, num = 2;
+    while (existing.has(name)) {
+      name = `${base} ${num}`;
+      num++;
+    }
+    const id = 'sess_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    state.sessions.push({ id, name, mode: modeId, solves: [] });
+    state.activeSessionId = id;
+    saveState();
+    syncUI();
+    renderSidebar();
+    loadNewScramble();
+    updateIdleDisplay();
+    showToast(`Created: ${name}`);
+  }
+
+  function applyTheme(themeId) {
+    const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+    state.settings.theme = t.id;
+    const r = document.documentElement.style;
+    r.setProperty('--bg', t.bg);
+    r.setProperty('--surface', t.s1);
+    r.setProperty('--surface2', t.s2);
+    r.setProperty('--border', t.bd);
+    r.setProperty('--text', t.tx);
+    r.setProperty('--muted', t.mu);
+    r.setProperty('--accent', t.ac);
+    r.setProperty('--accent-glow', t.ac + '2e');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t.bg);
+    saveState();
+    renderThemesGrid();
+  }
+
+  function renderThemesGrid() {
+    const grid = document.getElementById('themesGrid');
+    grid.innerHTML = '';
+    THEMES.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'theme-card' + (state.settings.theme === t.id ? ' active' : '');
+      card.style.background = t.bg;
+      card.style.color = t.tx;
+      card.innerHTML = `<div class="theme-dots"><span class="theme-dot" style="background:${t.s1}"></span><span class="theme-dot" style="background:${t.ac}"></span><span class="theme-dot" style="background:${t.tx}"></span></div><div class="theme-name">${t.name}</div>`;
+      card.addEventListener('click', () => applyTheme(t.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function syncUI() {
+    const sess = getActiveSession();
+    const info = getModeInfo(sess.mode);
+    document.getElementById('modeSelect').value = sess.mode;
+
+    const inspBtn = document.getElementById('btnSidebarInspect');
+    const inspStateEl = document.getElementById('sidebarInspectState');
+    if (info.bld) {
+      inspBtn.classList.remove('active-pill');
+      inspBtn.classList.add('locked-bld');
+      inspBtn.disabled = true;
+      inspStateEl.textContent = 'OFF (BLD Rule)';
+    } else {
+      inspBtn.disabled = false;
+      inspBtn.classList.remove('locked-bld');
+      inspBtn.classList.toggle('active-pill', state.settings.inspection);
+      inspStateEl.textContent = state.settings.inspection ? 'ON' : 'OFF';
+    }
+
+    const sndBtn = document.getElementById('btnSidebarSound');
+    sndBtn.textContent = state.settings.sound ? '🔊' : '🔇';
+    sndBtn.classList.toggle('active-pill', state.settings.sound);
+
+    document.getElementById('optShowScramble').checked = state.settings.showScramble;
+    document.getElementById('optShowHints').checked = state.settings.showHints;
+    document.getElementById('optVoice').checked = state.settings.voice;
+    document.getElementById('optHideSolving').checked = state.settings.hideSolving;
+
+    document.getElementById('svgPreviewPanel').classList.toggle('hidden', !state.settings.showScramble);
+    document.getElementById('hintsRow').classList.toggle('hidden', !state.settings.showHints);
+
+    if (timerState === 'IDLE') updateIdleDisplay();
+  }
+
+  /* ============================================================================
+   * 13. EVENT LISTENERS (STRICT SPACEBAR, SAFE FOCUS HANDLING)
+   * ============================================================================ */
+  function isAnyModalOpen() { return document.querySelector('.modal-backdrop.open') !== null; }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn) btn.blur();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (isAnyModalOpen()) {
+        closeInspector();
+        document.getElementById('settingsModal').classList.remove('open');
+        document.getElementById('newSessionModal').classList.remove('open');
+        return;
+      }
+      if (timerState !== 'IDLE') { e.preventDefault(); cancelToIdle(); return; }
+    }
+    if (isAnyModalOpen()) return;
+
+    if (timerState === 'SOLVING') {
+      e.preventDefault();
+      stopSolve();
+      return;
+    }
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (e.repeat || timerState === 'COOLDOWN') return;
+
+      if (timerState === 'IDLE') {
+        ensureAudio();
+        if (isInspectionAllowed()) { startInspection(); return; }
+
+        timerState = 'HOLDING';
+        holdingFromInspection = false;
+        deltaEl.className = 'timer-delta';
+        readoutEl.className = 'timer-readout holding';
+        promptEl.className = 'timer-prompt holding';
+        promptEl.textContent = 'HOLD...';
+
+        clearTimeout(holdTimeout);
+        holdTimeout = setTimeout(() => {
+          if (timerState !== 'HOLDING') return;
+          timerState = 'READY';
+          readoutEl.className = 'timer-readout ready';
+          readoutEl.textContent = '0.00';
+          promptEl.className = 'timer-prompt ready';
+          promptEl.textContent = 'GO — Release SPACEBAR';
+          SFX.ready();
+        }, HOLD_MS);
+        return;
+      }
+
+      if (timerState === 'INSPECTING') {
+        if (inspectionWaitRelease) return;
+        timerState = 'HOLDING';
+        holdingFromInspection = true;
+        readoutEl.className = 'timer-readout holding';
+        promptEl.className = 'timer-prompt holding';
+        promptEl.textContent = 'HOLD...';
+
+        clearTimeout(holdTimeout);
+        holdTimeout = setTimeout(() => {
+          if (timerState !== 'HOLDING') return;
+          timerState = 'READY';
+          readoutEl.className = 'timer-readout ready';
+          promptEl.className = 'timer-prompt ready';
+          promptEl.textContent = 'GO — Release SPACEBAR';
+          SFX.ready();
+        }, HOLD_MS);
+      }
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space' || isAnyModalOpen()) return;
+    e.preventDefault();
+
+    if (inspectionWaitRelease) { inspectionWaitRelease = false; return; }
+    clearTimeout(holdTimeout);
+
+    if (timerState === 'READY') {
+      startSolve();
+    } else if (timerState === 'HOLDING') {
+      if (holdingFromInspection) {
+        timerState = 'INSPECTING';
+        holdingFromInspection = false;
+        promptEl.className = 'timer-prompt inspecting';
+        promptEl.textContent = 'INSPECTING — Hold SPACEBAR (1.0s) to Start';
+      } else {
+        timerState = 'IDLE';
+        updateIdleDisplay();
+      }
+    }
+  });
+
+  readoutEl.addEventListener('click', () => {
+    if (timerState === 'IDLE' && getActiveSession().solves.length > 0) openInspector(0);
+  });
+
+  document.getElementById('modeSelect').addEventListener('change', (e) => {
+    getActiveSession().mode = e.target.value;
+    e.target.blur();
+    saveState();
+    syncUI();
+    loadNewScramble();
+  });
+
+  document.getElementById('sessionSelect').addEventListener('change', (e) => {
+    state.activeSessionId = e.target.value;
+    e.target.blur();
+    saveState();
+    syncUI();
+    renderSidebar();
+    loadNewScramble();
+    updateIdleDisplay();
+  });
+
+  document.getElementById('btnNewSession').addEventListener('click', () => {
+    document.getElementById('newSessionModal').classList.add('open');
+  });
+  document.getElementById('btnCloseNewSession').addEventListener('click', () => {
+    document.getElementById('newSessionModal').classList.remove('open');
+  });
+  document.getElementById('newSessionModal').addEventListener('click', (e) => {
+    if (e.target.id === 'newSessionModal') e.target.classList.remove('open');
+  });
+
+  document.getElementById('btnDeleteSession').addEventListener('click', async () => {
+    const sess = getActiveSession();
+    const ok = await confirmDialog('Delete Session', `Delete "${sess.name}" and its ${sess.solves.length} solves?`, 'Delete');
+    if (!ok) return;
+    state.sessions = state.sessions.filter(s => s.id !== sess.id);
+    if (state.sessions.length === 0) {
+      state.sessions.push({ id: 'sess_' + Date.now(), name: 'CFOP Nightmare', mode: 'cfop_wy', solves: [] });
+    }
+    state.activeSessionId = state.sessions[0].id;
+    saveState(); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
+  });
+
+  document.getElementById('btnClearSession').addEventListener('click', async () => {
+    const sess = getActiveSession();
+    if (sess.solves.length === 0) return;
+    const ok = await confirmDialog('Clear Session', `Clear all ${sess.solves.length} solves from "${sess.name}"?`, 'Clear');
+    if (!ok) return;
+    sess.solves = [];
+    renderSidebar(); updateIdleDisplay();
+    showToast('Session cleared');
+  });
+
+  document.getElementById('btnSidebarInspect').addEventListener('click', () => {
+    if (getModeInfo(getActiveSession().mode).bld) return;
+    state.settings.inspection = !state.settings.inspection;
+    saveState(); syncUI();
+  });
+  document.getElementById('btnSidebarSound').addEventListener('click', () => {
+    state.settings.sound = !state.settings.sound;
+    saveState(); syncUI();
+  });
+
+  document.getElementById('btnNewScramble').addEventListener('click', loadNewScramble);
+
+  // MBLD Controls
+  document.getElementById('mbldCountSelect').addEventListener('change', (e) => {
+    state.settings.mbldCount = parseInt(e.target.value, 10) || 3;
+    e.target.blur();
+    saveState();
+    loadNewScramble();
+  });
+  document.getElementById('btnMbldPrev').addEventListener('click', () => {
+    if (!currentBundle || !currentBundle.isMbld) return;
+    mbldViewIdx = (mbldViewIdx - 1 + currentBundle.cubes.length) % currentBundle.cubes.length;
+    renderCurrentScramble();
+  });
+  document.getElementById('btnMbldNext').addEventListener('click', () => {
+    if (!currentBundle || !currentBundle.isMbld) return;
+    mbldViewIdx = (mbldViewIdx + 1) % currentBundle.cubes.length;
+    renderCurrentScramble();
+  });
+
+  // Inspector Modal
+  document.getElementById('btnCloseInspect').addEventListener('click', closeInspector);
+  document.getElementById('inspectModal').addEventListener('click', (e) => { if (e.target.id === 'inspectModal') closeInspector(); });
+  document.getElementById('btnInspectCopy').addEventListener('click', (e) => {
+    const sv = getActiveSession().solves[inspectedIdx];
+    if (sv) copyToClipboard(sv.scramble, e.currentTarget);
+  });
+  document.getElementById('btnInspectPlus2').addEventListener('click', () => {
+    const sv = getActiveSession().solves[inspectedIdx];
+    if (!sv) return;
+    sv.penalty = sv.penalty === '+2' ? null : '+2';
+    renderSidebar(); updateIdleDisplay(); openInspector(inspectedIdx);
+  });
+  document.getElementById('btnInspectDNF').addEventListener('click', () => {
+    const sv = getActiveSession().solves[inspectedIdx];
+    if (!sv) return;
+    sv.penalty = sv.penalty === 'DNF' ? null : 'DNF';
+    renderSidebar(); updateIdleDisplay(); openInspector(inspectedIdx);
+  });
+  document.getElementById('btnInspectRetry').addEventListener('click', () => {
+    const sv = getActiveSession().solves[inspectedIdx];
+    if (!sv) return;
+    currentBundle = { scramble: sv.scramble, hints: sv.hints || [], svg: sv.svg || '' };
+    renderCurrentScramble();
+    closeInspector();
+    showToast('Scramble loaded for retry');
+  });
+  document.getElementById('btnInspectDelete').addEventListener('click', () => {
+    if (inspectedIdx < 0) return;
+    getActiveSession().solves.splice(inspectedIdx, 1);
+    renderSidebar(); updateIdleDisplay(); closeInspector();
+    showToast('Solve deleted');
+  });
+
+  // Settings Modal
+  document.getElementById('btnOpenSettings').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.add('open');
+  });
+  document.getElementById('btnCloseSettings').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.remove('open');
+  });
+  document.getElementById('settingsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'settingsModal') e.target.classList.remove('open');
+  });
+
+  document.getElementById('optShowScramble').addEventListener('change', (e) => {
+    state.settings.showScramble = e.target.checked; saveState(); syncUI();
+  });
+  document.getElementById('optShowHints').addEventListener('change', (e) => {
+    state.settings.showHints = e.target.checked; saveState(); syncUI();
+  });
+  document.getElementById('optVoice').addEventListener('change', (e) => {
+    state.settings.voice = e.target.checked; saveState(); syncUI();
+  });
+  document.getElementById('optHideSolving').addEventListener('change', (e) => {
+    state.settings.hideSolving = e.target.checked; saveState(); syncUI();
+  });
+
+  // JSON & csTimer Export / Import
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nightmare-timer-backup.json';
+    a.click();
+    showToast('Backup exported');
+  });
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+  document.getElementById('importFileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
+          state = parsed;
+          saveState(); applyTheme(state.settings.theme); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
+          showToast('Backup imported');
+        } else if (parsed && parsed.session1 && Array.isArray(parsed.session1)) {
+          const imported = [];
+          Object.keys(parsed).forEach(k => {
+            if (k.startsWith('session') && Array.isArray(parsed[k]) && parsed[k].length > 0) {
+              const solves = parsed[k].map(item => ({
+                timeMs: item[0][1],
+                penalty: item[0][0] === -1 ? 'DNF' : (item[0][0] === 2000 ? '+2' : null),
+                scramble: item[1] || '',
+                mode: 'wca_3x3',
+                hints: [],
+                svg: '',
+                timestamp: item[3] ? item[3] * 1000 : Date.now()
+              })).reverse();
+              imported.push({ id: 'cs_' + k + '_' + Date.now(), name: 'csTimer ' + k, mode: 'wca_3x3', solves });
+            }
+          });
+          if (imported.length > 0) {
+            state.sessions = state.sessions.concat(imported);
+            state.activeSessionId = imported[0].id;
+            saveState(); syncUI(); renderSidebar(); loadNewScramble(); updateIdleDisplay();
+            showToast(`Imported ${imported.length} csTimer session(s)`);
+          } else showToast('No solves found');
+        } else showToast('Unrecognized JSON format');
+      } catch (_) { showToast('Invalid JSON file'); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  /* ============================================================================
+   * 14. INSTANT BOOTSTRAP
+   * ============================================================================ */
+  buildEventUI();
+  applyTheme(state.settings.theme);
+  syncUI();
+  renderSidebar();
+  loadNewScramble();
+  updateIdleDisplay();
+})();
+</script>
+</body>
+</html>
