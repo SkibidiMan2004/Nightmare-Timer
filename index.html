@@ -62,24 +62,23 @@
     }
 
     .brand-title {
-      font-size: clamp(1.6rem, 2.3vw, 1.95rem);
-      font-weight: 900;
-      letter-spacing: 2.2px;
+      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--text);
       line-height: 1;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 8px;
     }
 
     .brand-mark {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
+      width: 6px;
+      height: 16px;
+      border-radius: 1px;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
       flex-shrink: 0;
     }
 
@@ -361,7 +360,7 @@
     .timer-readout {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(4.2rem, 10.5vw, 8.2rem);
+      font-size: clamp(5.2rem, 12.5vw, 10rem);
       font-weight: 800;
       letter-spacing: -2px;
       line-height: 1;
@@ -405,6 +404,75 @@
     .timer-prompt.holding { color: var(--danger); font-weight: 800; font-size: 1.05rem; letter-spacing: 2px; }
     .timer-prompt.ready { color: var(--success); font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; }
     .timer-prompt.inspecting { color: var(--warn); font-weight: 700; }
+
+    .live-avgs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+      min-height: 1.3em;
+    }
+    .live-avgs strong { color: var(--text); font-weight: 700; }
+
+    .scramble-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .note-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--accent); }
+
+    /* Manual Time Entry (Typing Mode) */
+    .manual-input {
+      display: none;
+      width: min(360px, 86vw);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: clamp(2.4rem, 6.5vw, 4rem);
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .manual-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    body.typing-mode .timer-readout { display: none; }
+    body.typing-mode .manual-input { display: block; }
+
+    /* Mobile Drawer Button & Backdrop */
+    .mobile-drawer-btn { display: none; }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
+    }
+    .drawer-backdrop.open { display: block; }
 
     /* 2D SVG Scramble Preview */
     .svg-preview-panel {
@@ -629,10 +697,37 @@
     .theme-name { font-size: 0.69rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     @media (max-width: 860px) {
-      header.app-header { flex-wrap: wrap; padding: 10px 14px; }
-      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 36vh; }
-      aside.sidebar { order: 2; border-right: none; border-top: 1px solid var(--border); }
-      main.stage { padding: 10px 12px; }
+      header.app-header {
+        flex-wrap: wrap;
+        padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+        gap: 8px;
+      }
+      .brand-title { font-size: 1.25rem; letter-spacing: 1.5px; }
+      .header-controls { width: 100%; justify-content: space-between; }
+      #modeSelect { flex: 1; max-width: none; }
+      .mobile-drawer-btn { display: inline-flex; }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+      aside.sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(310px, 86vw);
+        z-index: 50;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease, opacity 0.12s ease;
+        padding-top: calc(13px + env(safe-area-inset-top));
+        padding-bottom: calc(13px + env(safe-area-inset-bottom));
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+      }
+      aside.sidebar.drawer-open { transform: translateX(0); }
+      main.stage {
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+        touch-action: manipulation;
+      }
+      .timer-readout { font-size: clamp(4.4rem, 17vw, 6.2rem); }
+      .svg-preview-panel { min-height: 96px; padding: 8px 10px; }
+      .svg-preview-box svg { max-height: 132px; }
     }
   </style>
 </head>
@@ -645,10 +740,13 @@
       <span>NIGHTMARE TIMER</span>
     </div>
     <div class="header-controls">
+      <button class="btn mobile-drawer-btn" id="btnMobileDrawer" type="button">☰ Sessions</button>
       <select id="modeSelect" aria-label="Active WCA Event and Mode"></select>
       <button class="btn" id="btnOpenSettings" type="button">⚙ Settings</button>
     </div>
   </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <!-- Workspace -->
   <div class="workspace">
@@ -674,11 +772,17 @@
           </button>
           <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
         </div>
+        <div class="inspect-bar">
+          <button class="btn inspect-toggle-btn" id="btnSidebarTyping" type="button">
+            <span>⌨ Typing Mode</span>
+            <strong id="sidebarTypingState">OFF</strong>
+          </button>
+        </div>
       </div>
 
       <!-- 3. Stats -->
       <div class="sidebar-block">
-        <div class="block-label"><span>WCA Stats</span></div>
+        <div class="block-label"><span>Stats</span></div>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-name">Best</div><div class="stat-value" id="statBest">-</div></div>
           <div class="stat-card"><div class="stat-name">Mean</div><div class="stat-value" id="statMean">-</div></div>
@@ -711,16 +815,23 @@
 
         <div class="scramble-header-row">
           <div class="scramble-string" id="scrambleText"></div>
-          <button class="btn compact" id="btnNewScramble" type="button" title="Generate New Scramble">↻</button>
+          <div class="scramble-actions">
+            <button class="btn compact" id="btnPrevScramble" type="button" title="Previous Scramble (Alt+Left)" disabled>←</button>
+            <button class="btn compact" id="btnNewScramble" type="button" title="New Scramble (Alt+Right)">↻</button>
+          </div>
         </div>
       </div>
-
-      <div class="timer-center">
+      <div class="timer-center" id="timerTouchZone">
         <div class="timer-line">
           <div class="timer-readout" id="timerReadout" title="Click to inspect latest solve">0.00</div>
+          <input type="text" class="manual-input" id="manualTimeInput" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="0.00" aria-label="Type solve time" />
           <span class="timer-delta" id="timerDelta"></span>
         </div>
         <div class="timer-prompt" id="timerPrompt">Hold SPACEBAR</div>
+        <div class="live-avgs" id="liveAvgs">
+          <span>ao5: <strong id="liveAo5">-</strong></span>
+          <span>ao12: <strong id="liveAo12">-</strong></span>
+        </div>
       </div>
 
       <div class="svg-preview-panel" id="svgPreviewPanel">
@@ -759,6 +870,7 @@
       </div>
       <div id="inspectRaw" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); display:none;"></div>
       <div class="modal-scramble-box" id="inspectScramble"></div>
+      <input type="text" class="note-input" id="inspectNote" placeholder="Add a note (e.g. popped, PLL skip, locked up)..." />
       <div class="modal-svg-box" id="inspectSvgBox"></div>
       <div class="modal-btn-grid">
         <button class="btn" id="btnInspectPlus2" type="button">+2 Penalty</button>
@@ -790,6 +902,14 @@
         <label class="toggle-row">
           <span>Hide Time While Solving</span>
           <input type="checkbox" id="optHideSolving" />
+        </label>
+        <label class="toggle-row">
+          <span>Show Milliseconds (0.001s)</span>
+          <input type="checkbox" id="optMillis" />
+        </label>
+        <label class="toggle-row">
+          <span>Stop Timer With Any Key</span>
+          <input type="checkbox" id="optAnyKeyStop" />
         </label>
       </div>
 
@@ -2231,7 +2351,7 @@
       let head = 0;
       while (head < q.length) {
         const { st, d } = q[head++];
-        if (d >= 4) continue;
+        if (d >= 5) continue;
         for (const m of moves) {
           const ns = st.map(a => Uint8Array.from(a));
           applySkewbMove(ns, m);
@@ -2746,6 +2866,9 @@
         voice: true,
         showScramble: true,
         hideSolving: true,
+        typingMode: false,
+        millis: false,
+        anyKeyStop: false,
         mbldCount: 3
       }
     };
@@ -2759,6 +2882,9 @@
     voice: true,
     showScramble: true,
     hideSolving: true,
+    typingMode: false,
+    millis: false,
+    anyKeyStop: false,
     mbldCount: 3
   }, state.settings || {});
   if (typeof state.settings.showScramble !== 'boolean') state.settings.showScramble = true;
@@ -2837,6 +2963,15 @@
     if (!Number.isFinite(ms)) return 'DNF';
     const sign = ms < 0 ? '-' : (showSign && ms > 0 ? '+' : '');
     const abs = Math.abs(ms);
+    if (state.settings.millis) {
+      const totalMs = Math.round(abs);
+      const frac = totalMs % 1000;
+      const totalSec = Math.floor(totalMs / 1000);
+      const sec = totalSec % 60;
+      const min = Math.floor(totalSec / 60);
+      const fracStr = String(frac).padStart(3, '0');
+      return min > 0 ? `${sign}${min}:${String(sec).padStart(2, '0')}.${fracStr}` : `${sign}${sec}.${fracStr}`;
+    }
     const totalCs = Math.round(abs / 10);
     const cs = totalCs % 100;
     const totalSec = Math.floor(totalCs / 100);
@@ -2907,12 +3042,30 @@
    * ============================================================================ */
   let currentScrambleObj = null;
   let mbldActiveIdx = 0;
+  let scrambleHistory = [];
+  let scrambleHistIdx = -1;
 
-  function setNewScramble(forcedObj = null) {
+  function setNewScramble(forcedObj = null, fromHistory = false) {
     const sess = getActiveSession();
     currentScrambleObj = forcedObj || generateForMode(sess.mode);
+    if (!fromHistory) {
+      if (scrambleHistIdx < scrambleHistory.length - 1) {
+        scrambleHistory = scrambleHistory.slice(0, scrambleHistIdx + 1);
+      }
+      scrambleHistory.push(currentScrambleObj);
+      if (scrambleHistory.length > 50) scrambleHistory.shift();
+      scrambleHistIdx = scrambleHistory.length - 1;
+    }
     mbldActiveIdx = 0;
+    const prevBtn = document.getElementById('btnPrevScramble');
+    if (prevBtn) prevBtn.disabled = scrambleHistIdx <= 0;
     renderScramble();
+  }
+
+  function prevScramble() {
+    if (scrambleHistIdx <= 0) return;
+    scrambleHistIdx--;
+    setNewScramble(scrambleHistory[scrambleHistIdx], true);
   }
 
   function renderScramble() {
@@ -3070,6 +3223,13 @@
     sndBtn.textContent = state.settings.sound ? '🔊' : '🔇';
     sndBtn.classList.toggle('active-pill', !!state.settings.sound);
 
+    const typingBtn = document.getElementById('btnSidebarTyping');
+    const typingState = document.getElementById('sidebarTypingState');
+    if (typingBtn && typingState) {
+      typingBtn.classList.toggle('active-pill', !!state.settings.typingMode);
+      typingState.textContent = state.settings.typingMode ? 'ON' : 'OFF';
+    }
+
     const st = calcStats(sess.solves);
     document.getElementById('statBest').textContent = st.best === null ? '-' : formatMs(st.best);
     document.getElementById('statMean').textContent = st.mean === null ? '-' : formatMs(st.mean);
@@ -3077,6 +3237,10 @@
     document.getElementById('statAo12').textContent = st.ao12 === null ? '-' : formatMs(st.ao12);
     document.getElementById('statAo100').textContent = st.ao100 === null ? '-' : formatMs(st.ao100);
     document.getElementById('statAo500').textContent = st.ao500 === null ? '-' : formatMs(st.ao500);
+    const liveAo5 = document.getElementById('liveAo5');
+    const liveAo12 = document.getElementById('liveAo12');
+    if (liveAo5) liveAo5.textContent = st.ao5 === null ? '-' : formatMs(st.ao5);
+    if (liveAo12) liveAo12.textContent = st.ao12 === null ? '-' : formatMs(st.ao12);
     document.getElementById('solveCount').textContent = String(sess.solves.length);
 
     const list = document.getElementById('solvesList');
@@ -3140,6 +3304,8 @@
     }
 
     document.getElementById('inspectScramble').textContent = sv.scramble || '';
+    const noteEl = document.getElementById('inspectNote');
+    if (noteEl) noteEl.value = sv.note || '';
     document.getElementById('inspectSvgBox').innerHTML = sv.svg || '';
     document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
     document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
@@ -3148,18 +3314,25 @@
 
   function syncUI() {
     applyTheme(state.settings.theme);
+    document.body.classList.toggle('typing-mode', !!state.settings.typingMode);
     document.getElementById('optShowScramble').checked = !!state.settings.showScramble;
     document.getElementById('optVoice').checked = !!state.settings.voice;
     document.getElementById('optHideSolving').checked = !!state.settings.hideSolving;
+    document.getElementById('optMillis').checked = !!state.settings.millis;
+    document.getElementById('optAnyKeyStop').checked = !!state.settings.anyKeyStop;
     renderSidebar();
     renderScramble();
     updateIdlePrompt();
+    if (state.settings.typingMode) {
+      const inp = document.getElementById('manualTimeInput');
+      if (inp && !isAnyModalOpen()) setTimeout(() => inp.focus(), 40);
+    }
   }
 
   /* ============================================================================
-   * 11. STACKMAT TIMER & 15s WCA INSPECTION ENGINE (SPACEBAR-ONLY)
+   * 11. STACKMAT TIMER & 15s WCA INSPECTION ENGINE (SPACEBAR + TOUCH)
    * ============================================================================ */
-  const HOLD_DURATION_MS = 1000;
+  const HOLD_DURATION_MS = 550;
   let timerPhase = 'IDLE'; // IDLE | HOLDING_TO_INSPECT | INSPECTING | HOLDING_TO_START | READY_TO_START | RUNNING | STOPPED_COOLDOWN
   let holdTimerId = null;
   let inspectRafId = null;
@@ -3187,7 +3360,16 @@
   function updateIdlePrompt() {
     if (timerPhase !== 'IDLE') return;
     promptEl.className = 'timer-prompt';
-    promptEl.textContent = isInspectionEnabledForSession() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
+    if (state.settings.typingMode) {
+      promptEl.textContent = 'Type time & press ENTER (e.g. 1234 → 12.34, +2, DNF)';
+      return;
+    }
+    const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    if (isInspectionEnabledForSession()) {
+      promptEl.textContent = isTouch ? 'Tap to Inspect' : 'Press SPACEBAR to Inspect';
+    } else {
+      promptEl.textContent = isTouch ? 'Hold Screen to Ready' : 'Hold SPACEBAR';
+    }
   }
 
   function startInspection() {
@@ -3233,23 +3415,22 @@
         timerPhase = 'IDLE';
         readoutEl.className = 'timer-readout';
         readoutEl.textContent = 'DNF';
-        promptEl.className = 'timer-prompt';
-        promptEl.textContent = 'Inspection DNF (>17s)';
+        updateIdlePrompt();
         return;
       }
 
       if (timerPhase === 'INSPECTING') {
-        if (elapsed < 15) {
-          const rem = Math.ceil(15 - elapsed);
-          readoutEl.className = 'timer-readout inspecting';
-          readoutEl.textContent = String(rem);
-          promptEl.className = 'timer-prompt inspecting';
-          promptEl.textContent = 'Inspecting — Hold SPACEBAR to Ready';
-        } else {
+        const rem = Math.max(0, 15 - elapsed);
+        if (elapsed >= 15) {
           readoutEl.className = 'timer-readout inspecting-pen';
           readoutEl.textContent = '+2';
           promptEl.className = 'timer-prompt inspecting';
-          promptEl.textContent = '+2 Penalty — Hold SPACEBAR Now!';
+          promptEl.textContent = 'INSPECTION (+2) — Hold SPACEBAR / Screen';
+        } else {
+          readoutEl.className = 'timer-readout inspecting';
+          readoutEl.textContent = String(Math.ceil(rem));
+          promptEl.className = 'timer-prompt inspecting';
+          promptEl.textContent = 'INSPECTION — Hold SPACEBAR / Screen';
         }
       }
       inspectRafId = requestAnimationFrame(tickInspect);
@@ -3261,20 +3442,18 @@
     timerPhase = 'HOLDING_TO_START';
     deltaEl.classList.remove('visible');
     readoutEl.className = 'timer-readout holding';
-    if (!inspectStartTs) readoutEl.textContent = '0.00';
     promptEl.className = 'timer-prompt holding';
     promptEl.textContent = 'HOLD...';
+    if (!inspectStartTs) readoutEl.textContent = '0.00';
 
     clearTimeout(holdTimerId);
     holdTimerId = setTimeout(() => {
-      if (timerPhase === 'HOLDING_TO_START') {
-        timerPhase = 'READY_TO_START';
-        readoutEl.className = 'timer-readout ready';
-        readoutEl.textContent = '0.00';
-        promptEl.className = 'timer-prompt ready';
-        promptEl.textContent = 'GO';
-        SFX.ready();
-      }
+      if (timerPhase !== 'HOLDING_TO_START') return;
+      timerPhase = 'READY_TO_START';
+      readoutEl.className = 'timer-readout ready';
+      promptEl.className = 'timer-prompt ready';
+      promptEl.textContent = 'READY';
+      SFX.ready();
     }, HOLD_DURATION_MS);
   }
 
@@ -3284,9 +3463,8 @@
     timerPhase = 'RUNNING';
     solveStartTs = performance.now();
     document.body.classList.add('zen');
-    deltaEl.classList.remove('visible');
     promptEl.className = 'timer-prompt';
-    promptEl.textContent = 'Press SPACEBAR to Stop';
+    promptEl.textContent = '';
 
     if (state.settings.hideSolving) {
       readoutEl.className = 'timer-readout solving-blind';
@@ -3305,18 +3483,34 @@
     solveRafId = requestAnimationFrame(tickSolve);
   }
 
-  function stopSolve() {
-    const elapsedMs = Math.max(10, Math.round(performance.now() - solveStartTs));
-    cancelAnimationFrame(solveRafId);
-    document.body.classList.remove('zen');
-    timerPhase = 'STOPPED_COOLDOWN';
-    setTimeout(() => { if (timerPhase === 'STOPPED_COOLDOWN') timerPhase = 'IDLE'; }, 250);
+  function recordSolve(timeMs, penalty = null) {
+    const sess = getActiveSession();
+    const sv = {
+      id: 'sv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      timeMs,
+      penalty,
+      scramble: currentScrambleObj ? currentScrambleObj.scramble : '',
+      svg: currentScrambleObj ? (currentScrambleObj.svg || '') : '',
+      mode: sess.mode,
+      timestamp: Date.now()
+    };
+    sess.solves.push(sv);
+    saveState();
+    renderSidebar();
+    setNewScramble();
+    return sv;
+  }
 
-    const pen = inspectPenalty || null;
+  function stopSolve() {
+    cancelAnimationFrame(solveRafId);
+    const elapsedMs = Math.max(10, Math.round(performance.now() - solveStartTs));
+    document.body.classList.remove('zen');
+    timerPhase = 'IDLE';
+
+    const saved = recordSolve(elapsedMs, inspectPenalty);
     inspectStartTs = 0;
     inspectPenalty = null;
 
-    const saved = recordSolve(elapsedMs, pen);
     readoutEl.className = 'timer-readout';
     readoutEl.textContent = formatSolveDisplay(saved);
 
@@ -3329,39 +3523,173 @@
     } else {
       deltaEl.className = 'timer-delta';
     }
-
-    promptEl.className = 'timer-prompt';
-    promptEl.textContent = isInspectionEnabledForSession() ? 'Press SPACEBAR to Inspect' : 'Hold SPACEBAR';
+    updateIdlePrompt();
   }
 
-  function recordSolve(timeMs, penalty) {
+  function parseManualTime(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s) return null;
+    if (s === 'dnf') return { timeMs: 0, penalty: 'DNF' };
+    let penalty = null;
+    let body = s;
+    if (body.endsWith('dnf')) return { timeMs: 0, penalty: 'DNF' };
+    if (body.endsWith('+')) {
+      penalty = '+2';
+      body = body.slice(0, -1).trim();
+    }
+    if (!body) return null;
+    let ms = 0;
+    if (body.includes(':')) {
+      const parts = body.split(':');
+      if (parts.length !== 2) return null;
+      const mins = parseInt(parts[0], 10);
+      const secs = parseFloat(parts[1]);
+      if (!Number.isFinite(mins) || !Number.isFinite(secs) || mins < 0 || secs < 0) return null;
+      ms = Math.round((mins * 60 + secs) * 1000);
+    } else if (body.includes('.')) {
+      const secs = parseFloat(body);
+      if (!Number.isFinite(secs) || secs < 0) return null;
+      ms = Math.round(secs * 1000);
+    } else if (/^\d+$/.test(body)) {
+      if (body.length <= 2) ms = parseInt(body, 10) * 10;
+      else if (body.length <= 4) {
+        const secs = parseInt(body.slice(0, -2), 10);
+        const cs = parseInt(body.slice(-2), 10);
+        ms = (secs * 100 + cs) * 10;
+      } else {
+        const mins = parseInt(body.slice(0, -4), 10);
+        const secs = parseInt(body.slice(-4, -2), 10);
+        const cs = parseInt(body.slice(-2), 10);
+        ms = (mins * 6000 + secs * 100 + cs) * 10;
+      }
+    } else {
+      return null;
+    }
+    if (ms < 0) return null;
+    return { timeMs: Math.max(10, ms), penalty };
+  }
+
+  document.getElementById('manualTimeInput').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const inp = e.target;
+    const parsed = parseManualTime(inp.value);
+    if (!parsed) {
+      showToast('Invalid time (try 1234, 12.34, 1:12.34, +, or DNF)');
+      return;
+    }
+    const saved = recordSolve(parsed.timeMs, parsed.penalty);
     const sess = getActiveSession();
-    const sv = {
-      id: 'sv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-      timeMs,
-      penalty: penalty || null,
-      scramble: currentScrambleObj ? currentScrambleObj.scramble : '',
-      svg: currentScrambleObj ? currentScrambleObj.svg : '',
-      mode: sess.mode,
-      timestamp: Date.now()
-    };
-    sess.solves.push(sv);
-    saveState();
-    renderSidebar();
-    setNewScramble();
-    return sv;
-  }
+    const prev = sess.solves.length >= 2 ? sess.solves[sess.solves.length - 2] : null;
+    const d = formatDelta(saved, prev);
+    if (d) {
+      deltaEl.textContent = d.text;
+      deltaEl.className = `timer-delta visible ${d.cls}`;
+    } else {
+      deltaEl.className = 'timer-delta';
+    }
+    inp.value = '';
+    inp.focus();
+  });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space') {
-      if (e.key === 'Escape' && isAnyModalOpen()) {
-        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  // Touch controls for Android & iOS
+  const touchZone = document.getElementById('timerTouchZone');
+  touchZone.addEventListener('touchstart', (e) => {
+    if (state.settings.typingMode || isAnyModalOpen()) return;
+    if (e.target.closest('button, input, select')) return;
+    e.preventDefault();
+    ensureAudio();
+
+    if (timerPhase === 'RUNNING') {
+      stopSolve();
+      return;
+    }
+    if (timerPhase === 'IDLE') {
+      if (isInspectionEnabledForSession()) timerPhase = 'HOLDING_TO_INSPECT';
+      else {
+        inspectStartTs = 0;
+        inspectPenalty = null;
+        beginHoldToStart();
       }
       return;
     }
-    if (isAnyModalOpen()) return;
-    if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (timerPhase === 'INSPECTING') {
+      beginHoldToStart();
+    }
+  }, { passive: false });
 
+  touchZone.addEventListener('touchend', (e) => {
+    if (state.settings.typingMode || isAnyModalOpen()) return;
+    if (e.target.closest('button, input, select')) return;
+    e.preventDefault();
+
+    if (timerPhase === 'HOLDING_TO_INSPECT') {
+      startInspection();
+      return;
+    }
+    if (timerPhase === 'HOLDING_TO_START') {
+      clearTimeout(holdTimerId);
+      if (inspectStartTs > 0) timerPhase = 'INSPECTING';
+      else {
+        timerPhase = 'IDLE';
+        readoutEl.className = 'timer-readout';
+        updateIdlePrompt();
+      }
+      return;
+    }
+    if (timerPhase === 'READY_TO_START') {
+      startSolve();
+    }
+  }, { passive: false });
+
+  document.addEventListener('keydown', (e) => {
+    if (timerPhase === 'RUNNING' && state.settings.anyKeyStop && !['Shift','Control','Alt','Meta'].includes(e.key)) {
+      e.preventDefault();
+      stopSolve();
+      return;
+    }
+
+    if (e.key === 'Escape' && isAnyModalOpen()) {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      return;
+    }
+
+    // csTimer-style keyboard shortcuts (when not typing in an input or modal)
+    const inField = document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+    if (!isAnyModalOpen() && !inField && timerPhase === 'IDLE') {
+      const sess = getActiveSession();
+      if (e.ctrlKey && !e.altKey && ['1', '2', '3'].includes(e.key) && sess.solves.length > 0) {
+        e.preventDefault();
+        const latest = sess.solves[sess.solves.length - 1];
+        latest.penalty = e.key === '1' ? null : (e.key === '2' ? '+2' : 'DNF');
+        saveState(); renderSidebar();
+        readoutEl.textContent = formatSolveDisplay(latest);
+        showToast(`Latest solve marked ${e.key === '1' ? 'OK' : latest.penalty}`);
+        return;
+      }
+      if (e.altKey && (e.key === 'z' || e.key === 'Z') && sess.solves.length > 0) {
+        e.preventDefault();
+        sess.solves.pop();
+        saveState(); renderSidebar();
+        readoutEl.textContent = sess.solves.length ? formatSolveDisplay(sess.solves[sess.solves.length - 1]) : '0.00';
+        showToast('Deleted latest solve');
+        return;
+      }
+      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); prevScramble(); return; }
+      if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); setNewScramble(); return; }
+      if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && state.sessions.length > 1) {
+        e.preventDefault();
+        const idx = state.sessions.findIndex(s => s.id === state.activeSessionId);
+        const nxt = (idx + (e.key === 'ArrowDown' ? 1 : -1) + state.sessions.length) % state.sessions.length;
+        state.activeSessionId = state.sessions[nxt].id;
+        saveState(); setNewScramble(); syncUI();
+        return;
+      }
+    }
+
+    if (e.code !== 'Space') return;
+    if (isAnyModalOpen() || state.settings.typingMode) return;
+    if (inField) return;
     e.preventDefault();
     if (e.repeat) return;
     ensureAudio();
@@ -3371,9 +3699,8 @@
       return;
     }
     if (timerPhase === 'IDLE') {
-      if (isInspectionEnabledForSession()) {
-        timerPhase = 'HOLDING_TO_INSPECT';
-      } else {
+      if (isInspectionEnabledForSession()) timerPhase = 'HOLDING_TO_INSPECT';
+      else {
         inspectStartTs = 0;
         inspectPenalty = null;
         beginHoldToStart();
@@ -3387,7 +3714,7 @@
 
   document.addEventListener('keyup', (e) => {
     if (e.code !== 'Space') return;
-    if (isAnyModalOpen()) return;
+    if (isAnyModalOpen() || state.settings.typingMode) return;
     e.preventDefault();
 
     if (timerPhase === 'HOLDING_TO_INSPECT') {
@@ -3396,9 +3723,8 @@
     }
     if (timerPhase === 'HOLDING_TO_START') {
       clearTimeout(holdTimerId);
-      if (inspectStartTs > 0) {
-        timerPhase = 'INSPECTING';
-      } else {
+      if (inspectStartTs > 0) timerPhase = 'INSPECTING';
+      else {
         timerPhase = 'IDLE';
         readoutEl.className = 'timer-readout';
         updateIdlePrompt();
@@ -3455,7 +3781,7 @@
     mbldActiveIdx = (mbldActiveIdx + 1) % total;
     renderScramble();
   });
-
+  document.getElementById('btnPrevScramble').addEventListener('click', () => prevScramble());
   document.getElementById('btnNewScramble').addEventListener('click', () => setNewScramble());
 
   document.getElementById('btnNewSession').addEventListener('click', () => {
@@ -3506,6 +3832,25 @@
     syncUI();
   });
 
+  document.getElementById('btnSidebarTyping').addEventListener('click', () => {
+    state.settings.typingMode = !state.settings.typingMode;
+    saveState();
+    syncUI();
+  });
+
+  // Mobile Drawer Wiring
+  const sidebarEl = document.querySelector('aside.sidebar');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  function closeMobileDrawer() {
+    sidebarEl.classList.remove('drawer-open');
+    drawerBackdrop.classList.remove('open');
+  }
+  document.getElementById('btnMobileDrawer').addEventListener('click', () => {
+    const isOpen = sidebarEl.classList.toggle('drawer-open');
+    drawerBackdrop.classList.toggle('open', isOpen);
+  });
+  drawerBackdrop.addEventListener('click', closeMobileDrawer);
+
   readoutEl.addEventListener('click', () => {
     if (timerPhase !== 'IDLE') return;
     const sess = getActiveSession();
@@ -3531,6 +3876,13 @@
     if (!sv) return;
     sv.penalty = sv.penalty === 'DNF' ? null : 'DNF';
     saveState(); renderSidebar(); openSolveInspector(inspectedSolveIndex);
+  });
+
+  document.getElementById('inspectNote').addEventListener('input', (e) => {
+    const sv = getActiveSession().solves[inspectedSolveIndex];
+    if (!sv) return;
+    sv.note = e.target.value;
+    saveState();
   });
 
   document.getElementById('btnInspectCopy').addEventListener('click', () => {
@@ -3609,15 +3961,13 @@
     state.settings.hideSolving = e.target.checked;
     saveState();
   });
-
-  // JSON / csTimer Export & Import
-  document.getElementById('btnExportJson').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `nightmare-timer-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    showToast('Backup exported');
+  document.getElementById('optMillis').addEventListener('change', (e) => {
+    state.settings.millis = e.target.checked;
+    saveState(); syncUI();
+  });
+  document.getElementById('optAnyKeyStop').addEventListener('change', (e) => {
+    state.settings.anyKeyStop = e.target.checked;
+    saveState();
   });
 
   document.getElementById('btnImportJson').addEventListener('click', () => {
