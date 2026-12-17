@@ -17,12 +17,17 @@
       --text: #eef2f9;
       --muted: #8a95ab;
       --accent: #ff4757;
+      --accent-fg: #ffffff;
       --accent-glow: rgba(255, 71, 87, 0.18);
+      --pattern-col: rgba(38, 46, 64, 0.28);
       --danger: #ff4757;
       --success: #2ed573;
       --warn: #ffa502;
+      --radius: 8px;
+      --radius-sm: 6px;
       --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --timer-font: var(--font-mono);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -108,7 +113,7 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 9px 13px;
       font-size: 0.88rem;
       font-family: var(--font-sans);
@@ -122,7 +127,7 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 7px 12px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -137,7 +142,7 @@
     }
     .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface2); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
     .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
     .btn.active-pill { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
     .btn.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
@@ -198,7 +203,7 @@
       gap: 4px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 4px 5px;
     }
     .inspect-toggle-btn {
@@ -206,11 +211,11 @@
       justify-content: space-between;
       padding: 5px 6px;
       font-size: 0.7rem;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       min-width: 0;
     }
     .inspect-toggle-btn.locked-bld { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
-    .sound-icon-btn { width: 30px; padding: 5px 0; font-size: 0.85rem; border-radius: 6px; flex-shrink: 0; }
+    .sound-icon-btn { width: 30px; padding: 5px 0; font-size: 0.85rem; border-radius: var(--radius-sm); flex-shrink: 0; }
     .sound-icon-btn.hidden { display: none; }
 
     .stats-grid {
@@ -221,7 +226,7 @@
     .stat-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 6px 8px;
     }
     .stat-name { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -251,14 +256,18 @@
       justify-content: space-between;
       align-items: center;
       padding: 7px 9px;
-      border-radius: 7px;
+      border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid transparent;
+      border-left: 3px solid transparent;
       cursor: pointer;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       transition: border-color 0.1s ease, background 0.1s ease;
     }
+    .solve-row.is-pb { border-left-color: var(--success); }
+    .solve-row.is-plus2 .solve-time { color: var(--warn); }
+    .solve-row.is-dnf .solve-time { color: var(--danger); }
     .solve-row:hover { border-color: var(--accent); background: var(--surface2); }
     .solve-row-left { display: flex; align-items: baseline; gap: 7px; }
     .solve-idx { font-size: 0.68rem; color: var(--muted); min-width: 26px; }
@@ -278,7 +287,7 @@
     }
 
     /* =========================================================================
-     * MAIN TIMER STAGE
+     * MAIN TIMER STAGE & TEMPLATE PERSONALITY TOKENS
      * ========================================================================= */
     main.stage {
       display: flex;
@@ -289,24 +298,89 @@
       position: relative;
       overflow: hidden;
       min-height: 0;
-      transition: box-shadow 0.15s ease;
+      transition: box-shadow 0.15s ease, background 0.2s ease;
     }
+    body.surf-vignette main.stage {
+      background: radial-gradient(circle at 50% 48%, var(--surface) 0%, var(--bg) 74%);
+    }
+    body.surf-grid main.stage {
+      background-image:
+        linear-gradient(to right, var(--pattern-col) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pattern-col) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    body.surf-dots main.stage {
+      background-image: radial-gradient(var(--pattern-col) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+    body.surf-scanline main.stage {
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        var(--pattern-col) 3px,
+        var(--pattern-col) 4px
+      );
+    }
+
     main.stage.flash-8s { box-shadow: inset 0 0 0 4px var(--warn); }
     main.stage.glow-12s { box-shadow: inset 0 0 0 5px #f97316, inset 0 0 42px rgba(249, 115, 22, 0.25); }
     main.stage.glow-15s { box-shadow: inset 0 0 0 5px var(--danger), inset 0 0 48px rgba(255, 71, 87, 0.3); }
 
+    /* Dedicated Algorithm / Scramble Zone (adapts cleanly per template) */
     .scramble-panel {
       width: 100%;
-      max-width: 1100px;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      padding: 6px 10px 4px;
+      max-width: 1000px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    body.alg-card .scramble-panel {
+      border-left: 3px solid var(--accent);
+    }
+    body.alg-terminal .scramble-panel {
+      border-top: 2px solid var(--accent);
+    }
+    body.alg-strip .scramble-panel {
+      margin: -14px -22px 0;
+      width: calc(100% + 44px);
+      max-width: none;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 13px 26px;
+    }
+    body.alg-pill .scramble-panel {
+      border-radius: 16px;
+      max-width: 940px;
+      padding: 13px 22px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    }
+    body.alg-underline .scramble-panel {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 8px 14px 13px;
+      max-width: 980px;
+      position: relative;
+    }
+    body.alg-underline .scramble-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 2px;
+      background: var(--accent);
     }
 
     .mbld-bar {
@@ -319,7 +393,7 @@
       font-family: var(--font-mono);
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 5px 10px;
     }
     .mbld-bar.visible { display: flex; }
@@ -327,18 +401,19 @@
 
     .scramble-header-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
     }
 
     .scramble-string {
       font-family: var(--font-mono);
-      font-size: clamp(1.02rem, 1.9vw, 1.42rem);
+      font-size: clamp(1.02rem, 1.85vw, 1.38rem);
       font-weight: 700;
-      letter-spacing: 0.6px;
-      line-height: 1.42;
+      letter-spacing: 0.5px;
+      word-spacing: 0.18em;
+      line-height: 1.44;
       text-align: center;
       color: var(--text);
       user-select: text;
@@ -379,7 +454,7 @@
     }
 
     .timer-readout {
-      font-family: var(--font-mono);
+      font-family: var(--timer-font);
       font-variant-numeric: tabular-nums;
       font-size: clamp(5.2rem, 12.5vw, 10rem);
       font-weight: 800;
@@ -503,12 +578,17 @@
       justify-content: center;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 8px 14px;
       max-width: 100%;
       min-height: 98px;
       flex-shrink: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    body.net-minimal .svg-preview-panel {
+      background: transparent;
+      border-color: transparent;
+      padding: 4px 8px;
     }
     .svg-preview-panel.hidden { display: none; }
     .svg-preview-box {
@@ -704,18 +784,20 @@
     .theme-card {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px;
+      padding: 9px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform 0.1s ease;
+      transition: transform 0.1s ease, border-color 0.12s ease;
     }
     .theme-card:hover { transform: translateY(-1px); }
     .theme-card.active { border-width: 2px; border-color: var(--accent); }
+    .theme-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .theme-dots { display: flex; gap: 4px; }
-    .theme-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.35); }
-    .theme-name { font-size: 0.69rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .theme-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.35); }
+    .theme-tag { font-size: 0.56rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.4px; opacity: 0.7; }
+    .theme-name { font-size: 0.72rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     @media (max-width: 860px) {
       header.app-header {
@@ -752,6 +834,12 @@
         padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
         touch-action: manipulation;
       }
+      body.alg-strip .scramble-panel {
+        margin: -10px -12px 0;
+        width: calc(100% + 24px);
+        padding: 10px 14px;
+      }
+      .scramble-panel { padding: 10px 12px; }
       .timer-readout { font-size: clamp(4.4rem, 17vw, 6.2rem); }
       .svg-preview-panel { min-height: 96px; padding: 8px 10px; }
       .svg-preview-box svg { max-height: 132px; }
@@ -970,61 +1058,18 @@
   'use strict';
 
   /* ============================================================================
-   * 1. DYNAMIC INLINE PWA MANIFEST
-   * ============================================================================ */
-  try {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#0b0d12"/><rect x="20" y="20" width="26" height="26" rx="5" fill="#ff4757"/><rect x="51" y="20" width="26" height="26" rx="5" fill="#ffffff"/><rect x="82" y="20" width="26" height="26" rx="5" fill="#ffd60a"/><rect x="20" y="51" width="26" height="26" rx="5" fill="#00b85c"/><rect x="51" y="51" width="26" height="26" rx="5" fill="#ff4757"/><rect x="82" y="51" width="26" height="26" rx="5" fill="#1d6ef5"/><rect x="20" y="82" width="26" height="26" rx="5" fill="#ff8c00"/><rect x="51" y="82" width="26" height="26" rx="5" fill="#e63946"/><rect x="82" y="82" width="26" height="26" rx="5" fill="#ff4757"/></svg>`;
-    const mBlob = new Blob([JSON.stringify({
-      name: 'Nightmare Timer',
-      short_name: 'Nightmare',
-      start_url: '.',
-      display: 'standalone',
-      background_color: '#0b0d12',
-      theme_color: '#0b0d12',
-      icons: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon), sizes: '128x128', type: 'image/svg+xml', purpose: 'any maskable' }]
-    })], { type: 'application/manifest+json' });
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = URL.createObjectURL(mBlob);
-    document.head.appendChild(link);
-  } catch (_) {}
-
-  /* ============================================================================
-   * 2. ALL 17 WCA EVENTS & MODE CATALOG
+   * 1. ALL 17 WCA EVENTS & NIGHTMARE / STANDARD MODES CATALOG
    * ============================================================================ */
   const EVENT_GROUPS = [
     {
       event: '3x3x3 Cube',
       modes: [
-        { id: 'cfop_wy', name: 'CFOP Nightmare', puzzle: '3x3', bld: false },
-        { id: 'cfop_cn', name: 'CFOP CN Nightmare', puzzle: '3x3', bld: false },
+        { id: 'cfop_wy', name: 'CFOP Nightmare (W/Y)', puzzle: '3x3', bld: false },
+        { id: 'cfop_cn', name: 'CFOP Nightmare (CN)', puzzle: '3x3', bld: false },
         { id: 'roux', name: 'Roux Nightmare', puzzle: '3x3', bld: false },
         { id: 'zz', name: 'ZZ Nightmare', puzzle: '3x3', bld: false },
         { id: 'petrus', name: 'Petrus Nightmare', puzzle: '3x3', bld: false },
-        { id: 'wca_3x3', name: '3x3 WCA Standard', puzzle: '3x3', bld: false }
-      ]
-    },
-    {
-      event: '3x3x3 One-Handed',
-      modes: [
-        { id: 'oh_cfop', name: 'OH CFOP Nightmare', puzzle: '3x3', bld: false },
-        { id: 'oh_roux', name: 'OH Roux Nightmare', puzzle: '3x3', bld: false }
-      ]
-    },
-    {
-      event: '3x3x3 Blindfolded',
-      modes: [
-        { id: 'bld_3style', name: '3-Style Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_m2op', name: 'M2/OP Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_op', name: 'OP Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_orozco', name: 'Orozco/Eka Nightmare', puzzle: '3x3', bld: true }
-      ]
-    },
-    {
-      event: '3x3x3 Fewest Moves',
-      modes: [
-        { id: 'fmc_block', name: 'FMC Blockbuilding Nightmare', puzzle: '3x3', bld: false },
-        { id: 'fmc_dr', name: 'FMC DR Nightmare', puzzle: '3x3', bld: false }
+        { id: 'wca_3x3', name: '3x3x3 WCA Standard', puzzle: '3x3', bld: false }
       ]
     },
     {
@@ -1037,48 +1082,9 @@
       ]
     },
     {
-      event: 'Pyraminx',
-      modes: [
-        { id: 'pyra_l4e', name: 'Pyraminx L4E Nightmare', puzzle: 'pyra', bld: false },
-        { id: 'pyra_top', name: 'Pyraminx Top-First Nightmare', puzzle: 'pyra', bld: false },
-        { id: 'pyra_std', name: 'Pyraminx WCA Standard', puzzle: 'pyra', bld: false }
-      ]
-    },
-    {
-      event: 'Skewb',
-      modes: [
-        { id: 'skewb_int', name: 'Skewb Sarah Int Nightmare', puzzle: 'skewb', bld: false },
-        { id: 'skewb_adv', name: 'Skewb Sarah Adv Nightmare', puzzle: 'skewb', bld: false },
-        { id: 'skewb_std', name: 'Skewb WCA Standard', puzzle: 'skewb', bld: false }
-      ]
-    },
-    {
-      event: 'Clock',
-      modes: [
-        { id: 'clock_flip', name: 'Clock Flip Nightmare', puzzle: 'clock', bld: false },
-        { id: 'clock_noflip', name: 'Clock No-Flip Nightmare', puzzle: 'clock', bld: false },
-        { id: 'clock_std', name: 'Clock WCA Standard', puzzle: 'clock', bld: false }
-      ]
-    },
-    {
-      event: 'Square-1',
-      modes: [
-        { id: 'sq1_vdb', name: 'Sq-1 Vandenbergh Nightmare', puzzle: 'sq1', bld: false },
-        { id: 'sq1_lin', name: 'Sq-1 Lin Nightmare', puzzle: 'sq1', bld: false },
-        { id: 'sq1_std', name: 'Sq-1 WCA Standard', puzzle: 'sq1', bld: false }
-      ]
-    },
-    {
-      event: '3x3x3 Multi-Blind',
-      modes: [
-        { id: 'mbld_3style', name: 'MBLD 3-Style Nightmare', puzzle: 'mbld', bld: true },
-        { id: 'mbld_m2op', name: 'MBLD M2/OP Nightmare', puzzle: 'mbld', bld: true }
-      ]
-    },
-    {
       event: '4x4x4 Cube',
       modes: [
-        { id: '4x4_yau', name: '4x4 Yau Nightmare', puzzle: '4x4', bld: false },
+        { id: '4x4_yau', name: '4x4 Yau / Hoya Nightmare', puzzle: '4x4', bld: false },
         { id: '4x4_std', name: '4x4 WCA Standard', puzzle: '4x4', bld: false }
       ]
     },
@@ -1091,64 +1097,138 @@
     },
     {
       event: '6x6x6 Cube',
-      modes: [{ id: '6x6_std', name: '6x6 WCA Standard', puzzle: '6x6', bld: false }]
+      modes: [
+        { id: '6x6_std', name: '6x6 WCA Standard', puzzle: '6x6', bld: false }
+      ]
     },
     {
       event: '7x7x7 Cube',
-      modes: [{ id: '7x7_std', name: '7x7 WCA Standard', puzzle: '7x7', bld: false }]
+      modes: [
+        { id: '7x7_std', name: '7x7 WCA Standard', puzzle: '7x7', bld: false }
+      ]
+    },
+    {
+      event: '3x3x3 Blindfolded',
+      modes: [
+        { id: 'bld_3style', name: '3BLD 3-Style Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_m2op', name: '3BLD M2 / OP Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_op', name: '3BLD Old Pochmann Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_orozco', name: '3BLD Orozco Nightmare', puzzle: '3x3', bld: true }
+      ]
+    },
+    {
+      event: '3x3x3 Fewest Moves',
+      modes: [
+        { id: 'fmc_dr', name: 'FMC Domino Reduction Nightmare', puzzle: '3x3', bld: false },
+        { id: 'fmc_block', name: 'FMC Blockbuilding Nightmare', puzzle: '3x3', bld: false }
+      ]
+    },
+    {
+      event: '3x3x3 One-Handed',
+      modes: [
+        { id: 'oh_cfop', name: 'OH CFOP Nightmare', puzzle: '3x3', bld: false },
+        { id: 'oh_roux', name: 'OH Roux Nightmare', puzzle: '3x3', bld: false }
+      ]
+    },
+    {
+      event: 'Clock',
+      modes: [
+        { id: 'clock_flip', name: 'Clock Flip Nightmare', puzzle: 'clock', bld: false },
+        { id: 'clock_noflip', name: 'Clock No-Flip Nightmare', puzzle: 'clock', bld: false },
+        { id: 'clock_std', name: 'Clock WCA Standard', puzzle: 'clock', bld: false }
+      ]
     },
     {
       event: 'Megaminx',
-      modes: [{ id: 'mega_std', name: 'Megaminx WCA Standard', puzzle: 'mega', bld: false }]
+      modes: [
+        { id: 'mega_std', name: 'Megaminx WCA Standard', puzzle: 'mega', bld: false }
+      ]
+    },
+    {
+      event: 'Pyraminx',
+      modes: [
+        { id: 'pyra_v', name: 'Pyraminx V-First Nightmare', puzzle: 'pyra', bld: false },
+        { id: 'pyra_top', name: 'Pyraminx Top-First Nightmare', puzzle: 'pyra', bld: false },
+        { id: 'pyra_std', name: 'Pyraminx WCA Standard', puzzle: 'pyra', bld: false }
+      ]
+    },
+    {
+      event: 'Skewb',
+      modes: [
+        { id: 'skewb_layer', name: 'Skewb Layer Nightmare', puzzle: 'skewb', bld: false },
+        { id: 'skewb_std', name: 'Skewb WCA Standard', puzzle: 'skewb', bld: false }
+      ]
+    },
+    {
+      event: 'Square-1',
+      modes: [
+        { id: 'sq1_vdb', name: 'Square-1 Vandenbergh Nightmare', puzzle: 'sq1', bld: false },
+        { id: 'sq1_lin', name: 'Square-1 Lin Nightmare', puzzle: 'sq1', bld: false },
+        { id: 'sq1_std', name: 'Square-1 WCA Standard', puzzle: 'sq1', bld: false }
+      ]
     },
     {
       event: '4x4x4 Blindfolded',
-      modes: [{ id: '4bld_std', name: '4BLD WCA Standard', puzzle: '4x4', bld: true }]
+      modes: [
+        { id: '4bld_std', name: '4BLD WCA Standard', puzzle: '4x4', bld: true }
+      ]
     },
     {
       event: '5x5x5 Blindfolded',
-      modes: [{ id: '5bld_std', name: '5BLD WCA Standard', puzzle: '5x5', bld: true }]
+      modes: [
+        { id: '5bld_std', name: '5BLD WCA Standard', puzzle: '5x5', bld: true }
+      ]
+    },
+    {
+      event: '3x3x3 Multi-Blind',
+      modes: [
+        { id: 'mbld_3style', name: 'MBLD 3-Style Nightmare', puzzle: 'mbld', bld: true },
+        { id: 'mbld_m2op', name: 'MBLD M2 / OP Nightmare', puzzle: 'mbld', bld: true }
+      ]
     }
   ];
 
-  const MODE_MAP = {};
-  EVENT_GROUPS.forEach(g => g.modes.forEach(m => { MODE_MAP[m.id] = Object.assign({ event: g.event }, m); }));
-  function getModeInfo(id) { return MODE_MAP[id] || MODE_MAP['cfop_wy']; }
+  const MODE_MAP = new Map();
+  EVENT_GROUPS.forEach(g => g.modes.forEach(m => MODE_MAP.set(m.id, Object.assign({ event: g.event }, m))));
+
+  function getModeInfo(modeId) {
+    return MODE_MAP.get(modeId) || MODE_MAP.get('cfop_wy');
+  }
 
   /* ============================================================================
-   * 3. 30 CURATED PRESET THEMES
+   * 3. 30 CURATED PRESET THEMES (UNIQUE NAMES + VISUAL PERSONALITY TOKENS)
    * ============================================================================ */
   const THEMES = [
-    { id: 'obsidian_night', name: 'Obsidian Night', bg: '#0b0d12', s1: '#131720', s2: '#1b2130', bd: '#262e40', tx: '#eef2f9', mu: '#8a95ab', ac: '#ff4757' },
-    { id: 'blood_moon', name: 'Blood Moon', bg: '#120709', s1: '#1d0b0e', s2: '#291015', bd: '#421921', tx: '#fce8ec', mu: '#b07882', ac: '#e11d48' },
-    { id: 'terminal_green', name: 'Terminal Green', bg: '#050a06', s1: '#0a140c', s2: '#102114', bd: '#1d3d24', tx: '#b8f7c4', mu: '#529460', ac: '#00ff66' },
-    { id: 'cyber_cyan', name: 'Cyber Cyan', bg: '#06111c', s1: '#0b1d2e', s2: '#112a42', bd: '#1c4063', tx: '#e0f2fe', mu: '#7aa5c7', ac: '#06b6d4' },
-    { id: 'tokyo_neon', name: 'Tokyo Neon', bg: '#1a1b26', s1: '#24283b', s2: '#2c324a', bd: '#3b4261', tx: '#c0caf5', mu: '#7aa2f7', ac: '#f7768e' },
-    { id: 'dracula', name: 'Dracula', bg: '#282a36', s1: '#313442', s2: '#3b3e4f', bd: '#44475a', tx: '#f8f8f2', mu: '#9ca3c4', ac: '#bd93f9' },
-    { id: 'nord_frost', name: 'Nord Frost', bg: '#2e3440', s1: '#3b4252', s2: '#434c5e', bd: '#4c566a', tx: '#eceff4', mu: '#9aa5b8', ac: '#88c0d0' },
-    { id: 'gruvbox_dark', name: 'Gruvbox Dark', bg: '#1d2021', s1: '#282828', s2: '#32302f', bd: '#504945', tx: '#ebdbb2', mu: '#a89984', ac: '#fe8019' },
-    { id: 'solarized_dark', name: 'Solarized Dark', bg: '#002b36', s1: '#073642', s2: '#0d4250', bd: '#185363', tx: '#eee8d5', mu: '#839496', ac: '#2aa198' },
-    { id: 'catppuccin_mocha', name: 'Catppuccin Mocha', bg: '#1e1e2e', s1: '#27273a', s2: '#313244', bd: '#45475a', tx: '#cdd6f4', mu: '#9399b2', ac: '#cba6f7' },
-    { id: 'synthwave', name: 'Synthwave', bg: '#181028', s1: '#23173a', s2: '#2e1f4d', bd: '#472f73', tx: '#ffe8ff', mu: '#b894d6', ac: '#ff7edb' },
-    { id: 'carbon_gold', name: 'Carbon Gold', bg: '#0a0a0c', s1: '#141418', s2: '#1f1f26', bd: '#333022', tx: '#faf6e6', mu: '#a69d7e', ac: '#fbbf24' },
-    { id: 'crimson_steel', name: 'Crimson Steel', bg: '#121317', s1: '#1b1d24', s2: '#242730', bd: '#363a47', tx: '#eef0f5', mu: '#8e95a8', ac: '#ef4444' },
-    { id: 'deep_ocean', name: 'Deep Ocean', bg: '#07131f', s1: '#0d1f33', s2: '#142d47', bd: '#20446b', tx: '#dbeafe', mu: '#7da2cc', ac: '#38bdf8' },
-    { id: 'forest_moss', name: 'Forest Moss', bg: '#0b140e', s1: '#122117', s2: '#1a2e20', bd: '#294733', tx: '#e6f5ea', mu: '#7ea88b', ac: '#22c55e' },
-    { id: 'lavender_dusk', name: 'Lavender Dusk', bg: '#14121f', s1: '#1e1b2e', s2: '#28243d', bd: '#3d375c', tx: '#efebff', mu: '#9b91c4', ac: '#a78bfa' },
-    { id: 'sunset_ember', name: 'Sunset Ember', bg: '#1a100c', s1: '#261712', s2: '#331f18', bd: '#4f3025', tx: '#ffede6', mu: '#b88b7d', ac: '#f97316' },
-    { id: 'paper_light', name: 'Paper Light', bg: '#f5f6f8', s1: '#ffffff', s2: '#edf0f4', bd: '#d8dee9', tx: '#1a202c', mu: '#64748b', ac: '#e11d48' },
-    { id: 'arctic_white', name: 'Arctic White', bg: '#eef5fb', s1: '#ffffff', s2: '#e1edf7', bd: '#c5d9eb', tx: '#0f2537', mu: '#54738c', ac: '#0284c7' },
-    { id: 'matcha_cream', name: 'Matcha Cream', bg: '#f3f6f0', s1: '#ffffff', s2: '#e6ede0', bd: '#cddbc2', tx: '#1c2b1a', mu: '#5c7559', ac: '#16a34a' },
-    { id: 'espresso', name: 'Espresso', bg: '#16110e', s1: '#211915', s2: '#2e231d', bd: '#47362d', tx: '#f5ebe4', mu: '#a89285', ac: '#d97706' },
-    { id: 'midnight_violet', name: 'Midnight Violet', bg: '#0d0614', s1: '#180c24', s2: '#241236', bd: '#3f1e5e', tx: '#f5e6ff', mu: '#a47ec4', ac: '#c084fc' },
-    { id: 'matrix_acid', name: 'Matrix Acid', bg: '#0a0e0a', s1: '#121a12', s2: '#1a261a', bd: '#293d29', tx: '#ecffec', mu: '#7fa87f', ac: '#84cc16' },
-    { id: 'desert_sand', name: 'Desert Sand', bg: '#1a1510', s1: '#261f17', s2: '#33291f', bd: '#4d3e2f', tx: '#f5eadf', mu: '#b09b84', ac: '#eab308' },
-    { id: 'slate_mono', name: 'Slate Mono', bg: '#0f1115', s1: '#181b21', s2: '#22262e', bd: '#343a46', tx: '#f1f5f9', mu: '#94a3b8', ac: '#e2e8f0' },
-    { id: 'cherry_blossom', name: 'Cherry Blossom', bg: '#170f14', s1: '#24171f', s2: '#301f29', bd: '#4a303f', tx: '#fcebf5', mu: '#b588a2', ac: '#f472b6' },
-    { id: 'cobalt_pro', name: 'Cobalt Pro', bg: '#0a1428', s1: '#101f3d', s2: '#172b52', bd: '#244075', tx: '#e6f0ff', mu: '#82a0d1', ac: '#3b82f6' },
-    { id: 'magma_core', name: 'Magma Core', bg: '#140c0a', s1: '#211310', s2: '#2e1b16', bd: '#4a2b23', tx: '#ffece6', mu: '#b58476', ac: '#ff5722' },
-    { id: 'emerald_vault', name: 'Emerald Vault', bg: '#071410', s1: '#0d211b', s2: '#132e26', bd: '#1e473b', tx: '#e6faf3', mu: '#76ab99', ac: '#10b981' },
-    { id: 'rose_quartz', name: 'Rose Quartz', bg: '#191014', s1: '#26181e', s2: '#332028', bd: '#4f323f', tx: '#fdf0f5', mu: '#b88c9e', ac: '#fb7185' }
+    { id: 'obsidian_night',   name: 'Event Horizon',      bg: '#0b0d12', s1: '#131720', s2: '#1b2130', bd: '#262e40', tx: '#eef2f9', mu: '#8a95ab', ac: '#ff4757', surf: 'vignette', alg: 'card',      rad: 8,  font: 'mono', net: 'framed'  },
+    { id: 'blood_moon',       name: 'Blood Eclipse',      bg: '#120709', s1: '#1d0b0e', s2: '#291015', bd: '#421921', tx: '#fce8ec', mu: '#b07882', ac: '#e11d48', surf: 'vignette', alg: 'underline', rad: 6,  font: 'mono', net: 'minimal' },
+    { id: 'terminal_green',   name: 'Phosphor CRT',       bg: '#050a06', s1: '#0a140c', s2: '#102114', bd: '#1d3d24', tx: '#b8f7c4', mu: '#529460', ac: '#00ff66', surf: 'scanline', alg: 'terminal',  rad: 2,  font: 'mono', net: 'framed'  },
+    { id: 'cyber_cyan',       name: 'Neon Rain',          bg: '#06111c', s1: '#0b1d2e', s2: '#112a42', bd: '#1c4063', tx: '#e0f2fe', mu: '#7aa5c7', ac: '#06b6d4', surf: 'grid',     alg: 'terminal',  rad: 4,  font: 'mono', net: 'framed'  },
+    { id: 'tokyo_neon',       name: 'Shibuya After Dark', bg: '#1a1b26', s1: '#24283b', s2: '#2c324a', bd: '#3b4261', tx: '#c0caf5', mu: '#7aa2f7', ac: '#f7768e', surf: 'vignette', alg: 'strip',     rad: 8,  font: 'sans', net: 'framed'  },
+    { id: 'dracula',          name: 'Velvet Fang',        bg: '#282a36', s1: '#313442', s2: '#3b3e4f', bd: '#44475a', tx: '#f8f8f2', mu: '#9ca3c4', ac: '#bd93f9', surf: 'flat',     alg: 'pill',      rad: 10, font: 'mono', net: 'framed'  },
+    { id: 'nord_frost',       name: 'Fjord Mist',         bg: '#2e3440', s1: '#3b4252', s2: '#434c5e', bd: '#4c566a', tx: '#eceff4', mu: '#9aa5b8', ac: '#88c0d0', surf: 'flat',     alg: 'strip',     rad: 8,  font: 'sans', net: 'minimal' },
+    { id: 'gruvbox_dark',     name: 'Amber Tape',         bg: '#1d2021', s1: '#282828', s2: '#32302f', bd: '#504945', tx: '#ebdbb2', mu: '#a89984', ac: '#fe8019', surf: 'dots',     alg: 'card',      rad: 4,  font: 'mono', net: 'framed'  },
+    { id: 'solarized_dark',   name: 'Deep Trench',        bg: '#002b36', s1: '#073642', s2: '#0d4250', bd: '#185363', tx: '#eee8d5', mu: '#839496', ac: '#2aa198', surf: 'flat',     alg: 'strip',     rad: 6,  font: 'mono', net: 'framed'  },
+    { id: 'catppuccin_mocha', name: 'Plum Dusk',          bg: '#1e1e2e', s1: '#27273a', s2: '#313244', bd: '#45475a', tx: '#cdd6f4', mu: '#9399b2', ac: '#cba6f7', surf: 'vignette', alg: 'pill',      rad: 12, font: 'sans', net: 'framed'  },
+    { id: 'synthwave',        name: "Outrun '84",         bg: '#181028', s1: '#23173a', s2: '#2e1f4d', bd: '#472f73', tx: '#ffe8ff', mu: '#b894d6', ac: '#ff7edb', surf: 'grid',     alg: 'underline', rad: 6,  font: 'mono', net: 'minimal' },
+    { id: 'carbon_gold',      name: 'Gilded Carbon',      bg: '#0a0a0c', s1: '#141418', s2: '#1f1f26', bd: '#333022', tx: '#faf6e6', mu: '#a69d7e', ac: '#fbbf24', surf: 'vignette', alg: 'card',      rad: 4,  font: 'sans', net: 'framed'  },
+    { id: 'crimson_steel',    name: 'Forged Blade',       bg: '#121317', s1: '#1b1d24', s2: '#242730', bd: '#363a47', tx: '#eef0f5', mu: '#8e95a8', ac: '#ef4444', surf: 'flat',     alg: 'terminal',  rad: 3,  font: 'mono', net: 'framed'  },
+    { id: 'deep_ocean',       name: 'Mariana',            bg: '#07131f', s1: '#0d1f33', s2: '#142d47', bd: '#20446b', tx: '#dbeafe', mu: '#7da2cc', ac: '#38bdf8', surf: 'vignette', alg: 'strip',     rad: 8,  font: 'sans', net: 'minimal' },
+    { id: 'forest_moss',      name: 'Pine Needle',        bg: '#0b140e', s1: '#122117', s2: '#1a2e20', bd: '#294733', tx: '#e6f5ea', mu: '#7ea88b', ac: '#22c55e', surf: 'dots',     alg: 'pill',      rad: 10, font: 'sans', net: 'framed'  },
+    { id: 'lavender_dusk',    name: 'Dusk Iris',          bg: '#14121f', s1: '#1e1b2e', s2: '#28243d', bd: '#3d375c', tx: '#efebff', mu: '#9b91c4', ac: '#a78bfa', surf: 'vignette', alg: 'pill',      rad: 12, font: 'sans', net: 'minimal' },
+    { id: 'sunset_ember',     name: 'Kiln Ember',         bg: '#1a100c', s1: '#261712', s2: '#331f18', bd: '#4f3025', tx: '#ffede6', mu: '#b88b7d', ac: '#f97316', surf: 'vignette', alg: 'card',      rad: 6,  font: 'mono', net: 'framed'  },
+    { id: 'paper_light',      name: 'Drafting Paper',     bg: '#f5f6f8', s1: '#ffffff', s2: '#edf0f4', bd: '#d8dee9', tx: '#1a202c', mu: '#64748b', ac: '#e11d48', surf: 'grid',     alg: 'strip',     rad: 4,  font: 'mono', net: 'framed'  },
+    { id: 'arctic_white',     name: 'Glacier Sheet',      bg: '#eef5fb', s1: '#ffffff', s2: '#e1edf7', bd: '#c5d9eb', tx: '#0f2537', mu: '#54738c', ac: '#0284c7', surf: 'flat',     alg: 'pill',      rad: 10, font: 'sans', net: 'minimal' },
+    { id: 'matcha_cream',     name: 'Ceremonial Tea',     bg: '#f3f6f0', s1: '#ffffff', s2: '#e6ede0', bd: '#cddbc2', tx: '#1c2b1a', mu: '#5c7559', ac: '#16a34a', surf: 'dots',     alg: 'card',      rad: 10, font: 'sans', net: 'framed'  },
+    { id: 'espresso',         name: 'Cold Brew',          bg: '#16110e', s1: '#211915', s2: '#2e231d', bd: '#47362d', tx: '#f5ebe4', mu: '#a89285', ac: '#d97706', surf: 'flat',     alg: 'card',      rad: 8,  font: 'sans', net: 'framed'  },
+    { id: 'midnight_violet',  name: 'Astral Void',        bg: '#0d0614', s1: '#180c24', s2: '#241236', bd: '#3f1e5e', tx: '#f5e6ff', mu: '#a47ec4', ac: '#c084fc', surf: 'vignette', alg: 'underline', rad: 10, font: 'mono', net: 'minimal' },
+    { id: 'matrix_acid',      name: 'Biohazard',          bg: '#0a0e0a', s1: '#121a12', s2: '#1a261a', bd: '#293d29', tx: '#ecffec', mu: '#7fa87f', ac: '#84cc16', surf: 'scanline', alg: 'terminal',  rad: 2,  font: 'mono', net: 'framed'  },
+    { id: 'desert_sand',      name: 'Dune Drift',         bg: '#1a1510', s1: '#261f17', s2: '#33291f', bd: '#4d3e2f', tx: '#f5eadf', mu: '#b09b84', ac: '#eab308', surf: 'dots',     alg: 'underline', rad: 8,  font: 'sans', net: 'minimal' },
+    { id: 'slate_mono',       name: 'Concrete Zero',      bg: '#0f1115', s1: '#181b21', s2: '#22262e', bd: '#343a46', tx: '#f1f5f9', mu: '#94a3b8', ac: '#e2e8f0', surf: 'flat',     alg: 'strip',     rad: 2,  font: 'mono', net: 'minimal' },
+    { id: 'cherry_blossom',   name: 'Sakura Ink',         bg: '#170f14', s1: '#24171f', s2: '#301f29', bd: '#4a303f', tx: '#fcebf5', mu: '#b588a2', ac: '#f472b6', surf: 'vignette', alg: 'pill',      rad: 12, font: 'sans', net: 'framed'  },
+    { id: 'cobalt_pro',       name: 'Blueprint',          bg: '#0a1428', s1: '#101f3d', s2: '#172b52', bd: '#244075', tx: '#e6f0ff', mu: '#82a0d1', ac: '#3b82f6', surf: 'grid',     alg: 'terminal',  rad: 3,  font: 'mono', net: 'framed'  },
+    { id: 'magma_core',       name: 'Basalt Core',        bg: '#140c0a', s1: '#211310', s2: '#2e1b16', bd: '#4a2b23', tx: '#ffece6', mu: '#b58476', ac: '#ff5722', surf: 'vignette', alg: 'card',      rad: 5,  font: 'mono', net: 'framed'  },
+    { id: 'emerald_vault',    name: 'Jade Vault',         bg: '#071410', s1: '#0d211b', s2: '#132e26', bd: '#1e473b', tx: '#e6faf3', mu: '#76ab99', ac: '#10b981', surf: 'flat',     alg: 'strip',     rad: 6,  font: 'sans', net: 'framed'  },
+    { id: 'rose_quartz',      name: 'Rose Velvet',        bg: '#191014', s1: '#26181e', s2: '#332028', bd: '#4f323f', tx: '#fdf0f5', mu: '#b88c9e', ac: '#fb7185', surf: 'vignette', alg: 'pill',      rad: 12, font: 'sans', net: 'minimal' }
   ];
 
   /* ============================================================================
@@ -2933,6 +3013,12 @@
   /* ============================================================================
    * 7. THEME, TOASTS & MODAL HELPERS
    * ============================================================================ */
+  function isLightHex(hex) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+  }
+
   function applyTheme(themeId) {
     const t = THEMES.find(x => x.id === themeId) || THEMES[0];
     const r = document.documentElement.style;
@@ -2943,7 +3029,20 @@
     r.setProperty('--text', t.tx);
     r.setProperty('--muted', t.mu);
     r.setProperty('--accent', t.ac);
+    r.setProperty('--accent-fg', isLightHex(t.ac) ? '#0b0d12' : '#ffffff');
     r.setProperty('--accent-glow', t.ac + '2e');
+    r.setProperty('--pattern-col', t.bd + (t.surf === 'scanline' ? '26' : '48'));
+    r.setProperty('--radius', (t.rad || 8) + 'px');
+    r.setProperty('--radius-sm', Math.max(2, (t.rad || 8) - 2) + 'px');
+    r.setProperty('--timer-font', t.font === 'sans' ? 'var(--font-sans)' : 'var(--font-mono)');
+
+    document.body.classList.remove(
+      'surf-flat', 'surf-vignette', 'surf-grid', 'surf-dots', 'surf-scanline',
+      'alg-card', 'alg-strip', 'alg-pill', 'alg-underline', 'alg-terminal',
+      'net-framed', 'net-minimal'
+    );
+    document.body.classList.add(`surf-${t.surf || 'flat'}`, `alg-${t.alg || 'card'}`, `net-${t.net || 'framed'}`);
+
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t.bg);
   }
@@ -3285,7 +3384,9 @@
       const sv = sess.solves[i];
       const prev = i > 0 ? sess.solves[i - 1] : null;
       const row = document.createElement('div');
-      row.className = 'solve-row';
+      const eff = effectiveMs(sv);
+      const isPb = st.best !== null && Number.isFinite(eff) && eff === st.best;
+      row.className = 'solve-row' + (isPb ? ' is-pb' : '') + (sv.penalty === '+2' ? ' is-plus2' : '') + (sv.penalty === 'DNF' ? ' is-dnf' : '');
       const delta = formatDelta(sv, prev);
       row.innerHTML = `
         <div class="solve-row-left">
@@ -3950,12 +4051,16 @@
       card.className = 'theme-card' + (state.settings.theme === t.id ? ' active' : '');
       card.style.background = t.s1;
       card.style.borderColor = state.settings.theme === t.id ? t.ac : t.bd;
+      card.style.borderRadius = (t.rad || 8) + 'px';
       card.style.color = t.tx;
       card.innerHTML = `
-        <div class="theme-dots">
-          <span class="theme-dot" style="background:${t.bg}"></span>
-          <span class="theme-dot" style="background:${t.ac}"></span>
-          <span class="theme-dot" style="background:${t.tx}"></span>
+        <div class="theme-card-top">
+          <div class="theme-dots">
+            <span class="theme-dot" style="background:${t.bg}"></span>
+            <span class="theme-dot" style="background:${t.ac}"></span>
+            <span class="theme-dot" style="background:${t.tx}"></span>
+          </div>
+          <span class="theme-tag">${t.alg}</span>
         </div>
         <div class="theme-name">${t.name}</div>
       `;
@@ -3996,6 +4101,23 @@
   document.getElementById('optAnyKeyStop').addEventListener('change', (e) => {
     state.settings.anyKeyStop = e.target.checked;
     saveState();
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    try {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nightmare-timer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    } catch (_) {
+      showToast('Export failed');
+    }
   });
 
   document.getElementById('btnImportJson').addEventListener('click', () => {
