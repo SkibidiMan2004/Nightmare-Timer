@@ -46,14 +46,14 @@
     }
 
     /* =========================================================================
-     * HEADER
+     * HEADER (Symmetric 3-Column Layout)
      * ========================================================================= */
     header.app-header {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
-      padding: 13px 22px;
+      padding: 14px 24px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       z-index: 20;
@@ -62,32 +62,46 @@
     }
 
     .brand-title {
-      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--text);
       line-height: 1;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      justify-self: start;
     }
 
     .brand-mark {
       width: 6px;
-      height: 16px;
+      height: 20px;
       border-radius: 1px;
       background: var(--accent);
       flex-shrink: 0;
     }
 
-    .header-controls {
+    .header-center {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      justify-self: center;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
       justify-content: flex-end;
+      justify-self: end;
+    }
+
+    #btnOpenSettings {
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
     select {
@@ -95,11 +109,11 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.83rem;
+      padding: 9px 13px;
+      font-size: 0.88rem;
       font-family: var(--font-sans);
       outline: none;
-      max-width: 260px;
+      max-width: 280px;
       transition: border-color 0.12s ease;
     }
     select:focus { border-color: var(--accent); }
@@ -135,7 +149,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 266px 1fr;
       min-height: 0;
       overflow: hidden;
     }
@@ -145,8 +159,8 @@
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 13px;
-      gap: 11px;
+      padding: 12px;
+      gap: 10px;
       min-height: 0;
       overflow: hidden;
       transition: opacity 0.12s ease;
@@ -172,24 +186,31 @@
       gap: 6px;
     }
 
+    .inspect-row-compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
     .inspect-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
+      border-radius: 8px;
+      padding: 4px 5px;
     }
     .inspect-toggle-btn {
       flex: 1;
       justify-content: space-between;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 0.7rem;
+      border-radius: 6px;
+      min-width: 0;
     }
     .inspect-toggle-btn.locked-bld { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
-    .sound-icon-btn { width: 36px; padding: 6px 0; font-size: 0.92rem; border-radius: 7px; }
+    .sound-icon-btn { width: 30px; padding: 5px 0; font-size: 0.85rem; border-radius: 6px; flex-shrink: 0; }
     .sound-icon-btn.hidden { display: none; }
 
     .stats-grid {
@@ -276,11 +297,11 @@
 
     .scramble-panel {
       width: 100%;
-      max-width: 960px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
+      max-width: 1100px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 6px 10px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -409,12 +430,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.9rem;
+      font-size: 0.98rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 4px;
       min-height: 1.3em;
     }
     .live-avgs strong { color: var(--text); font-weight: 700; }
@@ -483,9 +504,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 8px 14px;
       max-width: 100%;
-      min-height: 120px;
+      min-height: 98px;
       flex-shrink: 0;
       transition: opacity 0.12s ease;
     }
@@ -498,7 +519,7 @@
     }
     .svg-preview-box svg {
       display: block;
-      max-height: 168px;
+      max-height: 138px;
       width: auto;
       max-width: 100%;
     }
@@ -698,14 +719,20 @@
 
     @media (max-width: 860px) {
       header.app-header {
+        display: flex;
         flex-wrap: wrap;
-        padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+        justify-content: space-between;
+        padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
         gap: 8px;
       }
-      .brand-title { font-size: 1.25rem; letter-spacing: 1.5px; }
-      .header-controls { width: 100%; justify-content: space-between; }
-      #modeSelect { flex: 1; max-width: none; }
-      .mobile-drawer-btn { display: inline-flex; }
+      .brand-title { font-size: 1.12rem; letter-spacing: 1.2px; }
+      .header-center { width: 100%; order: 3; }
+      .header-right { order: 2; }
+      #btnOpenSettings { padding: 6px 12px; font-size: 0.8rem; }
+      #modeSelect { flex: 1; max-width: none; padding: 7px 10px; font-size: 0.82rem; }
+      .mobile-drawer-btn { display: inline-flex; padding: 7px 10px; }
+      .scramble-header-row { flex-direction: column; align-items: center; gap: 8px; }
+      .scramble-actions { justify-content: center; }
       .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr; }
       aside.sidebar {
         position: fixed;
@@ -739,9 +766,11 @@
       <span class="brand-mark"></span>
       <span>NIGHTMARE TIMER</span>
     </div>
-    <div class="header-controls">
+    <div class="header-center">
       <button class="btn mobile-drawer-btn" id="btnMobileDrawer" type="button">☰ Sessions</button>
       <select id="modeSelect" aria-label="Active WCA Event and Mode"></select>
+    </div>
+    <div class="header-right">
       <button class="btn" id="btnOpenSettings" type="button">⚙ Settings</button>
     </div>
   </header>
@@ -765,18 +794,20 @@
 
       <!-- 2. Inspection & Audio Bar -->
       <div class="sidebar-block">
-        <div class="inspect-bar">
-          <button class="btn inspect-toggle-btn" id="btnSidebarInspect" type="button">
-            <span>WCA Inspection</span>
-            <strong id="sidebarInspectState">OFF</strong>
-          </button>
-          <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
-        </div>
-        <div class="inspect-bar">
-          <button class="btn inspect-toggle-btn" id="btnSidebarTyping" type="button">
-            <span>⌨ Typing Mode</span>
-            <strong id="sidebarTypingState">OFF</strong>
-          </button>
+        <div class="inspect-row-compact">
+          <div class="inspect-bar">
+            <button class="btn inspect-toggle-btn" id="btnSidebarInspect" type="button">
+              <span>Inspect</span>
+              <strong id="sidebarInspectState">OFF</strong>
+            </button>
+            <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
+          </div>
+          <div class="inspect-bar">
+            <button class="btn inspect-toggle-btn" id="btnSidebarTyping" type="button">
+              <span>⌨ Type</span>
+              <strong id="sidebarTypingState">OFF</strong>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -793,34 +824,31 @@
         </div>
       </div>
 
-      <!-- 4. Solve History -->
-      <div class="block-label">
-        <span>Solves</span>
-        <span id="solveCount">0</span>
+      <!-- 4. Solves List -->
+      <div class="sidebar-block" style="flex:1; min-height:0;">
+        <div class="block-label"><span>Solves</span><span id="solveCount">0</span></div>
+        <div class="solves-list" id="solvesList"></div>
       </div>
-      <div class="solves-list" id="solvesList"></div>
     </aside>
 
     <!-- Main Stage -->
     <main class="stage" id="mainStage">
       <div class="scramble-panel">
-        <!-- MBLD Bar -->
         <div class="mbld-bar" id="mbldBar">
-          <span>Cubes:</span>
-          <select id="mbldCountSelect"></select>
-          <button class="btn compact" id="btnMbldPrev" type="button">←</button>
-          <strong id="mbldCubeLabel">Cube 1 / 3</strong>
-          <button class="btn compact" id="btnMbldNext" type="button">→</button>
+          <button class="btn compact" id="btnMbldPrev" type="button">◀</button>
+          <span id="mbldCubeLabel">Cube 1 / 3</span>
+          <button class="btn compact" id="btnMbldNext" type="button">▶</button>
+          <select id="mbldCountSelect" aria-label="MBLD Cube Count"></select>
         </div>
-
         <div class="scramble-header-row">
-          <div class="scramble-string" id="scrambleText"></div>
+          <div class="scramble-string" id="scrambleText">Loading...</div>
           <div class="scramble-actions">
-            <button class="btn compact" id="btnPrevScramble" type="button" title="Previous Scramble (Alt+Left)" disabled>←</button>
-            <button class="btn compact" id="btnNewScramble" type="button" title="New Scramble (Alt+Right)">↻</button>
+            <button class="btn compact" id="btnPrevScramble" type="button" title="Previous Scramble">←</button>
+            <button class="btn compact" id="btnNewScramble" type="button" title="New Scramble">↻</button>
           </div>
         </div>
       </div>
+
       <div class="timer-center" id="timerTouchZone">
         <div class="timer-line">
           <div class="timer-readout" id="timerReadout" title="Click to inspect latest solve">0.00</div>
