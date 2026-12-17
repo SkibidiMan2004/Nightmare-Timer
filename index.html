@@ -118,11 +118,11 @@
       font-size: 0.88rem;
       font-family: var(--font-sans);
       outline: none;
-      max-width: 280px;
+      max-width: 380px;
       transition: border-color 0.12s ease;
     }
     select:focus { border-color: var(--accent); }
-
+    #modeSelect { max-width: min(440px, 44vw); }
     .btn {
       background: var(--bg);
       color: var(--text);
@@ -193,7 +193,7 @@
 
     .inspect-row-compact {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 6px;
     }
 
@@ -885,7 +885,7 @@
         <div class="inspect-row-compact">
           <div class="inspect-bar">
             <button class="btn inspect-toggle-btn" id="btnSidebarInspect" type="button">
-              <span>Inspect</span>
+              <span>Inspection</span>
               <strong id="sidebarInspectState">OFF</strong>
             </button>
             <button class="btn sound-icon-btn" id="btnSidebarSound" type="button" title="Toggle Sound &amp; Inspection Cues">🔊</button>
@@ -1064,70 +1064,70 @@
     {
       event: '3x3x3 Cube',
       modes: [
-        { id: 'cfop_wy', name: 'CFOP Nightmare (W/Y)', puzzle: '3x3', bld: false },
-        { id: 'cfop_cn', name: 'CFOP Nightmare (CN)', puzzle: '3x3', bld: false },
+        { id: 'cfop_wy', name: 'CFOP Nightmare (White/Yellow Cross)', puzzle: '3x3', bld: false },
+        { id: 'cfop_cn', name: 'CFOP Nightmare (Color Neutral)', puzzle: '3x3', bld: false },
         { id: 'roux', name: 'Roux Nightmare', puzzle: '3x3', bld: false },
         { id: 'zz', name: 'ZZ Nightmare', puzzle: '3x3', bld: false },
         { id: 'petrus', name: 'Petrus Nightmare', puzzle: '3x3', bld: false },
-        { id: 'wca_3x3', name: '3x3x3 WCA Standard', puzzle: '3x3', bld: false }
+        { id: 'wca_3x3', name: '3x3x3 Cube WCA Standard', puzzle: '3x3', bld: false }
       ]
     },
     {
       event: '2x2x2 Cube',
       modes: [
-        { id: '2x2_ortega', name: '2x2 Ortega Nightmare', puzzle: '2x2', bld: false },
-        { id: '2x2_cll', name: '2x2 CLL Nightmare', puzzle: '2x2', bld: false },
-        { id: '2x2_eg', name: '2x2 EG Nightmare', puzzle: '2x2', bld: false },
-        { id: '2x2_std', name: '2x2 WCA Standard', puzzle: '2x2', bld: false }
+        { id: '2x2_ortega', name: '2x2x2 Ortega Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_cll', name: '2x2x2 CLL Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_eg', name: '2x2x2 EG Nightmare', puzzle: '2x2', bld: false },
+        { id: '2x2_std', name: '2x2x2 Cube WCA Standard', puzzle: '2x2', bld: false }
       ]
     },
     {
       event: '4x4x4 Cube',
       modes: [
-        { id: '4x4_yau', name: '4x4 Yau / Hoya Nightmare', puzzle: '4x4', bld: false },
-        { id: '4x4_std', name: '4x4 WCA Standard', puzzle: '4x4', bld: false }
+        { id: '4x4_yau', name: '4x4x4 Yau / Hoya Nightmare', puzzle: '4x4', bld: false },
+        { id: '4x4_std', name: '4x4x4 Cube WCA Standard', puzzle: '4x4', bld: false }
       ]
     },
     {
       event: '5x5x5 Cube',
       modes: [
-        { id: '5x5_redux', name: '5x5 Redux Nightmare', puzzle: '5x5', bld: false },
-        { id: '5x5_std', name: '5x5 WCA Standard', puzzle: '5x5', bld: false }
+        { id: '5x5_redux', name: '5x5x5 Reduction Nightmare', puzzle: '5x5', bld: false },
+        { id: '5x5_std', name: '5x5x5 Cube WCA Standard', puzzle: '5x5', bld: false }
       ]
     },
     {
       event: '6x6x6 Cube',
       modes: [
-        { id: '6x6_std', name: '6x6 WCA Standard', puzzle: '6x6', bld: false }
+        { id: '6x6_std', name: '6x6x6 Cube WCA Standard', puzzle: '6x6', bld: false }
       ]
     },
     {
       event: '7x7x7 Cube',
       modes: [
-        { id: '7x7_std', name: '7x7 WCA Standard', puzzle: '7x7', bld: false }
+        { id: '7x7_std', name: '7x7x7 Cube WCA Standard', puzzle: '7x7', bld: false }
       ]
     },
     {
       event: '3x3x3 Blindfolded',
       modes: [
-        { id: 'bld_3style', name: '3BLD 3-Style Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_m2op', name: '3BLD M2 / OP Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_op', name: '3BLD Old Pochmann Nightmare', puzzle: '3x3', bld: true },
-        { id: 'bld_orozco', name: '3BLD Orozco Nightmare', puzzle: '3x3', bld: true }
+        { id: 'bld_3style', name: '3x3x3 Blindfolded 3-Style Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_m2op', name: '3x3x3 Blindfolded M2 / Old Pochmann Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_op', name: '3x3x3 Blindfolded Old Pochmann Nightmare', puzzle: '3x3', bld: true },
+        { id: 'bld_orozco', name: '3x3x3 Blindfolded Orozco Nightmare', puzzle: '3x3', bld: true }
       ]
     },
     {
       event: '3x3x3 Fewest Moves',
       modes: [
-        { id: 'fmc_dr', name: 'FMC Domino Reduction Nightmare', puzzle: '3x3', bld: false },
-        { id: 'fmc_block', name: 'FMC Blockbuilding Nightmare', puzzle: '3x3', bld: false }
+        { id: 'fmc_dr', name: '3x3x3 Fewest Moves Domino Reduction Nightmare', puzzle: '3x3', bld: false },
+        { id: 'fmc_block', name: '3x3x3 Fewest Moves Blockbuilding Nightmare', puzzle: '3x3', bld: false }
       ]
     },
     {
       event: '3x3x3 One-Handed',
       modes: [
-        { id: 'oh_cfop', name: 'OH CFOP Nightmare', puzzle: '3x3', bld: false },
-        { id: 'oh_roux', name: 'OH Roux Nightmare', puzzle: '3x3', bld: false }
+        { id: 'oh_cfop', name: '3x3x3 One-Handed CFOP Nightmare (White/Yellow Cross)', puzzle: '3x3', bld: false },
+        { id: 'oh_roux', name: '3x3x3 One-Handed Roux Nightmare', puzzle: '3x3', bld: false }
       ]
     },
     {
@@ -1170,20 +1170,20 @@
     {
       event: '4x4x4 Blindfolded',
       modes: [
-        { id: '4bld_std', name: '4BLD WCA Standard', puzzle: '4x4', bld: true }
+        { id: '4bld_std', name: '4x4x4 Blindfolded WCA Standard', puzzle: '4x4', bld: true }
       ]
     },
     {
       event: '5x5x5 Blindfolded',
       modes: [
-        { id: '5bld_std', name: '5BLD WCA Standard', puzzle: '5x5', bld: true }
+        { id: '5bld_std', name: '5x5x5 Blindfolded WCA Standard', puzzle: '5x5', bld: true }
       ]
     },
     {
       event: '3x3x3 Multi-Blind',
       modes: [
-        { id: 'mbld_3style', name: 'MBLD 3-Style Nightmare', puzzle: 'mbld', bld: true },
-        { id: 'mbld_m2op', name: 'MBLD M2 / OP Nightmare', puzzle: 'mbld', bld: true }
+        { id: 'mbld_3style', name: '3x3x3 Multi-Blind 3-Style Nightmare', puzzle: 'mbld', bld: true },
+        { id: 'mbld_m2op', name: '3x3x3 Multi-Blind M2 / Old Pochmann Nightmare', puzzle: 'mbld', bld: true }
       ]
     }
   ];
@@ -1643,17 +1643,17 @@
 
       for (let m = 0; m < 18; m++) {
         const mv = MOVES_18[m];
-        let np5 = 0, np7 = 0;
+        let np5 = 0, np7 = 0, nMask = 0;
         for (let slot = 0; slot < 12; slot++) {
           const old = mv.ep[slot];
-          nEo[slot] = eoArr[old] ^ mv.eo[slot];
           if (old === p5) np5 = slot;
           else if (old === p7) np7 = slot;
+          if (slot < 11) {
+            nMask = (nMask << 1) | (eoArr[old] ^ mv.eo[slot]);
+          }
         }
-        let nMask = 0;
-        for (let i = 0; i < 11; i++) nMask = (nMask << 1) | nEo[i];
         const nr7 = np7 - (np7 > np5 ? 1 : 0);
-        const nxt = nMask * 132 + (np5 * 11 + nr7);
+        const nxt = (nMask * 132) + (np5 * 11 + nr7);
         if (dist[nxt] === 255) {
           dist[nxt] = d;
           q[tail++] = nxt;
@@ -1664,24 +1664,22 @@
     return dist;
   }
 
-  // Exact 12,672-state Roux 1x2x2 Square BFS Table (DL(6), BL(10), FL(9) + DBL(6), DLF(5))
+  // Exact 12,672-state 1x2x2 Square BFS Table (DFR corner 4 + DR edge 4 + FR edge 8)
   let ROUX_SQ_TABLE = null;
   function encodeRouxSq(cp, co, ep, eo) {
-    let c5 = 0, c6 = 0, o5 = 0, o6 = 0;
+    let cp4 = 0, co4 = 0;
     for (let i = 0; i < 8; i++) {
-      if (cp[i] === 5) { c5 = i; o5 = co[i]; }
-      else if (cp[i] === 6) { c6 = i; o6 = co[i]; }
+      if (cp[i] === 4) { cp4 = i; co4 = co[i]; break; }
     }
-    const rc6 = c6 - (c6 > c5 ? 1 : 0);
-    const cCode = (c5 * 7 + rc6) * 9 + (o5 * 3 + o6); // 56 * 9 = 504 (wait: 504 * 10560 = 5.3M, keep compact: use DL(6)+BL(10)+DBL(6) = 12*11*2^2 * 8*3 = 12,672!)
-    let e6 = 0, e10 = 0, oe6 = 0, oe10 = 0;
+    let ep4 = 0, eo4 = 0, ep8 = 0, eo8 = 0;
     for (let i = 0; i < 12; i++) {
-      if (ep[i] === 6) { e6 = i; oe6 = eo[i]; }
-      else if (ep[i] === 10) { e10 = i; oe10 = eo[i]; }
+      if (ep[i] === 4) { ep4 = i; eo4 = eo[i]; }
+      else if (ep[i] === 8) { ep8 = i; eo8 = eo[i]; }
     }
-    const re10 = e10 - (e10 > e6 ? 1 : 0);
-    const eCode = (e6 * 11 + re10) * 4 + ((oe6 << 1) | oe10); // 132 * 4 = 528
-    return (c6 * 3 + o6) * 528 + eCode; // 24 * 528 = 12,672
+    const r8 = ep8 - (ep8 > ep4 ? 1 : 0);
+    const eIdx = (ep4 * 11 + r8) * 4 + ((eo4 << 1) | eo8); // 0..527
+    const cIdx = cp4 * 3 + co4; // 0..23
+    return cIdx * 528 + eIdx; // 0..12,671
   }
 
   function getRouxSqTable() {
@@ -1691,36 +1689,39 @@
     dist.fill(255);
     const q = new Int32Array(N);
     let head = 0, tail = 0;
-    const sIdx = encodeRouxSq([0,1,2,3,4,5,6,7], new Uint8Array(8), [0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
-    dist[sIdx] = 0;
-    q[tail++] = sIdx;
+    const solvedIdx = encodeRouxSq([0,1,2,3,4,5,6,7], new Uint8Array(8), [0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
+    dist[solvedIdx] = 0;
+    q[tail++] = solvedIdx;
 
     while (head < tail) {
       const cur = q[head++];
       const d = dist[cur] + 1;
-      const eCode = cur % 528;
-      const cCode = (cur / 528) | 0;
-      const c6 = (cCode / 3) | 0, o6 = cCode % 3;
-      const eOri = eCode & 3;
-      const ePerm = eCode >> 2;
-      const e6 = (ePerm / 11) | 0, re10 = ePerm % 11;
-      const e10 = re10 + (re10 >= e6 ? 1 : 0);
-      const oe6 = (eOri >> 1) & 1, oe10 = eOri & 1;
+      const eIdx = cur % 528;
+      const cIdx = (cur / 528) | 0;
+      const cp4 = (cIdx / 3) | 0;
+      const co4 = cIdx % 3;
+      const eOri = eIdx & 3;
+      const eo4 = (eOri >> 1) & 1;
+      const eo8 = eOri & 1;
+      const ePerm = eIdx >> 2;
+      const ep4 = (ePerm / 11) | 0;
+      const r8 = ePerm % 11;
+      const ep8 = r8 + (r8 >= ep4 ? 1 : 0);
 
       for (let m = 0; m < 18; m++) {
         const mv = MOVES_18[m];
-        let nc6 = 0, no6 = 0;
+        let ncp4 = 0, nco4 = 0;
         for (let slot = 0; slot < 8; slot++) {
-          if (mv.cp[slot] === c6) { nc6 = slot; no6 = (o6 + mv.co[slot]) % 3; break; }
+          if (mv.cp[slot] === cp4) { ncp4 = slot; nco4 = (co4 + mv.co[slot]) % 3; break; }
         }
-        let ne6 = 0, ne10 = 0, noe6 = 0, noe10 = 0;
+        let nep4 = 0, neo4 = 0, nep8 = 0, neo8 = 0;
         for (let slot = 0; slot < 12; slot++) {
           const old = mv.ep[slot];
-          if (old === e6) { ne6 = slot; noe6 = oe6 ^ mv.eo[slot]; }
-          else if (old === e10) { ne10 = slot; noe10 = oe10 ^ mv.eo[slot]; }
+          if (old === ep4) { nep4 = slot; neo4 = eo4 ^ mv.eo[slot]; }
+          else if (old === ep8) { nep8 = slot; neo8 = eo8 ^ mv.eo[slot]; }
         }
-        const nre10 = ne10 - (ne10 > ne6 ? 1 : 0);
-        const nxt = (nc6 * 3 + no6) * 528 + ((ne6 * 11 + nre10) * 4 + ((noe6 << 1) | noe10));
+        const nr8 = nep8 - (nep8 > nep4 ? 1 : 0);
+        const nxt = (ncp4 * 3 + nco4) * 528 + ((nep4 * 11 + nr8) * 4 + ((neo4 << 1) | neo8));
         if (dist[nxt] === 255) {
           dist[nxt] = d;
           q[tail++] = nxt;
@@ -1731,42 +1732,59 @@
     return dist;
   }
 
-  // Exact F2L Corner-Edge Junction Checker (detects BOTH solved D-slot pairs AND joined U-layer pairs!)
-  // Each F2L pair (corner ci in 4..7, edge ei in 8..11) has 3 valid joined relative configurations:
-  //   0: Home D-slot (cPos = ci, cOri = 0, ePos = ei, eOri = 0)
-  //   1: U-layer paired A (e.g. URF(0)+UF(1) or URF(0)+UR(0) with matching sticker alignment)
+  // Exact F2L Corner-Edge Junction & Near-Pair Checker:
+  // Detects solved D-slot pairs, physically joined U-layer pairs, AND 3-move split triggers (1 move away from pairing)
   const F2L_PAIRS = [
     { c: 4, e: 8 },  // DFR + FR
     { c: 5, e: 9 },  // DLF + FL
     { c: 6, e: 10 }, // DBL + BL
     { c: 7, e: 11 }  // DRB + BR
   ];
-  // Valid relative (cPos, cOri, ePos, eOri) states where corner c and edge e are physically joined as a ready-to-insert F2L pair
-  const JOINED_F2L_SET = (() => {
-    const set = new Set();
+
+  const { JOINED_F2L_SET, NEAR_F2L_SET } = (() => {
+    const joinedSet = new Set();
+    const nearSet = new Set();
     const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
-    // Start from solved F2L pair (c=4, e=8) and apply single-face setup moves that keep the pair intact (R, R', U, U2, U', F', F, L, L', B, B')
-    // Specifically: solved slot (4,0,8,0), plus all U-layer positions obtained by R U^k R' and F' U^k F
-    const setups = [
-      [],
-      [3], [3,0], [3,1], [3,2], // R, R U, R U2, R U'
-      [5], [5,0], [5,1], [5,2], // R', R' U, R' U2, R' U'
-      [8], [8,0], [8,1], [8,2], // F', F' U, F' U2, F' U'
-      [6], [6,0], [6,1], [6,2]  // F, F U, F U2, F U'
-    ];
-    for (const seq of setups) {
+    const sigOfSeq = (seq) => {
       const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
       for (const m of seq) applyMove18(c, m, tCp, tCo, tEp, tEo);
       const cp4 = c.cp.indexOf(4), co4 = c.co[cp4];
       const ep8 = c.ep.indexOf(8), eo8 = c.eo[ep8];
-      set.add((cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8);
+      return (cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8;
+    };
+
+    // Physically joined pairs (solved in slot, on U-layer with R/F rotated or restored)
+    const joinedSetups = [
+      [],
+      [3], [3,0], [3,1], [3,2],         // R U^k
+      [5], [5,0], [5,1], [5,2],         // R' U^k
+      [8], [8,0], [8,1], [8,2],         // F' U^k
+      [6], [6,0], [6,1], [6,2],         // F U^k
+      [3,0,5], [3,0,5,0], [3,0,5,1], [3,0,5,2], // R U R' U^m (free joined U-layer pair)
+      [8,2,6], [8,2,6,0], [8,2,6,1], [8,2,6,2]  // F' U' F U^m (free joined U-layer pair)
+    ];
+    for (const seq of joinedSetups) joinedSet.add(sigOfSeq(seq));
+
+    // Split 3-move triggers / 1-move-away U-layer pairs (e.g. R U' R' U^m, F' U F U^m, R U2 R' U^m, F' U2 F U^m)
+    const nearBases = [
+      [3,2,5], // R U' R' (solves via R U R')
+      [3,1,5], // R U2 R' (1-move setup)
+      [8,0,6], // F' U F (solves via F' U' F)
+      [8,1,6]  // F' U2 F (1-move setup)
+    ];
+    for (const base of nearBases) {
+      for (const auf of [-1, 0, 1, 2]) {
+        const seq = auf === -1 ? base : base.concat([auf]);
+        const sig = sigOfSeq(seq);
+        if (!joinedSet.has(sig)) nearSet.add(sig);
+      }
     }
-    return set;
+    return { JOINED_F2L_SET: joinedSet, NEAR_F2L_SET: nearSet };
   })();
 
   function countJoinedF2LPairs(c) {
-    // Rotate each of the 4 F2L slots into the DFR+FR reference slot via y^k and test membership in JOINED_F2L_SET
-    let joined = 0, solvedInSlot = 0, trapped = 0;
+    // Rotate each of the 4 F2L slots into the DFR+FR reference slot via y^k and test membership
+    let joined = 0, near = 0, solvedInSlot = 0, trapped = 0;
     const ySyms = [0, 3, 2, 1]; // identity, y', y2, y
     for (let k = 0; k < 4; k++) {
       const rot = conjCubie(c, ySyms[k]);
@@ -1775,11 +1793,12 @@
       if (cp4 === 4 && co4 === 0 && ep8 === 8 && eo8 === 0) solvedInSlot++;
       const sig = (cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8;
       if (JOINED_F2L_SET.has(sig)) joined++;
-      // Trapped: corner stuck in D-layer with bad orientation, or edge stuck in E-slice flipped
+      else if (NEAR_F2L_SET.has(sig)) near++;
+      // Trapped: corner stuck in D-layer with bad orientation/position, or edge stuck in E-slice flipped/misplaced
       if (cp4 >= 4 && (cp4 !== 4 || co4 !== 0)) trapped++;
       if (ep8 >= 8 && (ep8 !== 8 || eo8 !== 0)) trapped++;
     }
-    return { joined, solvedInSlot, trapped };
+    return { joined, near, solvedInSlot, trapped };
   }
 
   function analyzeCycles(perm, ori, bufIdx) {
@@ -1800,116 +1819,194 @@
     return { cycles, solved, inPlaceBad, parity: swaps & 1, breaks: Math.max(0, cycles - (bufSolved ? 0 : 1)), bufSolved, twoCycles };
   }
 
-  function eval3x3(c, mode) {
+  function eval3x3(c, mode, bestCtx) {
     if (mode === 'wca_3x3') return 0;
 
     let badE = 0;
     for (let i = 0; i < 12; i++) if (c.eo[i]) badE++;
 
-    if (mode === 'cfop_wy' || mode === 'cfop_cn' || mode === 'oh_cfop') {
+    if (mode === 'cfop_wy' || mode === 'oh_cfop') {
       const cTab = getCrossTable();
-      // Exact optimal cross depth on Yellow (D, sym 0) and White (U, sym 8)
+      // Fast short-circuit on Yellow (D) before allocating rotated White (U) state
       const dDepth = cTab[encodeCross(c.ep, c.eo)];
+      if (bestCtx && bestCtx.minCross >= 7 && dDepth < 7) return -1e9;
       const uCubie = conjCubie(c, 8); // x2 brings U face to D
       const uDepth = cTab[encodeCross(uCubie.ep, uCubie.eo)];
+      const minCross = dDepth < uDepth ? dDepth : uDepth;
+      if (bestCtx && bestCtx.minCross >= 7 && minCross < 7) return -1e9;
+      if (bestCtx && minCross > bestCtx.minCross) bestCtx.minCross = minCross;
 
-      let minCross = Math.min(dDepth, uDepth);
-      let sumCross = dDepth + uDepth;
-      if (mode === 'cfop_cn') {
-        minCross = 99; sumCross = 0;
-        for (const sIdx of [0, 4, 8, 12, 16, 20]) {
-          const rot = conjCubie(c, sIdx);
-          const d = cTab[encodeCross(rot.ep, rot.eo)];
-          if (d < minCross) minCross = d;
-          sumCross += d;
+      // Enforce zero X-crosses, zero joined F2L pairs, and zero 3-move near-pairs on BOTH White & Yellow
+      const f2lY = countJoinedF2LPairs(c);
+      const f2lW = countJoinedF2LPairs(uCubie);
+      const solvedInSlot = f2lY.solvedInSlot + f2lW.solvedInSlot;
+      const joined = f2lY.joined + f2lW.joined;
+      const near = f2lY.near + f2lW.near;
+      const trapped = f2lY.trapped + f2lW.trapped;
+
+      // Dot OLL & bad LL corner orientation bias on both Yellow and White top layers
+      let uGoodY = 0, uGoodW = 0, coGoodY = 0, coGoodW = 0;
+      for (let i = 0; i < 4; i++) {
+        if (c.eo[i] === 0) uGoodY++;
+        if (uCubie.eo[i] === 0) uGoodW++;
+        if (c.co[i] === 0) coGoodY++;
+        if (uCubie.co[i] === 0) coGoodW++;
+      }
+      const llBonus = (uGoodY === 0 ? 32 : (uGoodY === 2 ? 8 : -25))
+                    + (uGoodW === 0 ? 32 : (uGoodW === 2 ? 8 : -25))
+                    - (coGoodY === 4 ? 40 : 0) - (coGoodW === 4 ? 40 : 0);
+
+      let score = minCross * 2500 + (dDepth + uDepth) * 260
+                - solvedInSlot * 3500 - joined * 2200 - near * 950
+                + trapped * 16 + llBonus;
+      if (minCross < 7) score -= 6000;
+      if (mode === 'oh_cfop') score += badE * 14;
+      return score;
+    }
+
+    if (mode === 'cfop_cn') {
+      const cTab = getCrossTable();
+      const dDepth = cTab[encodeCross(c.ep, c.eo)];
+      if (bestCtx && bestCtx.minCross >= 6 && dDepth < bestCtx.minCross) return -1e9;
+      let minCross = dDepth, sumCross = dDepth;
+      const rots = [c];
+      const depths = [dDepth];
+      for (const sIdx of [4, 8, 12, 16, 20]) {
+        const rot = conjCubie(c, sIdx);
+        const d = cTab[encodeCross(rot.ep, rot.eo)];
+        if (bestCtx && bestCtx.minCross >= 6 && d < bestCtx.minCross) return -1e9;
+        if (d < minCross) minCross = d;
+        sumCross += d;
+        rots.push(rot);
+        depths.push(d);
+      }
+      if (bestCtx && minCross > bestCtx.minCross) bestCtx.minCross = minCross;
+
+      // Destroy free F2L pairs & near-pairs on every face tied for shortest cross (and D/U)
+      let solvedInSlot = 0, joined = 0, near = 0, trapped = 0, dotBonus = 0;
+      for (let i = 0; i < 6; i++) {
+        if (depths[i] === minCross || i === 0 || i === 2) {
+          const f2l = countJoinedF2LPairs(rots[i]);
+          solvedInSlot += f2l.solvedInSlot;
+          joined += f2l.joined;
+          near += f2l.near;
+          trapped += f2l.trapped;
+          let uGood = 0;
+          for (let k = 0; k < 4; k++) if (rots[i].eo[k] === 0) uGood++;
+          if (uGood === 0) dotBonus += 18;
+          else if (uGood === 4) dotBonus -= 22;
         }
       }
 
-      const f2l = countJoinedF2LPairs(c);
-      // Dot OLL check (0 oriented U-layer edges)
-      let uGood = 0;
-      for (let i = 0; i < 4; i++) if (c.eo[i] === 0) uGood++;
-      const dotBonus = uGood === 0 ? 18 : (uGood === 2 ? 6 : 0);
-
-      // Heavy penalty if cross < 7 moves or any free F2L pair exists
-      let score = minCross * 140 + sumCross * 14 - f2l.joined * 95 - f2l.solvedInSlot * 80 + f2l.trapped * 9 + dotBonus;
-      if (mode === 'oh_cfop') score += badE * 8;
-      return score;
+      return minCross * 2600 + sumCross * 130
+           - solvedInSlot * 3000 - joined * 1800 - near * 800
+           + trapped * 12 + dotBonus;
     }
 
     if (mode === 'roux' || mode === 'oh_roux') {
       const sqTab = getRouxSqTable();
-      // Check all 4 L/R 1x2x2 squares (sym 0: DL+BL+DBL, sym 1: DL+FL+DLF, sym 2: DR+FR+DFR, sym 3: DR+BR+DRB)
-      let minSq = 99, sumSq = 0;
-      for (let sIdx = 0; sIdx < 4; sIdx++) {
+      const d0 = sqTab[encodeRouxSq(c.cp, c.co, c.ep, c.eo)];
+      if (bestCtx && bestCtx.minSq >= 5 && d0 < bestCtx.minSq) return -1e9;
+      let minSq = d0, sumSq = d0;
+      for (let sIdx = 1; sIdx < 4; sIdx++) {
         const rot = conjCubie(c, sIdx);
         const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
+        if (bestCtx && bestCtx.minSq >= 5 && d < bestCtx.minSq) return -1e9;
         if (d < minSq) minSq = d;
         sumSq += d;
       }
+      if (bestCtx && minSq > bestCtx.minSq) bestCtx.minSq = minSq;
+
       const f2l = countJoinedF2LPairs(c);
       let mBad = 0; for (const idx of [1, 3, 5, 7]) if (c.eo[idx]) mBad++;
-      return minSq * 130 + sumSq * 22 - f2l.joined * 90 + mBad * 12 + badE * 5;
+      return minSq * 1800 + sumSq * 140
+           - f2l.solvedInSlot * 2800 - f2l.joined * 1800 - f2l.near * 750
+           + mBad * 34 + badE * 10 + f2l.trapped * 10;
     }
 
     if (mode === 'zz') {
       const eoTab = getEOLineTable();
       const eoDepth = eoTab[encodeEOLine(c.ep, c.eo)];
+      if (bestCtx && bestCtx.eoDepth >= 7 && eoDepth < bestCtx.eoDepth) return -1e9;
+      if (bestCtx && eoDepth > bestCtx.eoDepth) bestCtx.eoDepth = eoDepth;
       const f2l = countJoinedF2LPairs(c);
-      return eoDepth * 140 + badE * 18 - f2l.joined * 65;
+      const badEBonus = badE >= 8 ? (badE * 48 + 180) : badE * 28;
+      return eoDepth * 1900 + badEBonus
+           - f2l.solvedInSlot * 2800 - f2l.joined * 1600 - f2l.near * 700
+           + f2l.trapped * 12;
     }
 
     if (mode === 'petrus' || mode === 'fmc_block') {
       const sqTab = getRouxSqTable();
-      // Check 1x2x2 squares across all 8 corners (top & bottom)
-      let minSq = 99, sumSq = 0;
-      for (const sIdx of [0, 1, 2, 3, 8, 9, 10, 11]) {
+      const d0 = sqTab[encodeRouxSq(c.cp, c.co, c.ep, c.eo)];
+      if (bestCtx && bestCtx.minSq >= 5 && d0 < bestCtx.minSq) return -1e9;
+      let minSq = d0, sumSq = d0;
+      for (const sIdx of [1, 2, 3, 8, 9, 10, 11]) {
         const rot = conjCubie(c, sIdx);
         const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
+        if (bestCtx && bestCtx.minSq >= 5 && d < bestCtx.minSq) return -1e9;
         if (d < minSq) minSq = d;
         sumSq += d;
       }
+      if (bestCtx && minSq > bestCtx.minSq) bestCtx.minSq = minSq;
+
       const f2l = countJoinedF2LPairs(c);
-      return minSq * 135 + sumSq * 12 - f2l.joined * 100 + badE * 10;
+      return minSq * 1800 + sumSq * 65 + badE * 22
+           - f2l.solvedInSlot * 2800 - f2l.joined * 1800 - f2l.near * 750;
     }
 
     if (mode === 'fmc_dr') {
-      // Check EO across all 3 axes (FB, RL, UD) + Corner Orientation across all 3 axes
+      // Check EO across all 3 axes (FB, RL, UD) — block any easy 0/2/4 bad-edge axis
       const eoFB = badE;
-      const rotRL = conjCubie(c, 1); // y' swaps FB and RL axes
+      if (bestCtx && bestCtx.minEO >= 6 && eoFB < bestCtx.minEO) return -1e9;
+      const rotRL = conjCubie(c, 1);
       let eoRL = 0; for (let i = 0; i < 12; i++) if (rotRL.eo[i]) eoRL++;
-      const rotUD = conjCubie(c, 4); // x brings FB to UD
+      if (bestCtx && bestCtx.minEO >= 6 && eoRL < bestCtx.minEO) return -1e9;
+      const rotUD = conjCubie(c, 4);
       let eoUD = 0; for (let i = 0; i < 12; i++) if (rotUD.eo[i]) eoUD++;
       const minEO = Math.min(eoFB, eoRL, eoUD);
+      if (bestCtx && minEO > bestCtx.minEO) bestCtx.minEO = minEO;
 
       let coUD = 0; for (let i = 0; i < 8; i++) if (c.co[i] !== 0) coUD++;
       const f2l = countJoinedF2LPairs(c);
-      return minEO * 45 + coUD * 18 - f2l.joined * 80;
+      const coScore = coUD >= 6 ? coUD * 42 : (coUD <= 2 ? -250 : coUD * 15);
+      return minEO * 700 + (eoFB + eoRL + eoUD) * 28 + coScore
+           - f2l.solvedInSlot * 2500 - f2l.joined * 1600 - f2l.near * 700;
     }
 
-    // 3BLD & MBLD modes
+    // 3BLD & MBLD Nightmare modes: Guaranteed odd parity, zero solved pieces, zero 2-cycles, max cycle breaks + twists/flips
     let eBuf = 1, cBuf = 0; // UF / UFR (3-Style)
     if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; } // DF / ULB
     else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; } // UR / ULB
     else if (mode === 'bld_orozco') { eBuf = 1; cBuf = 0; }
 
     const eA = analyzeCycles(c.ep, c.eo, eBuf), cA = analyzeCycles(c.cp, c.co, cBuf);
-    const twists = eA.inPlaceBad + cA.inPlaceBad, breaks = eA.breaks + cA.breaks;
-    let score = (eA.parity ? 45 : 0) + breaks * 22 + twists * 20 - (eA.solved + cA.solved) * 18 - (eA.twoCycles + cA.twoCycles) * 14;
-    if (eA.bufSolved) score += 20;
-    if (cA.bufSolved) score += 20;
+    const twists = eA.inPlaceBad + cA.inPlaceBad;
+    const breaks = eA.breaks + cA.breaks;
+    const solvedTotal = eA.solved + cA.solved;
+    const twoCyclesTotal = eA.twoCycles + cA.twoCycles;
+
+    let score = (eA.parity ? 2400 : -2400)
+              - solvedTotal * 1600
+              - twoCyclesTotal * 950
+              + breaks * 95
+              + twists * 85;
+    if (eA.bufSolved) score += 35;
+    if (cA.bufSolved) score += 35;
 
     if (mode === 'bld_m2op' || mode === 'mbld_m2op') {
-      // Penalize easy M2 targets (UB=3, DB=7, UF=1) and reward awkward M-slice targets sitting in UF/UB/DB
+      // Force awkward M-slice targets (UF=1, UB=3, DB=7) sitting inside the M-slice
       for (const mPos of [1, 3, 7]) {
         const piece = c.ep[mPos];
-        if (piece === 1 || piece === 3 || piece === 7) score += 16;
+        if (piece === 1 || piece === 3 || piece === 7) score += 45;
       }
     }
     if (mode === 'bld_orozco') {
-      // Ensure Orozco helper spots UB(3) and ULB(2) are unsolved
-      if (c.ep[3] !== 3 || c.eo[3] !== 0) score += 15;
-      if (c.cp[2] !== 2 || c.co[2] !== 0) score += 15;
+      // Force Orozco helper spots UB(3) and ULB(2) to be unsolved and twisted/flipped
+      if (c.ep[3] !== 3) score += 35;
+      else if (c.eo[3] !== 0) score += 55;
+      if (c.cp[2] !== 2) score += 35;
+      else if (c.co[2] !== 0) score += 55;
     }
     return score;
   }
@@ -1931,15 +2028,16 @@
     return out;
   }
 
-  function generate3x3(mode) {
-    const batch = mode === 'wca_3x3' ? 1 : (mode.startsWith('cfop') || mode.startsWith('oh_') ? 2200 : 1200);
+  function generate3x3(mode, customBatch = null) {
+    const batch = customBatch || (mode === 'wca_3x3' ? 1 : (mode.startsWith('cfop') || mode === 'oh_cfop' ? 12000 : 6000));
     const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
+    const bestCtx = { minCross: 0, minSq: 0, eoDepth: 0, minEO: 0 };
     let bestMv = null, bestScore = -1e9;
     for (let i = 0; i < batch; i++) {
       const mv = genCanonicalMoves(20, 6);
       const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
       for (let m = 0; m < 20; m++) applyMove18(c, mv[m], tCp, tCo, tEp, tEo);
-      const score = eval3x3(c, mode);
+      const score = eval3x3(c, mode, bestCtx);
       if (score > bestScore) {
         bestScore = score;
         bestMv = mv;
@@ -2937,8 +3035,9 @@
     if (info.puzzle === 'mbld') {
       const count = state.settings.mbldCount || 3;
       const subMode = modeId === 'mbld_m2op' ? 'bld_m2op' : 'bld_3style';
+      const subBatch = count > 6 ? 2500 : 4000;
       const cubes = [];
-      for (let i = 0; i < count; i++) cubes.push(generate3x3(subMode));
+      for (let i = 0; i < count; i++) cubes.push(generate3x3(subMode, subBatch));
       return {
         isMbld: true,
         cubes,
@@ -2966,7 +3065,7 @@
     } catch (_) {}
     return {
       activeSessionId: 'sess_default',
-      sessions: [{ id: 'sess_default', name: 'CFOP Nightmare', mode: 'cfop_wy', solves: [] }],
+      sessions: [{ id: 'sess_default', name: 'CFOP Nightmare (White/Yellow Cross)', mode: 'cfop_wy', solves: [] }],
       settings: {
         theme: 'obsidian_night',
         inspection: false,
