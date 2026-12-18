@@ -590,16 +590,16 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 8px 14px;
+      padding: 12px 18px;
       max-width: 100%;
-      min-height: 98px;
+      min-height: 155px;
       flex-shrink: 0;
       transition: opacity 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     body.net-minimal .svg-preview-panel {
       background: transparent;
       border-color: transparent;
-      padding: 4px 8px;
+      padding: 6px 10px;
     }
     .svg-preview-panel.hidden { display: none; }
     .svg-preview-box {
@@ -610,7 +610,7 @@
     }
     .svg-preview-box svg {
       display: block;
-      max-height: 138px;
+      max-height: 210px;
       width: auto;
       max-width: 100%;
     }
@@ -717,7 +717,7 @@
       padding: 12px;
       min-height: 120px;
     }
-    .modal-svg-box svg { display: block; max-height: 175px; width: auto; max-width: 100%; }
+    .modal-svg-box svg { display: block; max-height: 235px; width: auto; max-width: 100%; }
 
     .event-cards-grid {
       display: grid;
@@ -875,8 +875,8 @@
       }
       .scramble-panel { padding: 10px 12px; }
       .timer-readout { font-size: clamp(4.4rem, 17vw, 6.2rem); }
-      .svg-preview-panel { min-height: 96px; padding: 8px 10px; }
-      .svg-preview-box svg { max-height: 132px; }
+      .svg-preview-panel { min-height: 130px; padding: 10px 12px; }
+      .svg-preview-box svg { max-height: 175px; }
     }
   </style>
 </head>
@@ -2894,12 +2894,14 @@
   function formatFullDateTime(ts) {
     if (!ts) return '';
     try {
-      const d = new Date(ts);
-      const day = d.getDate();
-      const mon = d.toLocaleString(undefined, { month: 'short' });
-      const yr = d.getFullYear();
-      const time = d.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
-      return `${day} ${mon} ${yr}, ${time}`;
+      return new Date(ts).toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
     } catch (_) { return ''; }
   }
 
@@ -2909,7 +2911,7 @@
       const d = new Date(ts);
       const day = d.getDate();
       const mon = d.toLocaleString(undefined, { month: 'short' });
-      const time = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+      const time = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: true });
       return `${day} ${mon} ${time}`;
     } catch (_) { return ''; }
   }
