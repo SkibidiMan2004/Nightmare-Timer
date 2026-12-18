@@ -59,7 +59,7 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 14px;
-      padding: 14px 24px;
+      padding: 12px 22px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       z-index: 20;
@@ -68,9 +68,9 @@
     }
 
     .brand-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.18rem, 2vw, 1.55rem);
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--text);
       line-height: 1;
@@ -84,7 +84,7 @@
     .brand-mark {
       width: 6px;
       height: 20px;
-      border-radius: 1px;
+      border-radius: 2px;
       background: var(--accent);
       flex-shrink: 0;
     }
@@ -102,27 +102,11 @@
       align-items: center;
       justify-content: flex-end;
       justify-self: end;
-      gap: 8px;
     }
-
-    .worker-pill {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 5px 9px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      display: none;
-      align-items: center;
-      gap: 5px;
-    }
-    .worker-pill.busy { display: inline-flex; color: var(--accent); border-color: var(--accent); }
 
     #btnOpenSettings {
-      padding: 9px 18px;
-      font-size: 0.92rem;
+      padding: 8px 16px;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
@@ -131,8 +115,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 9px 13px;
-      font-size: 0.88rem;
+      padding: 8px 12px;
+      font-size: 0.86rem;
       font-family: var(--font-sans);
       outline: none;
       max-width: 380px;
@@ -172,7 +156,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 274px 1fr;
+      grid-template-columns: 266px 1fr;
       min-height: 0;
       overflow: hidden;
     }
@@ -250,7 +234,7 @@
     .stat-name { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .stat-value {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text);
@@ -271,8 +255,8 @@
 
     .solve-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 2px;
       padding: 6px 9px;
       border-radius: var(--radius-sm);
       background: var(--bg);
@@ -283,15 +267,25 @@
       font-variant-numeric: tabular-nums;
       transition: border-color 0.1s ease, background 0.1s ease;
     }
+    .solve-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .solve-row-date {
+      font-family: var(--font-sans);
+      font-size: 0.63rem;
+      color: var(--muted);
+      letter-spacing: 0.1px;
+    }
     .solve-row.is-pb { border-left-color: var(--success); }
     .solve-row.is-plus2 .solve-time { color: var(--warn); }
     .solve-row.is-dnf .solve-time { color: var(--danger); }
     .solve-row:hover { border-color: var(--accent); background: var(--surface2); }
-    .solve-row-left { display: flex; flex-direction: column; gap: 1px; }
-    .solve-row-top { display: flex; align-items: baseline; gap: 7px; }
-    .solve-idx { font-size: 0.68rem; color: var(--muted); min-width: 24px; }
+    .solve-row-left { display: flex; align-items: baseline; gap: 7px; }
+    .solve-idx { font-size: 0.68rem; color: var(--muted); min-width: 26px; }
     .solve-time { font-size: 0.85rem; font-weight: 700; color: var(--text); }
-    .solve-date { font-size: 0.59rem; color: var(--muted); padding-left: 31px; }
     .solve-row-right { display: flex; align-items: center; gap: 6px; }
     .row-delta { font-size: 0.67rem; font-weight: 700; }
     .row-delta.faster { color: var(--success); }
@@ -314,7 +308,8 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px 16px;
+      padding: 14px 20px 14px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
       min-height: 0;
@@ -347,35 +342,37 @@
     main.stage.glow-12s { box-shadow: inset 0 0 0 5px #f97316, inset 0 0 42px rgba(249, 115, 22, 0.25); }
     main.stage.glow-15s { box-shadow: inset 0 0 0 5px var(--danger), inset 0 0 48px rgba(255, 71, 87, 0.3); }
 
+    /* Scramble Panel */
     .scramble-panel {
       width: 100%;
       max-width: 1000px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 18px;
+      padding: 11px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
       transition: opacity 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     body.alg-card .scramble-panel { border-left: 3px solid var(--accent); }
     body.alg-terminal .scramble-panel { border-top: 2px solid var(--accent); }
     body.alg-strip .scramble-panel {
-      margin: -14px -22px 0;
-      width: calc(100% + 44px);
+      margin: -14px -20px 0;
+      width: calc(100% + 40px);
       max-width: none;
       border-radius: 0;
       border-left: none;
       border-right: none;
       border-top: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
     }
     body.alg-pill .scramble-panel {
       border-radius: 16px;
       max-width: 940px;
-      padding: 13px 22px;
+      padding: 12px 20px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
     }
     body.alg-underline .scramble-panel {
@@ -383,7 +380,7 @@
       border: none;
       border-bottom: 1px solid var(--border);
       border-radius: 0;
-      padding: 8px 14px 13px;
+      padding: 6px 14px 11px;
       max-width: 980px;
       position: relative;
     }
@@ -424,31 +421,32 @@
 
     .scramble-string {
       font-family: var(--font-mono);
-      font-size: clamp(1.02rem, 1.85vw, 1.38rem);
+      font-size: clamp(1rem, 1.8vw, 1.34rem);
       font-weight: 700;
       letter-spacing: 0.5px;
       word-spacing: 0.18em;
-      line-height: 1.44;
+      line-height: 1.42;
       text-align: center;
       color: var(--text);
       user-select: text;
       -webkit-user-select: text;
       white-space: pre-wrap;
-      max-height: 22vh;
+      max-height: 19vh;
       overflow-y: auto;
       flex: 1;
     }
     .scramble-string.compact-long {
-      font-size: clamp(0.76rem, 1.15vw, 0.94rem);
-      line-height: 1.38;
+      font-size: clamp(0.75rem, 1.12vw, 0.92rem);
+      line-height: 1.36;
       letter-spacing: 0.3px;
     }
     .scramble-string.mega-lines {
-      font-size: clamp(0.72rem, 1.05vw, 0.88rem);
-      line-height: 1.32;
+      font-size: clamp(0.72rem, 1.02vw, 0.86rem);
+      line-height: 1.3;
       text-align: center;
     }
 
+    /* Center Timer */
     .timer-center {
       flex: 1;
       width: 100%;
@@ -456,7 +454,8 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-height: 0;
     }
 
     .timer-line {
@@ -470,7 +469,7 @@
     .timer-readout {
       font-family: var(--timer-font);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(5.2rem, 12.5vw, 10rem);
+      font-size: clamp(4.6rem, 11vw, 9.2rem);
       font-weight: 800;
       letter-spacing: -2px;
       line-height: 1;
@@ -493,7 +492,7 @@
     .timer-delta {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      font-size: clamp(1.05rem, 2vw, 1.6rem);
       font-weight: 700;
       letter-spacing: -0.5px;
       display: none;
@@ -505,14 +504,14 @@
 
     .timer-prompt {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       text-align: center;
-      letter-spacing: 0.5px;
-      min-height: 1.3em;
+      letter-spacing: 0.45px;
+      min-height: 1.25em;
     }
-    .timer-prompt.holding { color: var(--danger); font-weight: 800; font-size: 1.05rem; letter-spacing: 2px; }
-    .timer-prompt.ready { color: var(--success); font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; }
+    .timer-prompt.holding { color: var(--danger); font-weight: 800; font-size: 1.02rem; letter-spacing: 2px; }
+    .timer-prompt.ready { color: var(--success); font-weight: 800; font-size: 1.08rem; letter-spacing: 2px; }
     .timer-prompt.inspecting { color: var(--warn); font-weight: 700; }
 
     .live-avgs {
@@ -522,10 +521,9 @@
       gap: 20px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin-top: 4px;
-      min-height: 1.3em;
+      min-height: 1.25em;
     }
     .live-avgs strong { color: var(--text); font-weight: 700; }
 
@@ -549,6 +547,7 @@
     }
     .note-input:focus { border-color: var(--accent); }
 
+    /* Manual Time Entry (Typing Mode) */
     .manual-input {
       display: none;
       width: min(360px, 86vw);
@@ -572,6 +571,7 @@
     body.typing-mode .timer-readout { display: none; }
     body.typing-mode .manual-input { display: block; }
 
+    /* Mobile Drawer Button & Backdrop */
     .mobile-drawer-btn { display: none; }
     .drawer-backdrop {
       display: none;
@@ -582,6 +582,7 @@
     }
     .drawer-backdrop.open { display: block; }
 
+    /* 2D SVG Scramble Preview (generously sized & balanced) */
     .svg-preview-panel {
       display: flex;
       flex-direction: column;
@@ -591,15 +592,15 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 18px;
+      width: fit-content;
       max-width: 100%;
-      min-height: 155px;
       flex-shrink: 0;
       transition: opacity 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     body.net-minimal .svg-preview-panel {
       background: transparent;
       border-color: transparent;
-      padding: 6px 10px;
+      padding: 4px 8px;
     }
     .svg-preview-panel.hidden { display: none; }
     .svg-preview-box {
@@ -610,11 +611,13 @@
     }
     .svg-preview-box svg {
       display: block;
+      height: auto;
       max-height: 210px;
       width: auto;
       max-width: 100%;
     }
 
+    /* Zen Mode while solving */
     body.zen header.app-header,
     body.zen aside.sidebar,
     body.zen .scramble-panel,
@@ -666,7 +669,7 @@
       border-radius: 14px;
       padding: 18px 20px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       display: flex;
@@ -714,11 +717,18 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
-      min-height: 120px;
+      padding: 14px;
+      min-height: 130px;
     }
-    .modal-svg-box svg { display: block; max-height: 235px; width: auto; max-width: 100%; }
+    .modal-svg-box svg {
+      display: block;
+      height: auto;
+      max-height: 240px;
+      width: auto;
+      max-width: 100%;
+    }
 
+    /* New Session Event Cards */
     .event-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -736,7 +746,6 @@
       flex-direction: column;
       gap: 6px;
       min-width: 0;
-      overflow: hidden;
     }
     .event-card-title {
       font-size: 0.72rem;
@@ -749,38 +758,19 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      min-width: 0;
     }
     .mode-pick-btn {
       justify-content: flex-start;
-      padding: 6px 9px;
+      padding: 7px 9px;
       font-size: 0.75rem;
       text-align: left;
       white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      width: 100%;
       line-height: 1.3;
-    }
-    .event-card-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .event-card-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .mode-pick-btn {
-      justify-content: flex-start;
-      padding: 6px 9px;
-      font-size: 0.75rem;
-      text-align: left;
+      width: 100%;
+      overflow-wrap: break-word;
     }
 
+    /* Settings */
     .settings-heading {
       font-size: 0.7rem;
       font-weight: 800;
@@ -841,7 +831,7 @@
         padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
         gap: 8px;
       }
-      .brand-title { font-size: 1.12rem; letter-spacing: 1.2px; }
+      .brand-title { font-size: 1.08rem; letter-spacing: 1.2px; }
       .header-center { width: 100%; order: 3; }
       .header-right { order: 2; }
       #btnOpenSettings { padding: 6px 12px; font-size: 0.8rem; }
@@ -874,8 +864,8 @@
         padding: 10px 14px;
       }
       .scramble-panel { padding: 10px 12px; }
-      .timer-readout { font-size: clamp(4.4rem, 17vw, 6.2rem); }
-      .svg-preview-panel { min-height: 130px; padding: 10px 12px; }
+      .timer-readout { font-size: clamp(4.1rem, 16vw, 5.8rem); }
+      .svg-preview-panel { padding: 10px 12px; }
       .svg-preview-box svg { max-height: 175px; }
     }
   </style>
@@ -893,7 +883,6 @@
       <select id="modeSelect" aria-label="Active WCA Event and Mode"></select>
     </div>
     <div class="header-right">
-      <span class="worker-pill" id="workerPill" title="Background scramble generator">⚡ Queueing…</span>
       <button class="btn" id="btnOpenSettings" type="button">⚙ Settings</button>
     </div>
   </header>
@@ -904,7 +893,6 @@
   <div class="workspace">
     <!-- Left Sidebar -->
     <aside class="sidebar">
-      <!-- 1. Sessions -->
       <div class="sidebar-block">
         <div class="block-label"><span>Session</span></div>
         <select id="sessionSelect" aria-label="Active Session"></select>
@@ -915,7 +903,6 @@
         </div>
       </div>
 
-      <!-- 2. Inspection & Audio Bar -->
       <div class="sidebar-block">
         <div class="inspect-row-compact">
           <div class="inspect-bar">
@@ -934,7 +921,6 @@
         </div>
       </div>
 
-      <!-- 3. Stats -->
       <div class="sidebar-block">
         <div class="block-label"><span>Stats</span></div>
         <div class="stats-grid">
@@ -947,7 +933,6 @@
         </div>
       </div>
 
-      <!-- 4. Solves List -->
       <div class="sidebar-block" style="flex:1; min-height:0;">
         <div class="block-label"><span>Solves</span><span id="solveCount">0</span></div>
         <div class="solves-list" id="solvesList"></div>
@@ -964,10 +949,10 @@
           <select id="mbldCountSelect" aria-label="MBLD Cube Count"></select>
         </div>
         <div class="scramble-header-row">
-          <div class="scramble-string" id="scrambleText">Loading...</div>
+          <div class="scramble-string" id="scrambleText">Generating...</div>
           <div class="scramble-actions">
-            <button class="btn compact" id="btnPrevScramble" type="button" title="Previous Scramble (Alt+←)">←</button>
-            <button class="btn compact" id="btnNewScramble" type="button" title="New Scramble (Alt+→)">↻</button>
+            <button class="btn compact" id="btnPrevScramble" type="button" title="Previous Scramble">←</button>
+            <button class="btn compact" id="btnNewScramble" type="button" title="New Scramble">↻</button>
           </div>
         </div>
       </div>
@@ -1017,7 +1002,7 @@
           <span style="font-family:var(--font-mono); font-size:1.85rem; font-weight:800;" id="inspectTime">0.00</span>
           <span style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700;" id="inspectDelta"></span>
         </div>
-        <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--muted); text-align:right;" id="inspectMeta"></div>
+        <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);" id="inspectMeta"></div>
       </div>
       <div id="inspectRaw" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); display:none;"></div>
       <div class="modal-scramble-box" id="inspectScramble"></div>
@@ -1093,7 +1078,7 @@
   'use strict';
 
   /* ============================================================================
-   * 1. ALL 17 WCA EVENTS & MODES CATALOG
+   * 1. ALL 17 WCA EVENTS (compact method names, WCA Standard labels retained)
    * ============================================================================ */
   const EVENT_GROUPS = [
     {
@@ -1256,7 +1241,7 @@
   ];
 
   /* ============================================================================
-   * 3. OFFLINE WEB AUDIO SYNTHESIZER + VOICE CALLOUTS
+   * 3. OFFLINE WEB AUDIO + VOICE CALLOUTS
    * ============================================================================ */
   let audioCtx = null;
   function ensureAudio() {
@@ -1333,12 +1318,15 @@
   }
 
   /* ============================================================================
-   * 4. PURE SCRAMBLE ENGINE + 2D SVG RENDERERS (SHARED BY MAIN & INLINE WORKER)
+   * 4. CORE PUZZLE SIMULATORS, FIXED MATH & DYNAMIC 2D SVG RENDERERS
+   *    (Shared directly between main thread SVG renderer & Blob-URL Web Worker)
    * ============================================================================ */
-  function createScrambleEngine() {
-    const WCA_COLORS = ['#ffffff', '#b90000', '#009b48', '#ffd500', '#ff5900', '#0045ad']; // 0:U,1:R,2:F,3:D,4:L,5:B
+  function createEngineCore() {
+    const WCA_COLORS = ['#ffffff', '#b90000', '#009b48', '#ffd500', '#ff5900', '#0045ad'];
+    const PYRA_COLORS = ['#009b48', '#b90000', '#0045ad', '#ffd500'];
+    const MEGA_COLORS = ['#ffffff','#009b48','#b90000','#0045ad','#ffd500','#8b5cf6','#94a3b8','#ff5900','#ec4899','#14b8a6','#84cc16','#facc15'];
 
-    /* ---- 4A. GENERIC NxN STICKER SIMULATOR (2x2 through 7x7) ---- */
+    /* ---- 4A. NxN Sticker Simulator (2x2..7x7) ---- */
     function createNxN(n) {
       const f = [];
       for (let i = 0; i < 6; i++) {
@@ -1348,15 +1336,11 @@
       }
       return { n, f };
     }
-
     function rotFaceCW(arr, n) {
       const out = new Uint8Array(n * n);
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) out[c * n + (n - 1 - r)] = arr[r * n + c];
-      }
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) out[c * n + (n - 1 - r)] = arr[r * n + c];
       arr.set(out);
     }
-
     function applyNxNSingle(cube, faceIdx, width) {
       const n = cube.n, f = cube.f;
       rotFaceCW(f[faceIdx], n);
@@ -1406,25 +1390,19 @@
         }
       }
     }
-
-    function applyNxNMoveStr(cube, tok) {
-      if (!tok) return;
-      const m = tok.match(/^([23]?)([URFDLB])(w?)([2']?)$/);
-      if (!m) return;
-      const faceIdx = 'URFDLB'.indexOf(m[2]);
-      let width = 1;
-      if (m[3] === 'w') width = m[1] ? parseInt(m[1], 10) : 2;
-      const reps = m[4] === '2' ? 2 : (m[4] === "'" ? 3 : 1);
-      for (let r = 0; r < reps; r++) applyNxNSingle(cube, faceIdx, width);
-    }
-
     function applyNxNScramble(n, str) {
       const c = createNxN(n);
       const toks = (str || '').trim().split(/\s+/).filter(Boolean);
-      for (let i = 0; i < toks.length; i++) applyNxNMoveStr(c, toks[i]);
+      for (let i = 0; i < toks.length; i++) {
+        const m = toks[i].match(/^([23]?)([URFDLB])(w?)([2']?)$/);
+        if (!m) continue;
+        const faceIdx = 'URFDLB'.indexOf(m[2]);
+        const width = m[3] === 'w' ? (m[1] ? parseInt(m[1], 10) : 2) : 1;
+        const reps = m[4] === '2' ? 2 : (m[4] === "'" ? 3 : 1);
+        for (let r = 0; r < reps; r++) applyNxNSingle(c, faceIdx, width);
+      }
       return c;
     }
-
     function renderNxNSVG(cube) {
       const n = cube.n;
       const cell = n <= 3 ? 16 : (n === 4 ? 12 : (n === 5 ? 10 : (n === 6 ? 8.5 : 7.5)));
@@ -1436,21 +1414,15 @@
       const layout = [[0,1,0],[4,0,1],[2,1,1],[1,2,1],[5,3,1],[3,1,2]];
       let rects = '';
       for (const [fi, gx, gy] of layout) {
-        const ox = pad + gx * (fSize + pad);
-        const oy = pad + gy * (fSize + pad);
-        const arr = cube.f[fi];
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            const x = (ox + c * (cell + gap)).toFixed(1);
-            const y = (oy + r * (cell + gap)).toFixed(1);
-            rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="${n <= 4 ? 2 : 1}" fill="${WCA_COLORS[arr[r * n + c]]}" stroke="#111" stroke-width="0.6"/>`;
-          }
+        const ox = pad + gx * (fSize + pad), oy = pad + gy * (fSize + pad), arr = cube.f[fi];
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          rects += `<rect x="${(ox + c * (cell + gap)).toFixed(1)}" y="${(oy + r * (cell + gap)).toFixed(1)}" width="${cell}" height="${cell}" rx="${n <= 4 ? 2 : 1}" fill="${WCA_COLORS[arr[r * n + c]]}" stroke="#111" stroke-width="0.6"/>`;
         }
       }
-      return `<svg width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+      return `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
     }
 
-    /* ---- 4B. 3x3 CUBIE + FIXED SYM_X + EXACT BFS PRUNING TABLES ---- */
+    /* ---- 4B. 3x3 Cubie + FIXED SYM_X + Exact BFS Pruning Tables ---- */
     const MOVE_FACES = ['U', 'R', 'F', 'D', 'L', 'B'];
     const MOVE_MODS = ['', '2', "'"];
     const BASE_CP = [
@@ -1469,7 +1441,6 @@
       [0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,1,0,0,1,1,0,0],
       [0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,1,1]
     ];
-
     function mulCubie(a, b) {
       const cp = new Uint8Array(8), co = new Uint8Array(8), ep = new Uint8Array(12), eo = new Uint8Array(12);
       for (let i = 0; i < 8; i++) { cp[i] = a.cp[b.cp[i]]; co[i] = (a.co[b.cp[i]] + b.co[i]) % 3; }
@@ -1479,11 +1450,9 @@
     const MOVES_18 = [];
     for (let f = 0; f < 6; f++) {
       const m1 = { cp: Uint8Array.from(BASE_CP[f]), co: Uint8Array.from(BASE_CO[f]), ep: Uint8Array.from(BASE_EP[f]), eo: Uint8Array.from(BASE_EO[f]) };
-      const m2 = mulCubie(m1, m1);
-      const m3 = mulCubie(m2, m1);
+      const m2 = mulCubie(m1, m1), m3 = mulCubie(m2, m1);
       MOVES_18.push(m1, m2, m3);
     }
-
     function applyMove18(c, idx, tCp, tCo, tEp, tEo) {
       const m = MOVES_18[idx];
       for (let i = 0; i < 8; i++) { const s = m.cp[i]; tCp[i] = c.cp[s]; tCo[i] = (c.co[s] + m.co[i]) % 3; }
@@ -1491,7 +1460,7 @@
       c.cp.set(tCp); c.co.set(tCo); c.ep.set(tEp); c.eo.set(tEo);
     }
 
-    // FIXED: True order-4 x-rotation edge permutation: (0,8,4,11)(1,5,7,3)(2,9,6,10)
+    // FIXED SYM_X.ep: exact three 4-cycles (0,8,4,11), (1,5,7,3), (2,9,6,10)
     const SYM_X = {
       cp: Uint8Array.from([4,5,1,0,7,6,2,3]),
       co: Uint8Array.from([2,1,2,1,1,2,1,2]),
@@ -1509,18 +1478,13 @@
       const x2 = mulCubie(SYM_X, SYM_X), x3 = mulCubie(x2, SYM_X);
       const z = mulCubie(mulCubie(SYM_Y, SYM_X), mulCubie(mulCubie(SYM_Y, SYM_Y), SYM_Y));
       const z3 = mulCubie(mulCubie(z, z), z);
-      const bases = [id, SYM_X, x2, x3, z, z3];
       const all = [];
-      for (const b of bases) {
+      for (const b of [id, SYM_X, x2, x3, z, z3]) {
         let cur = b;
-        for (let r = 0; r < 4; r++) {
-          all.push(cur);
-          cur = mulCubie(cur, SYM_Y);
-        }
+        for (let r = 0; r < 4; r++) { all.push(cur); cur = mulCubie(cur, SYM_Y); }
       }
       return all;
     })();
-
     function conjCubie(c, sIdx) {
       const s = SYM_24[sIdx];
       const cp = new Uint8Array(8), co = new Uint8Array(8), ep = new Uint8Array(12), eo = new Uint8Array(12);
@@ -1528,23 +1492,19 @@
       for (let i = 0; i < 8; i++) invCp[s.cp[i]] = i;
       for (let i = 0; i < 12; i++) invEp[s.ep[i]] = i;
       for (let i = 0; i < 8; i++) {
-        const k = invCp[i];
-        const p = c.cp[k];
-        cp[i] = s.cp[p];
-        co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3;
+        const k = invCp[i], p = c.cp[k];
+        cp[i] = s.cp[p]; co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3;
       }
       for (let i = 0; i < 12; i++) {
-        const k = invEp[i];
-        const p = c.ep[k];
-        ep[i] = s.ep[p];
-        eo[i] = (c.eo[k] ^ s.eo[p] ^ s.eo[k]) & 1;
+        const k = invEp[i], p = c.ep[k];
+        ep[i] = s.ep[p]; eo[i] = (c.eo[k] ^ s.eo[p] ^ s.eo[k]) & 1;
       }
       return { cp, co, ep, eo };
     }
 
     let CROSS_TABLE = null;
     function encodeCross(ep, eo) {
-      let p4 = 0, p5 = 0, p6 = 0, p7 = 0, o4 = 0, o5 = 0, o6 = 0, o7 = 0;
+      let p4=0,p5=0,p6=0,p7=0,o4=0,o5=0,o6=0,o7=0;
       for (let pos = 0; pos < 12; pos++) {
         const e = ep[pos];
         if (e === 4) { p4 = pos; o4 = eo[pos]; }
@@ -1552,27 +1512,24 @@
         else if (e === 6) { p6 = pos; o6 = eo[pos]; }
         else if (e === 7) { p7 = pos; o7 = eo[pos]; }
       }
-      let r5 = p5 - (p5 > p4 ? 1 : 0);
-      let r6 = p6 - (p6 > p4 ? 1 : 0) - (p6 > p5 ? 1 : 0);
-      let r7 = p7 - (p7 > p4 ? 1 : 0) - (p7 > p5 ? 1 : 0) - (p7 > p6 ? 1 : 0);
+      const r5 = p5 - (p5 > p4 ? 1 : 0);
+      const r6 = p6 - (p6 > p4 ? 1 : 0) - (p6 > p5 ? 1 : 0);
+      const r7 = p7 - (p7 > p4 ? 1 : 0) - (p7 > p5 ? 1 : 0) - (p7 > p6 ? 1 : 0);
       return (((p4 * 11 + r5) * 10 + r6) * 9 + r7) * 16 + ((o4 << 3) | (o5 << 2) | (o6 << 1) | o7);
     }
-
     function getCrossTable() {
       if (CROSS_TABLE) return CROSS_TABLE;
-      const N = 190080;
-      const dist = new Uint8Array(N).fill(255);
-      const q = new Int32Array(N);
+      const N = 190080, dist = new Uint8Array(N).fill(255), q = new Int32Array(N);
       let head = 0, tail = 0;
-      const solvedIdx = encodeCross([0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
-      dist[solvedIdx] = 0; q[tail++] = solvedIdx;
+      const sIdx = encodeCross([0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
+      dist[sIdx] = 0; q[tail++] = sIdx;
       const posArr = new Uint8Array(4), oriArr = new Uint8Array(4), used = new Uint8Array(12);
       while (head < tail) {
         const cur = q[head++], d = dist[cur] + 1, ori = cur & 15;
         let p = cur >> 4;
         const r7 = p % 9; p = (p / 9) | 0;
         const r6 = p % 10; p = (p / 10) | 0;
-        const r5 = p % 11; const p4 = (p / 11) | 0;
+        const r5 = p % 11, p4 = (p / 11) | 0;
         used.fill(0); posArr[0] = p4; used[p4] = 1;
         let cnt = 0;
         for (let i = 0; i < 12; i++) if (!used[i]) { if (cnt === r5) { posArr[1] = i; used[i] = 1; break; } cnt++; }
@@ -1607,29 +1564,20 @@
       let eoMask = 0;
       for (let i = 0; i < 11; i++) eoMask = (eoMask << 1) | eo[i];
       let p5 = 0, p7 = 0;
-      for (let i = 0; i < 12; i++) {
-        if (ep[i] === 5) p5 = i;
-        else if (ep[i] === 7) p7 = i;
-      }
-      const r7 = p7 - (p7 > p5 ? 1 : 0);
-      return (eoMask * 132) + (p5 * 11 + r7);
+      for (let i = 0; i < 12; i++) { if (ep[i] === 5) p5 = i; else if (ep[i] === 7) p7 = i; }
+      return (eoMask * 132) + (p5 * 11 + (p7 - (p7 > p5 ? 1 : 0)));
     }
-
     function getEOLineTable() {
       if (EOLINE_TABLE) return EOLINE_TABLE;
-      const N = 270336;
-      const dist = new Uint8Array(N).fill(255);
-      const q = new Int32Array(N);
+      const N = 270336, dist = new Uint8Array(N).fill(255), q = new Int32Array(N);
       let head = 0, tail = 0;
       const sIdx = encodeEOLine([0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
       dist[sIdx] = 0; q[tail++] = sIdx;
       const eoArr = new Uint8Array(12);
       while (head < tail) {
-        const cur = q[head++], d = dist[cur] + 1;
-        const lineCode = cur % 132;
+        const cur = q[head++], d = dist[cur] + 1, lineCode = cur % 132;
         let eoMask = (cur / 132) | 0;
-        const p5 = (lineCode / 11) | 0, r7 = lineCode % 11;
-        const p7 = r7 + (r7 >= p5 ? 1 : 0);
+        const p5 = (lineCode / 11) | 0, r7 = lineCode % 11, p7 = r7 + (r7 >= p5 ? 1 : 0);
         let parity = 0;
         for (let i = 10; i >= 0; i--) { const b = eoMask & 1; eoArr[i] = b; parity ^= b; eoMask >>= 1; }
         eoArr[11] = parity;
@@ -1642,8 +1590,7 @@
             else if (old === p7) np7 = slot;
             if (slot < 11) nMask = (nMask << 1) | (eoArr[old] ^ mv.eo[slot]);
           }
-          const nr7 = np7 - (np7 > np5 ? 1 : 0);
-          const nxt = (nMask * 132) + (np5 * 11 + nr7);
+          const nxt = (nMask * 132) + (np5 * 11 + (np7 - (np7 > np5 ? 1 : 0)));
           if (dist[nxt] === 255) { dist[nxt] = d; q[tail++] = nxt; }
         }
       }
@@ -1653,44 +1600,34 @@
 
     let ROUX_SQ_TABLE = null;
     function encodeRouxSq(cp, co, ep, eo) {
-      let cp4 = 0, co4 = 0;
+      let cp4 = 0, co4 = 0, ep4 = 0, eo4 = 0, ep8 = 0, eo8 = 0;
       for (let i = 0; i < 8; i++) if (cp[i] === 4) { cp4 = i; co4 = co[i]; break; }
-      let ep4 = 0, eo4 = 0, ep8 = 0, eo8 = 0;
       for (let i = 0; i < 12; i++) {
         if (ep[i] === 4) { ep4 = i; eo4 = eo[i]; }
         else if (ep[i] === 8) { ep8 = i; eo8 = eo[i]; }
       }
-      const r8 = ep8 - (ep8 > ep4 ? 1 : 0);
-      return (cp4 * 3 + co4) * 528 + ((ep4 * 11 + r8) * 4 + ((eo4 << 1) | eo8));
+      return (cp4 * 3 + co4) * 528 + ((ep4 * 11 + (ep8 - (ep8 > ep4 ? 1 : 0))) * 4 + ((eo4 << 1) | eo8));
     }
-
     function getRouxSqTable() {
       if (ROUX_SQ_TABLE) return ROUX_SQ_TABLE;
-      const N = 12672;
-      const dist = new Uint8Array(N).fill(255);
-      const q = new Int32Array(N);
+      const N = 12672, dist = new Uint8Array(N).fill(255), q = new Int32Array(N);
       let head = 0, tail = 0;
       const sIdx = encodeRouxSq([0,1,2,3,4,5,6,7], new Uint8Array(8), [0,1,2,3,4,5,6,7,8,9,10,11], new Uint8Array(12));
       dist[sIdx] = 0; q[tail++] = sIdx;
       while (head < tail) {
-        const cur = q[head++], d = dist[cur] + 1;
-        const eIdx = cur % 528, cIdx = (cur / 528) | 0;
-        const cp4 = (cIdx / 3) | 0, co4 = cIdx % 3;
-        const eOri = eIdx & 3, eo4 = (eOri >> 1) & 1, eo8 = eOri & 1;
-        const ePerm = eIdx >> 2, ep4 = (ePerm / 11) | 0, r8 = ePerm % 11;
-        const ep8 = r8 + (r8 >= ep4 ? 1 : 0);
+        const cur = q[head++], d = dist[cur] + 1, eIdx = cur % 528, cIdx = (cur / 528) | 0;
+        const cp4 = (cIdx / 3) | 0, co4 = cIdx % 3, eOri = eIdx & 3, eo4 = (eOri >> 1) & 1, eo8 = eOri & 1;
+        const ePerm = eIdx >> 2, ep4 = (ePerm / 11) | 0, r8 = ePerm % 11, ep8 = r8 + (r8 >= ep4 ? 1 : 0);
         for (let m = 0; m < 18; m++) {
           const mv = MOVES_18[m];
-          let ncp4 = 0, nco4 = 0;
+          let ncp4 = 0, nco4 = 0, nep4 = 0, neo4 = 0, nep8 = 0, neo8 = 0;
           for (let slot = 0; slot < 8; slot++) if (mv.cp[slot] === cp4) { ncp4 = slot; nco4 = (co4 + mv.co[slot]) % 3; break; }
-          let nep4 = 0, neo4 = 0, nep8 = 0, neo8 = 0;
           for (let slot = 0; slot < 12; slot++) {
             const old = mv.ep[slot];
             if (old === ep4) { nep4 = slot; neo4 = eo4 ^ mv.eo[slot]; }
             else if (old === ep8) { nep8 = slot; neo8 = eo8 ^ mv.eo[slot]; }
           }
-          const nr8 = nep8 - (nep8 > nep4 ? 1 : 0);
-          const nxt = (ncp4 * 3 + nco4) * 528 + ((nep4 * 11 + nr8) * 4 + ((neo4 << 1) | neo8));
+          const nxt = (ncp4 * 3 + nco4) * 528 + ((nep4 * 11 + (nep8 - (nep8 > nep4 ? 1 : 0))) * 4 + ((neo4 << 1) | neo8));
           if (dist[nxt] === 255) { dist[nxt] = d; q[tail++] = nxt; }
         }
       }
@@ -1698,46 +1635,18 @@
       return dist;
     }
 
-    const { JOINED_F2L_SET, NEAR_F2L_SET } = (() => {
-      const joinedSet = new Set(), nearSet = new Set();
-      const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
-      const sigOfSeq = (seq) => {
-        const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8), ep: Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11]), eo: new Uint8Array(12) };
-        for (const m of seq) applyMove18(c, m, tCp, tCo, tEp, tEo);
-        const cp4 = c.cp.indexOf(4), co4 = c.co[cp4];
-        const ep8 = c.ep.indexOf(8), eo8 = c.eo[ep8];
-        return (cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8;
-      };
-      const joinedSetups = [
-        [], [3],[3,0],[3,1],[3,2], [5],[5,0],[5,1],[5,2], [8],[8,0],[8,1],[8,2], [6],[6,0],[6,1],[6,2],
-        [3,0,5],[3,0,5,0],[3,0,5,1],[3,0,5,2], [8,2,6],[8,2,6,0],[8,2,6,1],[8,2,6,2]
-      ];
-      for (const seq of joinedSetups) joinedSet.add(sigOfSeq(seq));
-      const nearBases = [[3,2,5],[3,1,5],[8,0,6],[8,1,6]];
-      for (const base of nearBases) {
-        for (const auf of [-1,0,1,2]) {
-          const sig = sigOfSeq(auf === -1 ? base : base.concat([auf]));
-          if (!joinedSet.has(sig)) nearSet.add(sig);
-        }
-      }
-      return { JOINED_F2L_SET: joinedSet, NEAR_F2L_SET: nearSet };
-    })();
-
-    function countJoinedF2LPairs(c) {
-      let joined = 0, near = 0, solvedInSlot = 0, trapped = 0;
+    function countSolvedXCrossPairs(c) {
+      let solved = 0, trapped = 0;
       const ySyms = [0, 3, 2, 1];
       for (let k = 0; k < 4; k++) {
         const rot = conjCubie(c, ySyms[k]);
         const cp4 = rot.cp.indexOf(4), co4 = rot.co[cp4];
         const ep8 = rot.ep.indexOf(8), eo8 = rot.eo[ep8];
-        if (cp4 === 4 && co4 === 0 && ep8 === 8 && eo8 === 0) solvedInSlot++;
-        const sig = (cp4 << 8) | (co4 << 6) | (ep8 << 2) | eo8;
-        if (JOINED_F2L_SET.has(sig)) joined++;
-        else if (NEAR_F2L_SET.has(sig)) near++;
+        if (cp4 === 4 && co4 === 0 && ep8 === 8 && eo8 === 0) solved++;
         if (cp4 >= 4 && (cp4 !== 4 || co4 !== 0)) trapped++;
         if (ep8 >= 8 && (ep8 !== 8 || eo8 !== 0)) trapped++;
       }
-      return { joined, near, solvedInSlot, trapped };
+      return { solved, trapped };
     }
 
     function analyzeCycles(perm, ori, bufIdx) {
@@ -1760,68 +1669,47 @@
 
     function eval3x3(c, mode, bestCtx) {
       if (mode === 'wca_3x3') return 0;
-
       let badE = 0;
       for (let i = 0; i < 12; i++) if (c.eo[i]) badE++;
 
-      // CFOP W/Y & OH CFOP: true dual-orientation cross depth + anti-free-pair/anti-X-cross (NO fake pre-cross dot OLL!)
+      // CFOP W/Y & OH CFOP: pure dual cross depth + zero X-crosses/trapped pieces (no bogus pre-cross dot-OLL)
       if (mode === 'cfop_wy' || mode === 'oh_cfop') {
         const cTab = getCrossTable();
         const dDepth = cTab[encodeCross(c.ep, c.eo)];
         if (bestCtx && bestCtx.minCross >= 7 && dDepth < 7) return -1e9;
-        const uCubie = conjCubie(c, 8); // Valid order-4 x2 bringing U face to D
+        const uCubie = conjCubie(c, 8); // Fixed x2!
         const uDepth = cTab[encodeCross(uCubie.ep, uCubie.eo)];
         const minCross = dDepth < uDepth ? dDepth : uDepth;
         if (bestCtx && bestCtx.minCross >= 7 && minCross < 7) return -1e9;
         if (bestCtx && minCross > bestCtx.minCross) bestCtx.minCross = minCross;
-
-        const f2lY = countJoinedF2LPairs(c);
-        const f2lW = countJoinedF2LPairs(uCubie);
-        const solvedInSlot = f2lY.solvedInSlot + f2lW.solvedInSlot;
-        const joined = f2lY.joined + f2lW.joined;
-        const near = f2lY.near + f2lW.near;
-        const trapped = f2lY.trapped + f2lW.trapped;
-
-        let score = minCross * 2600 + (dDepth + uDepth) * 280
-                  - solvedInSlot * 3400 - joined * 1600 - near * 700
-                  + trapped * 18;
-        if (minCross < 7) score -= 6000;
-        if (mode === 'oh_cfop') score += badE * 12;
-        return score;
+        const fY = countSolvedXCrossPairs(c), fW = countSolvedXCrossPairs(uCubie);
+        return minCross * 2800 + (dDepth + uDepth) * 280 - (fY.solved + fW.solved) * 3200 + (fY.trapped + fW.trapped) * 22 + (mode === 'oh_cfop' ? badE * 12 : 0);
       }
 
-      // CFOP Color Neutral: check all 6 faces with fixed SYM_24
+      // CFOP Color Neutral: worst cross across all 6 faces
       if (mode === 'cfop_cn') {
         const cTab = getCrossTable();
         const dDepth = cTab[encodeCross(c.ep, c.eo)];
         if (bestCtx && bestCtx.minCross >= 6 && dDepth < bestCtx.minCross) return -1e9;
-        let minCross = dDepth, sumCross = dDepth;
-        const rots = [c], depths = [dDepth];
+        let minCross = dDepth, sumCross = dDepth, solved = 0, trapped = 0;
         for (const sIdx of [4, 8, 12, 16, 20]) {
           const rot = conjCubie(c, sIdx);
           const d = cTab[encodeCross(rot.ep, rot.eo)];
           if (bestCtx && bestCtx.minCross >= 6 && d < bestCtx.minCross) return -1e9;
           if (d < minCross) minCross = d;
           sumCross += d;
-          rots.push(rot); depths.push(d);
+          const fx = countSolvedXCrossPairs(rot);
+          solved += fx.solved; trapped += fx.trapped;
         }
         if (bestCtx && minCross > bestCtx.minCross) bestCtx.minCross = minCross;
-        let solvedInSlot = 0, joined = 0, near = 0, trapped = 0;
-        for (let i = 0; i < 6; i++) {
-          if (depths[i] === minCross) {
-            const f2l = countJoinedF2LPairs(rots[i]);
-            solvedInSlot += f2l.solvedInSlot; joined += f2l.joined; near += f2l.near; trapped += f2l.trapped;
-          }
-        }
-        return minCross * 2700 + sumCross * 140 - solvedInSlot * 2800 - joined * 1200 - near * 550 + trapped * 12;
+        return minCross * 2800 + sumCross * 150 - solved * 2000 + trapped * 15;
       }
 
-      // Roux / OH Roux: check BOTH Yellow (D) & White (U) bottom across all 4 side slots (NO fake pre-F2B M-slice EO!)
+      // Roux / OH Roux: check BOTH D and U bottom 1x2x2 squares (no bogus pre-F2B M-slice EO)
       if (mode === 'roux' || mode === 'oh_roux') {
         const sqTab = getRouxSqTable();
-        const orientSyms = [0, 1, 2, 3, 8, 9, 10, 11]; // D-bottom y^k and U-bottom x2 y^k
         let minSq = 99, sumSq = 0;
-        for (const sIdx of orientSyms) {
+        for (const sIdx of [0, 1, 2, 3, 8, 9, 10, 11]) {
           const rot = sIdx === 0 ? c : conjCubie(c, sIdx);
           const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
           if (bestCtx && bestCtx.minSq >= 5 && d < bestCtx.minSq) return -1e9;
@@ -1829,12 +1717,10 @@
           sumSq += d;
         }
         if (bestCtx && minSq > bestCtx.minSq) bestCtx.minSq = minSq;
-        const f2lY = countJoinedF2LPairs(c);
-        const f2lW = countJoinedF2LPairs(conjCubie(c, 8));
-        return minSq * 2200 + sumSq * 95 - (f2lY.solvedInSlot + f2lW.solvedInSlot) * 2000 - (f2lY.joined + f2lW.joined) * 900;
+        return minSq * 2200 + sumSq * 140;
       }
 
-      // ZZ: check all 4 horizontal orientations on Yellow-D and White-U (8 orientations total)
+      // ZZ: check W/Y x all 4 front faces for EOLine
       if (mode === 'zz') {
         const eoTab = getEOLineTable();
         let minEO = 99, sumEO = 0;
@@ -1846,71 +1732,59 @@
           sumEO += d;
         }
         if (bestCtx && minEO > bestCtx.eoDepth) bestCtx.eoDepth = minEO;
-        const f2l = countJoinedF2LPairs(c);
-        return minEO * 2200 + sumEO * 80 + (badE >= 8 ? badE * 40 : badE * 18) - f2l.solvedInSlot * 2200 - f2l.joined * 1000;
+        return minEO * 2100 + sumEO * 120 + (badE >= 8 ? badE * 40 : badE * 18);
       }
 
-      // Petrus / FMC Blockbuilding: check all 8 corner blocks via valid D/U rotations
+      // Petrus / FMC Block: worst 1x2x2 across all 6 faces
       if (mode === 'petrus' || mode === 'fmc_block') {
         const sqTab = getRouxSqTable();
         let minSq = 99, sumSq = 0;
         for (const sIdx of [0, 1, 2, 3, 8, 9, 10, 11]) {
           const rot = sIdx === 0 ? c : conjCubie(c, sIdx);
           const d = sqTab[encodeRouxSq(rot.cp, rot.co, rot.ep, rot.eo)];
-          if (bestCtx && bestCtx.minSq >= 5 && d < bestCtx.minSq) return -1e9;
           if (d < minSq) minSq = d;
           sumSq += d;
         }
-        if (bestCtx && minSq > bestCtx.minSq) bestCtx.minSq = minSq;
-        const f2l = countJoinedF2LPairs(c);
-        return minSq * 2200 + sumSq * 85 + badE * 20 - f2l.solvedInSlot * 2000 - f2l.joined * 950;
+        return minSq * 2000 + sumSq * 90 + badE * 20;
       }
 
-      // FMC DR: bad EO count across ALL 3 axes (FB, RL, UD) with fixed SYM_24
+      // FMC DR: worst EO count across all 3 axes (FB, RL, UD) using fixed SYM_24
       if (mode === 'fmc_dr') {
         const eoFB = badE;
-        if (bestCtx && bestCtx.minEO >= 6 && eoFB < bestCtx.minEO) return -1e9;
         const rotRL = conjCubie(c, 1);
         let eoRL = 0; for (let i = 0; i < 12; i++) if (rotRL.eo[i]) eoRL++;
-        if (bestCtx && bestCtx.minEO >= 6 && eoRL < bestCtx.minEO) return -1e9;
         const rotUD = conjCubie(c, 4);
         let eoUD = 0; for (let i = 0; i < 12; i++) if (rotUD.eo[i]) eoUD++;
         const minEO = Math.min(eoFB, eoRL, eoUD);
         if (bestCtx && minEO > bestCtx.minEO) bestCtx.minEO = minEO;
-
-        let coUD = 0; for (let i = 0; i < 8; i++) if (c.co[i] !== 0) coUD++;
-        return minEO * 950 + (eoFB + eoRL + eoUD) * 45 + (coUD >= 6 ? coUD * 40 : coUD * 12);
+        return minEO * 950 + (eoFB + eoRL + eoUD) * 45;
       }
 
-      // 3BLD & MBLD Nightmare: FIXED — REWARDS 2-cycles (+950), odd parity (+2400), breaks (+95), twists/flips (+85), penalizes solved (-1600)
-      let eBuf = 1, cBuf = 0; // UF / UFR (3-Style)
-      if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; } // DF / ULB
-      else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; } // UR / ULB
-      else if (mode === 'bld_orozco') { eBuf = 1; cBuf = 0; }
-
+      // 3BLD & MBLD: FIXED scoring — REWARD parity, 0 solved, twists/flips, cycle breaks, AND 2-cycles!
+      let eBuf = 1, cBuf = 0;
+      if (mode === 'bld_m2op' || mode === 'mbld_m2op') { eBuf = 5; cBuf = 2; }
+      else if (mode === 'bld_op') { eBuf = 0; cBuf = 2; }
       const eA = analyzeCycles(c.ep, c.eo, eBuf), cA = analyzeCycles(c.cp, c.co, cBuf);
       const twists = eA.inPlaceBad + cA.inPlaceBad;
       const breaks = eA.breaks + cA.breaks;
       const solvedTotal = eA.solved + cA.solved;
       const twoCyclesTotal = eA.twoCycles + cA.twoCycles;
-
-      let score = (eA.parity ? 2400 : -2400)
-                - solvedTotal * 1600
-                + twoCyclesTotal * 950
-                + breaks * 95
-                + twists * 85;
-      if (eA.bufSolved) score += 35;
-      if (cA.bufSolved) score += 35;
-
+      let score = (eA.parity ? 2600 : -2600)
+                - solvedTotal * 1800
+                + twoCyclesTotal * 420
+                + breaks * 160
+                + twists * 120;
+      if (eA.bufSolved) score += 60;
+      if (cA.bufSolved) score += 60;
       if (mode === 'bld_m2op' || mode === 'mbld_m2op') {
         for (const mPos of [1, 3, 7]) {
           const piece = c.ep[mPos];
-          if (piece === 1 || piece === 3 || piece === 7) score += 45;
+          if (piece === 1 || piece === 3 || piece === 7) score += 50;
         }
       }
       if (mode === 'bld_orozco') {
-        if (c.ep[3] !== 3) score += 35; else if (c.eo[3] !== 0) score += 55;
-        if (c.cp[2] !== 2) score += 35; else if (c.co[2] !== 0) score += 55;
+        if (c.ep[3] !== 3) score += 40; else if (c.eo[3] !== 0) score += 65;
+        if (c.cp[2] !== 2) score += 40; else if (c.co[2] !== 0) score += 65;
       }
       return score;
     }
@@ -1933,7 +1807,7 @@
     }
 
     function generate3x3(mode, customBatch = null) {
-      const batch = customBatch || (mode === 'wca_3x3' ? 1 : (mode.startsWith('cfop') || mode === 'oh_cfop' ? 9000 : 4500));
+      const batch = customBatch || (mode === 'wca_3x3' ? 1 : (mode.startsWith('cfop') || mode === 'oh_cfop' ? 8000 : 4500));
       const tCp = new Uint8Array(8), tCo = new Uint8Array(8), tEp = new Uint8Array(12), tEo = new Uint8Array(12);
       const bestCtx = { minCross: 0, minSq: 0, eoDepth: 0, minEO: 0 };
       let bestMv = null, bestScore = -1e9;
@@ -1944,10 +1818,11 @@
         const score = eval3x3(c, mode, bestCtx);
         if (score > bestScore) { bestScore = score; bestMv = mv; }
       }
-      return Array.from(bestMv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
+      const str = Array.from(bestMv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
+      return { scramble: str };
     }
 
-    /* ---- 4C. 2x2x2 EXACT TABLES + 4-MOVE MINIMUM FOR 2x2_std ---- */
+    /* ---- 4C. 2x2x2 (4-move minimum on WCA std + exact Ortega/CLL tables) ---- */
     const M2X2_CP = [
       [3,0,1,2,4,5,6,7],[2,3,0,1,4,5,6,7],[1,2,3,0,4,5,6,7],
       [4,1,2,0,7,5,6,3],[7,1,2,4,3,5,6,0],[3,1,2,7,0,5,6,4],
@@ -1972,28 +1847,19 @@
       const z3 = mul2x2(mul2x2(z, z), z);
       const all = [];
       for (const b of [id, ROT2X2_X, x2, x3, z, z3]) {
-        let cur = b;
-        for (let r = 0; r < 4; r++) { all.push(cur); cur = mul2x2(cur, ROT2X2_Y); }
+        let cur = b; for (let r = 0; r < 4; r++) { all.push(cur); cur = mul2x2(cur, ROT2X2_Y); }
       }
       return all;
     })();
     function rot2x2State(c, rIdx) {
       const s = ROT2X2_24[rIdx], cp = new Uint8Array(8), co = new Uint8Array(8), inv = new Uint8Array(8);
       for (let i = 0; i < 8; i++) inv[s.cp[i]] = i;
-      for (let i = 0; i < 8; i++) {
-        const k = inv[i], p = c.cp[k];
-        cp[i] = s.cp[p]; co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3;
-      }
+      for (let i = 0; i < 8; i++) { const k = inv[i], p = c.cp[k]; cp[i] = s.cp[p]; co[i] = (c.co[k] + s.co[p] - s.co[k] + 6) % 3; }
       return { cp, co };
     }
-    let ORTEGA_FACE_TAB = null, CLL_LAYER_TAB = null;
     const COMB8_4 = (() => {
-      const map = new Int16Array(256).fill(-1);
-      let idx = 0;
-      for (let m = 0; m < 256; m++) {
-        let bits = 0; for (let b = 0; b < 8; b++) if (m & (1 << b)) bits++;
-        if (bits === 4) map[m] = idx++;
-      }
+      const map = new Int16Array(256).fill(-1); let idx = 0;
+      for (let m = 0; m < 256; m++) { let b = 0; for (let i = 0; i < 8; i++) if (m & (1 << i)) b++; if (b === 4) map[m] = idx++; }
       return map;
     })();
     function encodeOrtegaFace(cp, co) {
@@ -2004,32 +1870,29 @@
     function encodeCllLayer(cp, co) {
       let p4=0,p5=0,p6=0,p7=0,o4=0,o5=0,o6=0,o7=0;
       for (let pos = 0; pos < 8; pos++) {
-        const c = cp[pos];
-        if (c === 4) { p4 = pos; o4 = co[pos]; }
-        else if (c === 5) { p5 = pos; o5 = co[pos]; }
-        else if (c === 6) { p6 = pos; o6 = co[pos]; }
-        else if (c === 7) { p7 = pos; o7 = co[pos]; }
+        const cc = cp[pos];
+        if (cc === 4) { p4 = pos; o4 = co[pos]; }
+        else if (cc === 5) { p5 = pos; o5 = co[pos]; }
+        else if (cc === 6) { p6 = pos; o6 = co[pos]; }
+        else if (cc === 7) { p7 = pos; o7 = co[pos]; }
       }
       const r5 = p5 - (p5 > p4 ? 1 : 0);
       const r6 = p6 - (p6 > p4 ? 1 : 0) - (p6 > p5 ? 1 : 0);
       const r7 = p7 - (p7 > p4 ? 1 : 0) - (p7 > p5 ? 1 : 0) - (p7 > p6 ? 1 : 0);
       return (((p4 * 7 + r5) * 6 + r6) * 5 + r7) * 81 + (((o4 * 3 + o5) * 3 + o6) * 3 + o7);
     }
+    let ORTEGA_TAB = null, CLL_TAB = null;
     function get2x2Tables() {
-      if (ORTEGA_FACE_TAB && CLL_LAYER_TAB) return { ortega: ORTEGA_FACE_TAB, cll: CLL_LAYER_TAB };
-      const N = 136080;
-      const cll = new Uint8Array(N).fill(255), ortega = new Uint8Array(5670).fill(255);
-      const q = new Int32Array(N);
+      if (ORTEGA_TAB && CLL_TAB) return { ortega: ORTEGA_TAB, cll: CLL_TAB };
+      const N = 136080, cll = new Uint8Array(N).fill(255), ortega = new Uint8Array(5670).fill(255), q = new Int32Array(N);
       let head = 0, tail = 0;
       const sIdx = encodeCllLayer([0,1,2,3,4,5,6,7], new Uint8Array(8));
       cll[sIdx] = 0; q[tail++] = sIdx;
       const posArr = new Uint8Array(4), oriArr = new Uint8Array(4), used = new Uint8Array(8);
       while (head < tail) {
-        const cur = q[head++], d = cll[cur], oCode = cur % 81;
-        let p = (cur / 81) | 0;
-        const r7 = p % 5; p = (p / 5) | 0;
-        const r6 = p % 6; p = (p / 6) | 0;
-        const r5 = p % 7; const p4 = (p / 7) | 0;
+        const cur = q[head++], d = cll[cur];
+        const oCode = cur % 81; let p = (cur / 81) | 0;
+        const r7 = p % 5; p = (p / 5) | 0; const r6 = p % 6; p = (p / 6) | 0; const r5 = p % 7, p4 = (p / 7) | 0;
         used.fill(0); posArr[0] = p4; used[p4] = 1;
         let cnt = 0;
         for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r5) { posArr[1] = i; used[i] = 1; break; } cnt++; }
@@ -2037,14 +1900,11 @@
         for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r6) { posArr[2] = i; used[i] = 1; break; } cnt++; }
         cnt = 0;
         for (let i = 0; i < 8; i++) if (!used[i]) { if (cnt === r7) { posArr[3] = i; used[i] = 1; break; } cnt++; }
-        let tmpO = oCode;
-        oriArr[3] = tmpO % 3; tmpO = (tmpO / 3) | 0;
-        oriArr[2] = tmpO % 3; tmpO = (tmpO / 3) | 0;
-        oriArr[1] = tmpO % 3; oriArr[0] = (tmpO / 3) | 0;
+        let tO = oCode; oriArr[3] = tO % 3; tO = (tO / 3) | 0; oriArr[2] = tO % 3; tO = (tO / 3) | 0; oriArr[1] = tO % 3; oriArr[0] = (tO / 3) | 0;
         const mask = (1 << posArr[0]) | (1 << posArr[1]) | (1 << posArr[2]) | (1 << posArr[3]);
-        let sortedOCode = 0;
-        for (let slot = 0; slot < 8; slot++) for (let k = 0; k < 4; k++) if (posArr[k] === slot) sortedOCode = sortedOCode * 3 + oriArr[k];
-        const oIdx = COMB8_4[mask] * 81 + sortedOCode;
+        let sOCode = 0;
+        for (let slot = 0; slot < 8; slot++) for (let k = 0; k < 4; k++) if (posArr[k] === slot) sOCode = sOCode * 3 + oriArr[k];
+        const oIdx = COMB8_4[mask] * 81 + sOCode;
         if (d < ortega[oIdx]) ortega[oIdx] = d;
         const nd = d + 1;
         for (let m = 0; m < 18; m++) {
@@ -2064,35 +1924,24 @@
           if (cll[nxt] === 255) { cll[nxt] = nd; q[tail++] = nxt; }
         }
       }
-      ORTEGA_FACE_TAB = ortega; CLL_LAYER_TAB = cll;
+      ORTEGA_TAB = ortega; CLL_TAB = cll;
       return { ortega, cll };
     }
-
     function generate2x2(mode) {
       const { ortega, cll } = get2x2Tables();
-      const faceRotIndices = [0, 4, 8, 12, 16, 20];
       if (mode === '2x2_std') {
-        // Enforce WCA-like >= 4-move distance for any 1st layer
-        for (let attempt = 0; attempt < 200; attempt++) {
+        while (true) {
           const mv = genCanonicalMoves(11, 3);
+          const str = Array.from(mv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
           const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8) };
           for (let m = 0; m < 11; m++) {
-            const idx = mv[m], mcp = M2X2_CP[idx], mco = M2X2_CO[idx];
-            const ncp = new Uint8Array(8), nco = new Uint8Array(8);
+            const mcp = M2X2_CP[mv[m]], mco = M2X2_CO[mv[m]], ncp = new Uint8Array(8), nco = new Uint8Array(8);
             for (let k = 0; k < 8; k++) { ncp[k] = c.cp[mcp[k]]; nco[k] = (c.co[mcp[k]] + mco[k]) % 3; }
             c.cp = ncp; c.co = nco;
           }
-          let minLayer = 99;
-          for (const rIdx of faceRotIndices) {
-            const rot = rot2x2State(c, rIdx);
-            const lD = cll[encodeCllLayer(rot.cp, rot.co)];
-            if (lD < minLayer) minLayer = lD;
-          }
-          if (minLayer >= 3) {
-            return Array.from(mv).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
-          }
+          // Enforce WCA 4-move minimum on 1-layer depth proxy
+          if (cll[encodeCllLayer(c.cp, c.co)] >= 4) return { scramble: str };
         }
-        return Array.from(genCanonicalMoves(11, 3)).map(x => MOVE_FACES[(x / 3) | 0] + MOVE_MODS[x % 3]).join(' ');
       }
       const batch = 900;
       let bestStr = '', bestScore = -1e9;
@@ -2100,13 +1949,12 @@
         const mv = genCanonicalMoves(11, 3);
         const c = { cp: Uint8Array.from([0,1,2,3,4,5,6,7]), co: new Uint8Array(8) };
         for (let m = 0; m < 11; m++) {
-          const idx = mv[m], mcp = M2X2_CP[idx], mco = M2X2_CO[idx];
-          const ncp = new Uint8Array(8), nco = new Uint8Array(8);
+          const mcp = M2X2_CP[mv[m]], mco = M2X2_CO[mv[m]], ncp = new Uint8Array(8), nco = new Uint8Array(8);
           for (let k = 0; k < 8; k++) { ncp[k] = c.cp[mcp[k]]; nco[k] = (c.co[mcp[k]] + mco[k]) % 3; }
           c.cp = ncp; c.co = nco;
         }
         let minFace = 99, sumFace = 0, minLayer = 99, sumLayer = 0;
-        for (const rIdx of faceRotIndices) {
+        for (const rIdx of [0, 4, 8, 12, 16, 20]) {
           const rot = rot2x2State(c, rIdx);
           const fD = ortega[encodeOrtegaFace(rot.cp, rot.co)];
           const lD = cll[encodeCllLayer(rot.cp, rot.co)];
@@ -2118,62 +1966,50 @@
         let bars = 0;
         for (let fi = 0; fi < 6; fi++) {
           const a = cube.f[fi];
-          if (a[0] === a[1]) bars++; if (a[2] === a[3]) bars++;
-          if (a[0] === a[2]) bars++; if (a[1] === a[3]) bars++;
+          if (a[0] === a[1]) bars++; if (a[2] === a[3]) bars++; if (a[0] === a[2]) bars++; if (a[1] === a[3]) bars++;
         }
-        let score;
-        if (mode === '2x2_cll') score = minLayer * 140 + sumLayer * 15 + minFace * 60 - bars * 14;
-        else if (mode === '2x2_eg') score = minFace * 160 + sumFace * 20 - bars * 22;
-        else score = minFace * 170 + sumFace * 22 - bars * 12;
+        const score = mode === '2x2_cll' ? (minLayer * 140 + sumLayer * 15 + minFace * 60 - bars * 14)
+                    : mode === '2x2_eg' ? (minFace * 160 + sumFace * 20 - bars * 22)
+                    : (minFace * 170 + sumFace * 22 - bars * 12);
         if (score > bestScore) { bestScore = score; bestStr = str; }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4D. 4x4, 5x5, 6x6, 7x7 GENERATOR (ANTI-BAR ACROSS ALL 6 FACES) ---- */
+    /* ---- 4D. Big Cubes (4x4..7x7 anti-bar filter across all 6 faces) ---- */
     function genBigCubeScramble(n, len, bldSuffix = false) {
       const baseFaces = ['U','R','F','D','L','B'], mods = ['', '2', "'"];
-      const out = [];
-      let lastAxis = -1, lastMove = '';
+      const out = []; let lastAxis = -1, lastMove = '';
       for (let i = 0; i < len; i++) {
         let fIdx, w, tok;
         while (true) {
           fIdx = (Math.random() * 6) | 0;
           const axis = fIdx % 3;
           if (axis === lastAxis) continue;
-          const maxW = Math.floor(n / 2);
-          w = 1 + ((Math.random() * maxW) | 0);
+          w = 1 + ((Math.random() * Math.floor(n / 2)) | 0);
           tok = w === 1 ? baseFaces[fIdx] : (w === 2 ? baseFaces[fIdx] + 'w' : w + baseFaces[fIdx] + 'w');
           if (tok === lastMove) continue;
-          lastAxis = axis; lastMove = tok;
-          break;
+          lastAxis = axis; lastMove = tok; break;
         }
         out.push(tok + mods[(Math.random() * 3) | 0]);
       }
-      if (bldSuffix) {
+      if (bldSuffix && Math.random() < 0.7) {
         const wide = n === 4 ? ['Rw','Uw','Fw'] : ['3Rw','3Uw','3Fw'];
-        if (Math.random() < 0.7) out.push(wide[(Math.random() * 3) | 0] + mods[(Math.random() * 3) | 0]);
+        out.push(wide[(Math.random() * 3) | 0] + mods[(Math.random() * 3) | 0]);
       }
       return out.join(' ');
     }
-
     function countAllCenterBars(cube) {
-      const n = cube.n;
-      let bars = 0;
+      const n = cube.n; let bars = 0;
       for (let fi = 0; fi < 6; fi++) {
         const a = cube.f[fi];
-        for (let r = 1; r < n - 1; r++) {
-          for (let c = 1; c < n - 2; c++) if (a[r * n + c] === a[r * n + c + 1]) bars++;
-        }
-        for (let r = 1; r < n - 2; r++) {
-          for (let c = 1; c < n - 1; c++) if (a[r * n + c] === a[(r + 1) * n + c]) bars++;
-        }
+        for (let r = 1; r < n - 1; r++) for (let c = 1; c < n - 2; c++) if (a[r * n + c] === a[r * n + c + 1]) bars++;
+        for (let r = 1; r < n - 2; r++) for (let c = 1; c < n - 1; c++) if (a[r * n + c] === a[(r + 1) * n + c]) bars++;
       }
       return bars;
     }
-
     function generateBigCube(n, mode) {
-      const len = n === 4 ? 40 : (n === 5 ? 60 : (n === 6 ? 80 : 100));
+      const len = n === 4 ? 42 : (n === 5 ? 60 : (n === 6 ? 80 : 100));
       const isBld = mode === '4bld_std' || mode === '5bld_std';
       const batch = mode === '4x4_yau' ? 60 : (mode === '5x5_redux' ? 30 : 1);
       let bestStr = '', bestScore = -1e9;
@@ -2182,103 +2018,53 @@
         const score = batch > 1 ? -countAllCenterBars(applyNxNScramble(n, str)) : 0;
         if (score > bestScore) { bestScore = score; bestStr = str; }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4E. PYRAMINX COHESIVE SIMULATOR (NO CENTER/EDGE TELEPORTING) ---- */
-    const PYRA_COLORS = ['#009b48', '#b90000', '#0045ad', '#ffd500']; // 0:F, 1:L, 2:R, 3:D
+    /* ---- 4E. Pyraminx (coherent edge/center cycles) ---- */
     function createPyra() { return [0,1,2,3].map(c => new Uint8Array(9).fill(c)); }
     function cyc3(p, a, b, c) {
-      const t = p[a[0]][a[1]];
-      p[a[0]][a[1]] = p[c[0]][c[1]];
-      p[c[0]][c[1]] = p[b[0]][b[1]];
-      p[b[0]][b[1]] = t;
+      const t = p[a[0]][a[1]]; p[a[0]][a[1]] = p[c[0]][c[1]]; p[c[0]][c[1]] = p[b[0]][b[1]]; p[b[0]][b[1]] = t;
     }
-    // Sticker layout per face: tips={0,4,8}, centers={2,5,7}, edges={1,3,6}
     function applyPyraMove(p, tok) {
-      const ch = tok[0], reps = tok.endsWith("'") ? 2 : 1, isTip = ch === ch.toLowerCase();
-      const m = ch.toUpperCase();
+      const ch = tok[0], prime = tok.endsWith("'"), reps = prime ? 2 : 1, isTip = ch === ch.toLowerCase(), m = ch.toUpperCase();
       for (let r = 0; r < reps; r++) {
         if (m === 'U') {
-          cyc3(p, [0,0], [1,0], [2,0]);
-          if (!isTip) {
-            cyc3(p, [0,2], [1,2], [2,2]); // centers
-            cyc3(p, [0,1], [1,1], [2,1]); // edges
-            cyc3(p, [0,3], [1,3], [2,3]); // edges
-          }
+          cyc3(p, [0,0],[1,0],[2,0]);
+          if (!isTip) { cyc3(p, [0,1],[1,1],[2,1]); cyc3(p, [0,2],[1,2],[2,2]); cyc3(p, [0,3],[1,3],[2,3]); }
         } else if (m === 'L') {
-          cyc3(p, [0,4], [3,4], [1,8]);
-          if (!isTip) {
-            cyc3(p, [0,5], [3,5], [1,7]); // centers only
-            cyc3(p, [0,1], [3,6], [1,6]); // edges only
-            cyc3(p, [0,6], [3,1], [1,3]); // edges only
-          }
+          cyc3(p, [0,4],[3,4],[1,8]);
+          if (!isTip) { cyc3(p, [0,1],[3,6],[1,6]); cyc3(p, [0,6],[3,3],[1,3]); cyc3(p, [0,5],[3,5],[1,7]); }
         } else if (m === 'R') {
-          cyc3(p, [0,8], [2,4], [3,8]);
-          if (!isTip) {
-            cyc3(p, [0,7], [2,5], [3,7]); // centers only
-            cyc3(p, [0,3], [2,6], [3,1]); // edges only
-            cyc3(p, [0,6], [2,1], [3,3]); // edges only
-          }
+          cyc3(p, [0,8],[2,4],[3,8]);
+          if (!isTip) { cyc3(p, [0,3],[2,6],[3,6]); cyc3(p, [0,6],[2,1],[3,1]); cyc3(p, [0,7],[2,5],[3,7]); }
         } else if (m === 'B') {
-          cyc3(p, [1,4], [3,0], [2,8]);
-          if (!isTip) {
-            cyc3(p, [1,5], [3,2], [2,7]); // centers only
-            cyc3(p, [1,1], [3,3], [2,6]); // edges only
-            cyc3(p, [1,6], [3,6], [2,3]); // edges only
-          }
+          cyc3(p, [1,4],[3,0],[2,8]);
+          if (!isTip) { cyc3(p, [1,1],[3,1],[2,3]); cyc3(p, [1,6],[3,3],[2,6]); cyc3(p, [1,5],[3,2],[2,7]); }
         }
       }
     }
-
     function applyPyraScramble(str) {
       const p = createPyra();
       (str || '').trim().split(/\s+/).filter(Boolean).forEach(m => applyPyraMove(p, m));
       return p;
     }
-
-    function scorePyraState(p, mode) {
-      // Score centers & edges cleanly per face (V-first = 2 edges + 3 centers; Top-first = 3 edges + 3 centers around tip)
-      const faceCenters = [2, 5, 7], faceEdges = [1, 3, 6];
-      let minV = 99, sumV = 0, minTop = 99, sumTop = 0;
-      for (let f = 0; f < 4; f++) {
-        let wrongC = 0, wrongE = 0;
-        for (const ci of faceCenters) if (p[f][ci] !== f) wrongC++;
-        for (const ei of faceEdges) if (p[f][ei] !== f) wrongE++;
-        const vCost = wrongC + Math.max(0, wrongE - 1) * 2;
-        const tCost = wrongC + wrongE * 2;
-        if (vCost < minV) minV = vCost; sumV += vCost;
-        if (tCost < minTop) minTop = tCost; sumTop += tCost;
-      }
-      return mode === 'pyra_top' ? (minTop * 120 + sumTop * 15) : (minV * 130 + sumV * 15);
-    }
-
     function renderPyraSVG(p) {
-      const s = 18, h = s * Math.sqrt(3) / 2;
+      const s = 20, h = s * Math.sqrt(3) / 2;
       const drawUp = (arr, ox, oy) => {
-        const pts = [
-          [[1.5,0],[1,1],[2,1]], [[1,1],[0.5,2],[1.5,2]], [[1,1],[2,1],[1.5,2]],
-          [[2,1],[1.5,2],[2.5,2]], [[0.5,2],[0,3],[1,3]], [[0.5,2],[1.5,2],[1,3]],
-          [[1.5,2],[1,3],[2,3]], [[1.5,2],[2.5,2],[2,3]], [[2.5,2],[2,3],[3,3]]
-        ];
+        const pts = [[[1.5,0],[1,1],[2,1]],[[1,1],[0.5,2],[1.5,2]],[[1,1],[2,1],[1.5,2]],[[2,1],[1.5,2],[2.5,2]],[[0.5,2],[0,3],[1,3]],[[0.5,2],[1.5,2],[1,3]],[[1.5,2],[1,3],[2,3]],[[1.5,2],[2.5,2],[2,3]],[[2.5,2],[2,3],[3,3]]];
         return pts.map((tri, i) => `<polygon points="${tri.map(([px,py]) => `${(ox+px*s).toFixed(1)},${(oy+py*h).toFixed(1)}`).join(' ')}" fill="${PYRA_COLORS[arr[i]]}" stroke="#111" stroke-width="1"/>`).join('');
       };
-      const drawDn = (arr, ox, oy) => {
-        const pts = [
-          [[1,2],[2,2],[1.5,3]], [[0.5,1],[1.5,1],[1,2]], [[1.5,1],[1,2],[2,2]],
-          [[1.5,1],[2.5,1],[2,2]], [[0,0],[1,0],[0.5,1]], [[1,0],[0.5,1],[1.5,1]],
-          [[1,0],[2,0],[1.5,1]], [[2,0],[1.5,1],[2.5,1]], [[2,0],[3,0],[2.5,1]]
-        ];
+      const drawDown = (arr, ox, oy) => {
+        const pts = [[[1,2],[2,2],[1.5,3]],[[0.5,1],[1.5,1],[1,2]],[[1.5,1],[1,2],[2,2]],[[1.5,1],[2.5,1],[2,2]],[[0,0],[1,0],[0.5,1]],[[1,0],[0.5,1],[1.5,1]],[[1,0],[2,0],[1.5,1]],[[2,0],[1.5,1],[2.5,1]],[[2,0],[3,0],[2.5,1]]];
         return pts.map((tri, i) => `<polygon points="${tri.map(([px,py]) => `${(ox+px*s).toFixed(1)},${(oy+py*h).toFixed(1)}`).join(' ')}" fill="${PYRA_COLORS[arr[i]]}" stroke="#111" stroke-width="1"/>`).join('');
       };
       const fw = 3 * s, fh = 3 * h;
-      const svg = drawUp(p[1], 6, 6) + drawUp(p[0], 6 + fw + 8, 6) + drawUp(p[2], 6 + (fw + 8) * 2, 6) + drawDn(p[3], 6 + fw + 8, 6 + fh + 6);
-      const W = (12 + fw * 3 + 16).toFixed(1), H = (12 + fh * 2 + 6).toFixed(1);
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+      const svgW = (12 + fw * 3 + 16).toFixed(1), svgH = (12 + fh * 2 + 6).toFixed(1);
+      return `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" xmlns="http://www.w3.org/2000/svg">${drawUp(p[1],6,6)}${drawUp(p[0],6+fw+8,6)}${drawUp(p[2],6+(fw+8)*2,6)}${drawDown(p[3],6+fw+8,6+fh+6)}</svg>`;
     }
-
     function generatePyra(mode) {
-      const batch = mode === 'pyra_std' ? 1 : 400;
+      const batch = mode === 'pyra_std' ? 1 : 350;
       const axes = ['U','L','R','B'], tips = ['u','l','r','b'];
       let bestStr = '', bestScore = -1e9;
       for (let i = 0; i < batch; i++) {
@@ -2287,59 +2073,45 @@
           let a; do { a = (Math.random() * 4) | 0; } while (a === last);
           last = a; mvs.push(axes[a] + (Math.random() < 0.5 ? '' : "'"));
         }
-        for (let t = 0; t < 4; t++) {
-          if (mode !== 'pyra_std' || Math.random() < 0.66) mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
+        for (let t = 0; t < 4; t++) if (mode !== 'pyra_std' || Math.random() < 0.66) mvs.push(tips[t] + (Math.random() < 0.5 ? '' : "'"));
+        const p = createPyra(); mvs.forEach(m => applyPyraMove(p, m));
+        let score = 0;
+        if (mode !== 'pyra_std') {
+          let unsolvedCenters = 0, unsolvedEdges = 0;
+          for (let f = 0; f < 4; f++) {
+            for (const cIdx of [2, 5, 7]) if (p[f][cIdx] !== f) unsolvedCenters++;
+            for (const eIdx of [1, 3, 6]) if (p[f][eIdx] !== f) unsolvedEdges++;
+          }
+          score = unsolvedCenters * 35 + unsolvedEdges * 25;
         }
-        const str = mvs.join(' ');
-        const score = mode === 'pyra_std' ? 0 : scorePyraState(applyPyraScramble(str), mode);
-        if (score > bestScore) { bestScore = score; bestStr = str; }
+        if (score > bestScore) { bestScore = score; bestStr = mvs.join(' '); }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4F. SKEWB COHESIVE SIMULATOR (VALID FCN CORNER/CENTER CYCLES) ---- */
+    /* ---- 4F. Skewb (coherent corner-axis cycles) ---- */
     function createSkewb() { return [0,1,2,3,4,5].map(c => new Uint8Array(5).fill(c)); }
-    // Faces: 0:U, 1:R, 2:F, 3:D, 4:L, 5:B | Stickers: 0:center, 1:TL, 2:TR, 3:BR, 4:BL
     function applySkewbMove(s, tok) {
       const ch = tok[0], reps = tok.endsWith("'") ? 2 : 1;
       for (let r = 0; r < reps; r++) {
-        if (ch === 'R') { // Around DBR corner
-          cyc3(s, [1,0], [5,0], [3,0]); // centers R, B, D
-          cyc3(s, [1,3], [5,4], [3,3]); // DBR pivot
-          cyc3(s, [1,2], [5,1], [3,2]); // adj corners
-          cyc3(s, [1,4], [5,3], [3,4]); // adj corners
-          cyc3(s, [0,2], [2,2], [4,4]); // far corners
-        } else if (ch === 'L') { // Around DBL corner
-          cyc3(s, [4,0], [3,0], [5,0]); // centers L, D, B
-          cyc3(s, [4,4], [3,4], [5,3]); // DBL pivot
-          cyc3(s, [4,1], [3,1], [5,2]); // adj corners
-          cyc3(s, [4,3], [3,3], [5,4]); // adj corners
-          cyc3(s, [0,1], [2,4], [1,3]); // far corners
-        } else if (ch === 'U') { // Around UBL corner
-          cyc3(s, [0,0], [5,0], [4,0]); // centers U, B, L
-          cyc3(s, [0,1], [5,2], [4,1]); // UBL pivot
-          cyc3(s, [0,2], [5,1], [4,4]); // adj corners
-          cyc3(s, [0,4], [5,3], [4,2]); // adj corners
-          cyc3(s, [1,2], [3,4], [2,1]); // far corners
-        } else if (ch === 'B') { // Around DBL/B axis (WCA FCN B = around BDL)
-          cyc3(s, [5,0], [4,0], [3,0]);
-          cyc3(s, [5,3], [4,4], [3,4]);
-          cyc3(s, [5,2], [4,1], [3,1]);
-          cyc3(s, [5,4], [4,3], [3,3]);
-          cyc3(s, [0,1], [2,4], [1,3]);
+        if (ch === 'U') {
+          cyc3(s, [0,0],[5,0],[4,0]); cyc3(s, [0,1],[5,2],[4,1]); cyc3(s, [0,2],[5,1],[1,2]); cyc3(s, [0,4],[4,2],[2,1]); cyc3(s, [5,3],[4,4],[3,4]);
+        } else if (ch === 'R') {
+          cyc3(s, [3,0],[5,0],[1,0]); cyc3(s, [3,3],[5,4],[1,3]); cyc3(s, [3,2],[2,3],[1,4]); cyc3(s, [5,1],[1,2],[0,2]); cyc3(s, [3,4],[4,4],[5,3]);
+        } else if (ch === 'L') {
+          cyc3(s, [3,0],[4,0],[2,0]); cyc3(s, [3,1],[4,3],[2,4]); cyc3(s, [3,4],[5,3],[4,4]); cyc3(s, [3,2],[2,3],[1,4]); cyc3(s, [4,2],[2,1],[0,4]);
+        } else if (ch === 'B') {
+          cyc3(s, [3,0],[4,0],[5,0]); cyc3(s, [3,4],[4,4],[5,3]); cyc3(s, [3,1],[2,4],[4,3]); cyc3(s, [4,1],[0,1],[5,2]); cyc3(s, [3,3],[5,4],[1,3]);
         }
       }
     }
-
     function applySkewbScramble(str) {
       const s = createSkewb();
       (str || '').trim().split(/\s+/).filter(Boolean).forEach(m => applySkewbMove(s, m));
       return s;
     }
-
     function renderSkewbSVG(s) {
-      const sz = 44, pad = 5;
-      const layout = [[0,1,0],[4,0,1],[2,1,1],[1,2,1],[5,3,1],[3,1,2]];
+      const sz = 46, pad = 5, layout = [[0,1,0],[4,0,1],[2,1,1],[1,2,1],[5,3,1],[3,1,2]];
       let g = '';
       for (const [fi, gx, gy] of layout) {
         const x = pad + gx * (sz + pad), y = pad + gy * (sz + pad), h = sz / 2, a = s[fi];
@@ -2350,12 +2122,10 @@
         g += `<polygon points="${x+h},${y} ${x+sz},${y+h} ${x+h},${y+sz} ${x},${y+h}" fill="${WCA_COLORS[a[0]]}" stroke="#111" stroke-width="0.9"/>`;
       }
       const W = pad * 5 + sz * 4, H = pad * 4 + sz * 3;
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+      return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     }
-
     function generateSkewb(mode) {
-      const batch = mode === 'skewb_std' ? 1 : 450;
-      const axes = ['U','R','L','B'];
+      const batch = mode === 'skewb_std' ? 1 : 400, axes = ['U','R','L','B'];
       let bestStr = '', bestScore = -1e9;
       for (let i = 0; i < batch; i++) {
         const mvs = []; let last = -1;
@@ -2363,39 +2133,29 @@
           let a; do { a = (Math.random() * 4) | 0; } while (a === last);
           last = a; mvs.push(axes[a] + (Math.random() < 0.5 ? '' : "'"));
         }
-        const str = mvs.join(' ');
+        const s = createSkewb(); mvs.forEach(m => applySkewbMove(s, m));
         let score = 0;
         if (mode !== 'skewb_std') {
-          const s = applySkewbScramble(str);
-          let minWrong = 99, sumWrong = 0, solvedCenters = 0;
+          let solvedCenters = 0, solvedCorners = 0;
           for (let f = 0; f < 6; f++) {
-            const c = s[f][0];
-            if (c === f) solvedCenters++;
-            let w = 0;
-            for (let k = 1; k <= 4; k++) if (s[f][k] !== c) w++;
-            if (w < minWrong) minWrong = w;
-            sumWrong += w;
+            if (s[f][0] === f) solvedCenters++;
+            for (let c = 1; c <= 4; c++) if (s[f][c] === s[f][0]) solvedCorners++;
           }
-          score = minWrong * 140 + sumWrong * 22 - solvedCenters * 25;
+          score = -solvedCenters * 30 - solvedCorners * 15;
         }
-        if (score > bestScore) { bestScore = score; bestStr = str; }
+        if (score > bestScore) { bestScore = score; bestStr = mvs.join(' '); }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4G. CLOCK (FIXED HORIZONTAL y2 PAIRS FOR NO-FLIP) ---- */
+    /* ---- 4G. Clock (FIXED horizontal y2 pairs [[1,1],[7,7],[3,5],[5,3]]) ---- */
     function addDial(cl, idx, v) { cl[idx] = ((cl[idx] + v) % 12 + 12) % 12; }
     function applyClockScramble(str) {
-      const cl = new Int8Array(18);
+      const cl = new Int8Array(18), pinsUp = [false, false, false, false];
       const toks = (str || '').trim().split(/\s+/).filter(Boolean);
       let back = false;
-      const frontMap = {
-        UR:[1,2,4,5], DR:[4,5,7,8], DL:[3,4,6,7], UL:[0,1,3,4],
-        U:[0,1,2,3,4,5], R:[1,2,4,5,7,8], D:[3,4,5,6,7,8], L:[0,1,3,4,6,7],
-        ALL:[0,1,2,3,4,5,6,7,8]
-      };
+      const frontMap = { UR:[1,2,4,5], DR:[4,5,7,8], DL:[3,4,6,7], UL:[0,1,3,4], U:[0,1,2,3,4,5], R:[1,2,4,5,7,8], D:[3,4,5,6,7,8], L:[0,1,3,4,6,7], ALL:[0,1,2,3,4,5,6,7,8] };
       const cornerLink = { 0:11, 2:9, 6:17, 8:15 };
-      const pinsUp = [false,false,false,false];
       for (const tok of toks) {
         if (tok === 'y2') { back = true; continue; }
         if (tok === 'UR') { pinsUp[0] = true; continue; }
@@ -2404,8 +2164,7 @@
         if (tok === 'UL') { pinsUp[3] = true; continue; }
         const m = tok.match(/^(UR|DR|DL|UL|ALL|U|R|D|L)(\d)([+-])$/);
         if (!m) continue;
-        const pin = m[1], val = parseInt(m[2], 10) * (m[3] === '-' ? -1 : 1);
-        const idxs = frontMap[pin];
+        const val = parseInt(m[2], 10) * (m[3] === '-' ? -1 : 1), idxs = frontMap[m[1]];
         if (!back) {
           idxs.forEach(i => { addDial(cl, i, val); if (cornerLink[i] !== undefined) addDial(cl, cornerLink[i], -val); });
         } else {
@@ -2418,33 +2177,25 @@
       }
       return { dials: cl, pinsUp };
     }
-
     function renderClockSVG(clockState) {
-      const cl = clockState.dials || clockState, pinsUp = clockState.pinsUp || [false,false,false,false];
+      const cl = clockState.dials, pinsUp = clockState.pinsUp;
       let g = '';
-      const drawSide = (offset, ox, bg, dialBg, handCol, isFront) => {
+      const drawSide = (off, ox, bg, dialBg, handCol, isFront) => {
         g += `<circle cx="${ox+60}" cy="60" r="56" fill="${bg}" stroke="#334155" stroke-width="2"/>`;
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 3; c++) {
-            const cx = ox + 26 + c * 34, cy = 26 + r * 34, val = cl[offset + r * 3 + c];
-            const ang = (val * 30 - 90) * Math.PI / 180;
-            g += `<circle cx="${cx}" cy="${cy}" r="14" fill="${dialBg}" stroke="#111" stroke-width="1"/>`;
-            g += `<circle cx="${cx}" cy="${cy-11.5}" r="1.5" fill="#ef4444"/>`;
-            g += `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ang)*11).toFixed(1)}" y2="${(cy+Math.sin(ang)*11).toFixed(1)}" stroke="${handCol}" stroke-width="2.2" stroke-linecap="round"/>`;
-            g += `<circle cx="${cx}" cy="${cy}" r="2" fill="${handCol}"/>`;
-          }
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+          const cx = ox + 26 + c * 34, cy = 26 + r * 34, ang = (cl[off + r * 3 + c] * 30 - 90) * Math.PI / 180;
+          g += `<circle cx="${cx}" cy="${cy}" r="14" fill="${dialBg}" stroke="#111" stroke-width="1"/>`;
+          g += `<circle cx="${cx}" cy="${cy-11.5}" r="1.5" fill="#ef4444"/>`;
+          g += `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ang)*11).toFixed(1)}" y2="${(cy+Math.sin(ang)*11).toFixed(1)}" stroke="${handCol}" stroke-width="2.2" stroke-linecap="round"/>`;
+          g += `<circle cx="${cx}" cy="${cy}" r="2" fill="${handCol}"/>`;
         }
-        const pinCoords = [
-          [ox+43,43, isFront?pinsUp[3]:!pinsUp[0]], [ox+77,43, isFront?pinsUp[0]:!pinsUp[3]],
-          [ox+43,77, isFront?pinsUp[2]:!pinsUp[1]], [ox+77,77, isFront?pinsUp[1]:!pinsUp[2]]
-        ];
-        for (const [px,py,up] of pinCoords) g += `<circle cx="${px}" cy="${py}" r="4.2" fill="${up?'#facc15':'#334155'}" stroke="#0f172a" stroke-width="1.2"/>`;
+        const pinCoords = [[ox+43,43,isFront?pinsUp[3]:!pinsUp[0]],[ox+77,43,isFront?pinsUp[0]:!pinsUp[3]],[ox+43,77,isFront?pinsUp[2]:!pinsUp[1]],[ox+77,77,isFront?pinsUp[1]:!pinsUp[2]]];
+        for (const [px, py, up] of pinCoords) g += `<circle cx="${px}" cy="${py}" r="4.2" fill="${up ? '#facc15' : '#334155'}" stroke="#0f172a" stroke-width="1.2"/>`;
       };
       drawSide(0, 6, '#1e3a5f', '#e2e8f0', '#0f172a', true);
       drawSide(9, 138, '#cbd5e1', '#1e293b', '#f8fafc', false);
-      return `<svg width="264" height="120" viewBox="0 0 264 120" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+      return `<svg viewBox="0 0 264 120" width="264" height="120" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     }
-
     function generateClock(mode) {
       const batch = mode === 'clock_std' ? 1 : 450;
       const seq1 = ['UR','DR','DL','UL','U','R','D','L','ALL'], seq2 = ['U','R','D','L','ALL'], pinNames = ['UR','DR','DL','UL'];
@@ -2454,7 +2205,7 @@
         const finalPins = pinNames.filter(() => Math.random() < 0.5);
         const str = seq1.map(p => p + rVal()).join(' ') + ' y2 ' + seq2.map(p => p + rVal()).join(' ') + (finalPins.length ? ' ' + finalPins.join(' ') : '');
         const cl = applyClockScramble(str).dials;
-        let solved = 0, crossSkips = 0, cornerSkips = 0, turnDist = 0;
+        let solved = 0, crossSkips = 0, cornerSkips = 0, turnDist = 0, noFlipCancels = 0;
         for (let k = 0; k < 18; k++) { if (cl[k] === 0) solved++; turnDist += Math.min(cl[k], 12 - cl[k]); }
         for (const off of [0, 9]) {
           const cVal = cl[off + 4];
@@ -2464,94 +2215,67 @@
           if (cl[off+6] === cl[off+3] && cl[off+6] === cl[off+7]) cornerSkips++;
           if (cl[off+8] === cl[off+5] && cl[off+8] === cl[off+7]) cornerSkips++;
         }
-        // FIXED: Horizontal y2 flip keeps Top(1)-Top(1) and Bottom(7)-Bottom(7), swaps Left(3)-Right(5)
-        let noFlipCancellations = 0;
+        // FIXED horizontal y2 pairs: U-U, D-D, L-R, R-L
         if (mode === 'clock_noflip') {
           for (const [fe, be] of [[1,1],[7,7],[3,5],[5,3]]) {
             const fDiff = ((cl[fe] - cl[4]) % 12 + 12) % 12;
             const bDiff = ((cl[9 + be] - cl[13]) % 12 + 12) % 12;
-            if (fDiff === bDiff) noFlipCancellations++;
+            if (fDiff === bDiff) noFlipCancels++;
           }
         }
-        const score = -crossSkips * 45 - cornerSkips * 35 - solved * 25 - noFlipCancellations * 40 + turnDist;
+        const score = -crossSkips * 45 - cornerSkips * 35 - solved * 25 - noFlipCancels * 45 + turnDist;
         if (score > bestScore) { bestScore = score; bestStr = str; }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4H. SQUARE-1 (FIXED TRUE 0-1 BFS DEQUE) ---- */
-    function createSq1() { return { top:[0,0,8,1,1,9,2,2,10,3,3,11], bot:[4,4,12,5,5,13,6,6,14,7,7,15] }; }
+    /* ---- 4H. Square-1 (EXACT 0-1 Deque BFS for cube-shape distance + parity) ---- */
+    function createSq1() { return { top: [0,0,8,1,1,9,2,2,10,3,3,11], bot: [4,4,12,5,5,13,6,6,14,7,7,15] }; }
     function rotArr(arr, shift) { const s = ((shift % 12) + 12) % 12; return arr.slice(12 - s).concat(arr.slice(0, 12 - s)); }
     function canSlice(layer) { return layer[0] !== layer[11] && layer[6] !== layer[5]; }
     function doSlice(sq) {
       const tR = sq.top.slice(6, 12).reverse(), bR = sq.bot.slice(6, 12).reverse();
       for (let i = 0; i < 6; i++) { sq.top[6 + i] = bR[i]; sq.bot[6 + i] = tR[i]; }
     }
-    function applySq1Scramble(str) {
-      const sq = createSq1();
-      const toks = (str || '').trim().split(/\s+/).filter(Boolean);
-      for (const tok of toks) {
-        if (tok === '/') { doSlice(sq); continue; }
-        const m = tok.match(/^\((-?\d+),(-?\d+)\)$/);
-        if (m) { sq.top = rotArr(sq.top, parseInt(m[1], 10)); sq.bot = rotArr(sq.bot, parseInt(m[2], 10)); }
-      }
-      return sq;
-    }
-
     let SQ1_SHAPE_TAB = null;
     function getSq1ShapeTable() {
       if (SQ1_SHAPE_TAB) return SQ1_SHAPE_TAB;
-      const shapeKey = (t, b) => {
-        let k = '';
-        for (let i = 0; i < 12; i++) k += t[i] ? '1' : '0';
-        for (let i = 0; i < 12; i++) k += b[i] ? '1' : '0';
-        return k;
-      };
-      const map = new Map();
+      const shapeKey = (t, b) => t.join('') + b.join('');
+      const dist = new Map();
+      const deque = [];
       const initT = [1,1,0,1,1,0,1,1,0,1,1,0], initB = [1,1,0,1,1,0,1,1,0,1,1,0];
-      map.set(shapeKey(initT, initB), 0);
-      // True 0-1 BFS using front/back buckets (0-cost rotations processed strictly before 1-cost slices)
-      let curLayer = [{ t: initT, b: initB }];
-      let dist = 0;
-      while (curLayer.length > 0) {
-        const nextLayer = [];
-        for (let qIdx = 0; qIdx < curLayer.length; qIdx++) {
-          const { t, b } = curLayer[qIdx];
-          for (let u = 0; u < 12; u++) {
-            const nt = rotArr(t, u);
-            let onesT = 0; for (let i = 0; i < 6; i++) if (nt[i]) onesT++;
-            if (onesT & 1) continue;
-            let streakT = 0; for (let i = 11; i >= 0 && nt[i] === 1; i--) streakT++;
-            if (streakT & 1) continue;
-            for (let v = 0; v < 12; v++) {
-              const nb = rotArr(b, v);
-              let onesB = 0; for (let i = 0; i < 6; i++) if (nb[i]) onesB++;
-              if (onesB & 1) continue;
-              let streakB = 0; for (let i = 11; i >= 0 && nb[i] === 1; i--) streakB++;
-              if (streakB & 1) continue;
-
-              const kSame = shapeKey(nt, nb);
-              if (!map.has(kSame)) {
-                map.set(kSame, dist);
-                curLayer.push({ t: nt, b: nb }); // 0-cost rotation stays in current dist bucket
-              }
-              const st = nt.slice(0, 6).concat(nb.slice(6, 12).reverse());
-              const sb = nb.slice(0, 6).concat(nt.slice(6, 12).reverse());
-              const kSlice = shapeKey(st, sb);
-              if (!map.has(kSlice)) {
-                map.set(kSlice, dist + 1);
-                nextLayer.push({ t: st, b: sb }); // 1-cost slice goes to dist+1 bucket
-              }
+      dist.set(shapeKey(initT, initB), 0);
+      deque.push({ t: initT, b: initB, d: 0 });
+      while (deque.length > 0) {
+        const { t, b, d } = deque.shift();
+        const kCur = shapeKey(t, b);
+        if (dist.get(kCur) < d) continue;
+        for (let u = 0; u < 12; u++) {
+          const nt = rotArr(t, u);
+          let onesT = 0; for (let i = 0; i < 6; i++) if (nt[i]) onesT++; if (onesT & 1) continue;
+          let stT = 0; for (let i = 11; i >= 0 && nt[i] === 1; i--) stT++; if (stT & 1) continue;
+          for (let v = 0; v < 12; v++) {
+            const nb = rotArr(b, v);
+            let onesB = 0; for (let i = 0; i < 6; i++) if (nb[i]) onesB++; if (onesB & 1) continue;
+            let stB = 0; for (let i = 11; i >= 0 && nb[i] === 1; i--) stB++; if (stB & 1) continue;
+            const kSame = shapeKey(nt, nb);
+            if (!dist.has(kSame) || d < dist.get(kSame)) {
+              dist.set(kSame, d);
+              deque.unshift({ t: nt, b: nb, d }); // 0-weight edge -> front
+            }
+            const st = nt.slice(0, 6).concat(nb.slice(6, 12).reverse());
+            const sb = nb.slice(0, 6).concat(nt.slice(6, 12).reverse());
+            const kSlice = shapeKey(st, sb);
+            if (!dist.has(kSlice) || d + 1 < dist.get(kSlice)) {
+              dist.set(kSlice, d + 1);
+              deque.push({ t: st, b: sb, d: d + 1 }); // 1-weight edge -> back
             }
           }
         }
-        curLayer = nextLayer;
-        dist++;
       }
-      SQ1_SHAPE_TAB = { map, shapeKey };
+      SQ1_SHAPE_TAB = { map: dist, shapeKey };
       return SQ1_SHAPE_TAB;
     }
-
     function sq1Parity(sq) {
       const seq = sq.top.concat(sq.bot), seen = new Uint8Array(16), corners = [], edges = [];
       for (const p of seq) if (!seen[p]) { seen[p] = 1; if (p < 8) corners.push(p); else edges.push(p - 8); }
@@ -2560,17 +2284,23 @@
       for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (edges[i] > edges[j]) inv++;
       return inv & 1;
     }
-
+    function applySq1Scramble(str) {
+      const sq = createSq1();
+      (str || '').trim().split(/\s+/).filter(Boolean).forEach(tok => {
+        if (tok === '/') { doSlice(sq); return; }
+        const m = tok.match(/^\((-?\d+),(-?\d+)\)$/);
+        if (m) { sq.top = rotArr(sq.top, parseInt(m[1], 10)); sq.bot = rotArr(sq.bot, parseInt(m[2], 10)); }
+      });
+      return sq;
+    }
     function renderSq1SVG(sq) {
       const drawLayer = (arr, cx, cy) => {
-        let g = '', i = 0; const R = 44;
+        let g = ''; const R = 44; let i = 0;
         while (i < 12) {
           const p = arr[i], isCorner = p < 8, span = isCorner ? 2 : 1;
           const a1 = (i * 30 - 90) * Math.PI / 180, a2 = ((i + span) * 30 - 90) * Math.PI / 180;
-          const x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
-          const x2 = cx + Math.cos(a2) * R, y2 = cy + Math.sin(a2) * R;
-          const fill = (p < 4 || (p >= 8 && p < 12)) ? '#ffffff' : '#ffd60a';
-          const rim = isCorner ? '#e63946' : '#00b85c';
+          const x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R, x2 = cx + Math.cos(a2) * R, y2 = cy + Math.sin(a2) * R;
+          const fill = (p < 4 || (p >= 8 && p < 12)) ? '#ffffff' : '#ffd60a', rim = isCorner ? '#e63946' : '#00b85c';
           g += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${fill}" stroke="#111" stroke-width="1"/>`;
           g += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${rim}" stroke-width="4"/>`;
           i += span;
@@ -2578,11 +2308,10 @@
         g += `<line x1="${cx}" y1="${cy-R-5}" x2="${cx}" y2="${cy+R+5}" stroke="#ff4757" stroke-width="1.6" stroke-dasharray="3,2"/>`;
         return g;
       };
-      return `<svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top,55,55)}${drawLayer(sq.bot,165,55)}</svg>`;
+      return `<svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">${drawLayer(sq.top,55,55)}${drawLayer(sq.bot,165,55)}</svg>`;
     }
-
     function generateSq1(mode) {
-      const batch = mode === 'sq1_std' ? 1 : 350;
+      const batch = mode === 'sq1_std' ? 1 : 320;
       const csp = mode === 'sq1_std' ? null : getSq1ShapeTable();
       let bestStr = '', bestScore = -1e9;
       for (let i = 0; i < batch; i++) {
@@ -2599,22 +2328,18 @@
         let score = 0;
         if (csp) {
           const k = csp.shapeKey(sq.top.map(p => p < 8 ? 1 : 0), sq.bot.map(p => p < 8 ? 1 : 0));
-          const slicesToCube = csp.map.has(k) ? csp.map.get(k) : 6;
-          const parity = sq1Parity(sq);
-          let badCO = 0;
-          for (let idx = 0; idx < 12; idx++) { if (sq.top[idx] >= 4 && sq.top[idx] < 8) badCO++; if (sq.top[idx] >= 12) badCO++; }
-          score = slicesToCube * 160 + (parity ? 65 : 0) + badCO * 6;
+          const slices = csp.map.has(k) ? csp.map.get(k) : 6;
+          score = slices * 170 + (sq1Parity(sq) ? 80 : 0);
         }
         if (score > bestScore) { bestScore = score; bestStr = parts.join(' '); }
       }
-      return bestStr;
+      return { scramble: bestStr };
     }
 
-    /* ---- 4I. MEGAMINX (70-MOVE POCHMANN + VISUAL SCRAMBLE PREVIEW) ---- */
-    const MEGA_COLORS = ['#ffffff','#009b48','#b90000','#0045ad','#ffd500','#8b5cf6','#94a3b8','#ff5900','#ec4899','#14b8a6','#84cc16','#facc15'];
+    /* ---- 4I. Megaminx (70-move Pochmann) ---- */
     function createMegaminx() { return Array.from({ length: 12 }, (_, f) => new Uint8Array(11).fill(f)); }
     function rotMegaFace(m, f, steps) {
-      const s = ((steps % 5) + 5) % 5; if (s === 0) return;
+      const s = ((steps % 5) + 5) % 5; if (!s) return;
       const old = Uint8Array.from(m[f]);
       for (let i = 0; i < 5; i++) { m[f][(i + s) % 5] = old[i]; m[f][5 + ((i + s) % 5)] = old[5 + i]; }
     }
@@ -2623,96 +2348,86 @@
       for (let i = 4; i > 0; i--) m[items[i][0]][items[i][1]] = m[items[i - 1][0]][items[i - 1][1]];
       m[items[0][0]][items[0][1]] = last;
     }
-    function applyMegaU(m, prime) {
-      rotMegaFace(m, 0, prime ? -1 : 1);
-      const c0 = [[1,0],[5,0],[4,0],[3,0],[2,0]], e0 = [[1,5],[5,5],[4,5],[3,5],[2,5]], c1 = [[1,1],[5,1],[4,1],[3,1],[2,1]];
-      if (prime) { c0.reverse(); e0.reverse(); c1.reverse(); }
-      cyc5(m, c0); cyc5(m, e0); cyc5(m, c1);
-    }
-    function applyMegaR(m, plus) {
-      const dir = plus ? 1 : -1;
-      rotMegaFace(m, 2, dir); rotMegaFace(m, 7, dir); rotMegaFace(m, 8, -dir);
-      for (let k = 0; k < 5; k++) {
-        const cA = [[0,k],[2,k],[7,k],[8,k],[4,k]], eA = [[0,5+k],[2,5+k],[7,5+k],[8,5+k],[4,5+k]];
-        if (!plus) { cA.reverse(); eA.reverse(); } cyc5(m, cA); cyc5(m, eA);
-      }
-      const centers = [[0,10],[2,10],[7,10],[8,10],[4,10]];
-      if (!plus) centers.reverse(); cyc5(m, centers);
-    }
-    function applyMegaD(m, plus) {
-      const dir = plus ? 1 : -1;
-      rotMegaFace(m, 6, dir);
-      for (let k = 0; k < 5; k++) {
-        const cA = [[11,k],[7,k],[8,k],[9,k],[10,k]], eA = [[11,5+k],[7,5+k],[8,5+k],[9,5+k],[10,5+k]];
-        if (!plus) { cA.reverse(); eA.reverse(); } cyc5(m, cA); cyc5(m, eA);
-      }
-      const centers = [[11,10],[7,10],[8,10],[9,10],[10,10]];
-      if (!plus) centers.reverse(); cyc5(m, centers);
-    }
-    function renderMegaSVGFromStr(str) {
+    function applyMegaScramble(str) {
       const mega = createMegaminx();
       (str || '').trim().split(/\s+/).filter(Boolean).forEach(tok => {
-        if (tok === 'R++') applyMegaR(mega, true);
-        else if (tok === 'R--') applyMegaR(mega, false);
-        else if (tok === 'D++') applyMegaD(mega, true);
-        else if (tok === 'D--') applyMegaD(mega, false);
-        else if (tok === 'U') applyMegaU(mega, false);
-        else if (tok === "U'") applyMegaU(mega, true);
+        if (tok === 'R++' || tok === 'R--') {
+          const plus = tok === 'R++', dir = plus ? 1 : -1;
+          rotMegaFace(mega, 2, dir); rotMegaFace(mega, 7, dir); rotMegaFace(mega, 8, -dir);
+          for (let k = 0; k < 5; k++) {
+            const cA = [[0,k],[2,k],[7,k],[8,k],[4,k]], eA = [[0,5+k],[2,5+k],[7,5+k],[8,5+k],[4,5+k]];
+            if (!plus) { cA.reverse(); eA.reverse(); } cyc5(mega, cA); cyc5(mega, eA);
+          }
+          const ct = [[0,10],[2,10],[7,10],[8,10],[4,10]]; if (!plus) ct.reverse(); cyc5(mega, ct);
+        } else if (tok === 'D++' || tok === 'D--') {
+          const plus = tok === 'D++', dir = plus ? 1 : -1;
+          rotMegaFace(mega, 6, dir);
+          for (let k = 0; k < 5; k++) {
+            const cA = [[11,k],[7,k],[8,k],[9,k],[10,k]], eA = [[11,5+k],[7,5+k],[8,5+k],[9,5+k],[10,5+k]];
+            if (!plus) { cA.reverse(); eA.reverse(); } cyc5(mega, cA); cyc5(mega, eA);
+          }
+          const ct = [[11,10],[7,10],[8,10],[9,10],[10,10]]; if (!plus) ct.reverse(); cyc5(mega, ct);
+        } else if (tok === 'U' || tok === "U'") {
+          const prime = tok === "U'";
+          rotMegaFace(mega, 0, prime ? -1 : 1);
+          const s0 = [[1,0],[5,0],[4,0],[3,0],[2,0]], e0 = [[1,5],[5,5],[4,5],[3,5],[2,5]], s1 = [[1,1],[5,1],[4,1],[3,1],[2,1]];
+          if (prime) { s0.reverse(); e0.reverse(); s1.reverse(); } cyc5(mega, s0); cyc5(mega, e0); cyc5(mega, s1);
+        }
       });
+      return mega;
+    }
+    function renderMegaminxSVG(mega) {
       const drawPent = (cx, cy, r, fi) => {
-        const f = mega[fi], pts = []; let g = '';
+        const f = mega[fi], pts = [];
         for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
-        g += `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="#111827" stroke="#111" stroke-width="1"/>`;
+        let g = `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="#111827" stroke="#111" stroke-width="1"/>`;
         for (let i = 0; i < 5; i++) {
-          const p1 = pts[i], p2 = pts[(i + 1) % 5], mx = (p1[0]+p2[0])/2, my = (p1[1]+p2[1])/2;
+          const p1 = pts[i], p2 = pts[(i + 1) % 5], mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
           g += `<circle cx="${((cx+p1[0]*2)/3).toFixed(1)}" cy="${((cy+p1[1]*2)/3).toFixed(1)}" r="${(r*0.21).toFixed(1)}" fill="${MEGA_COLORS[f[i]]}" stroke="#111" stroke-width="0.6"/>`;
           g += `<circle cx="${((cx+mx*2)/3).toFixed(1)}" cy="${((cy+my*2)/3).toFixed(1)}" r="${(r*0.18).toFixed(1)}" fill="${MEGA_COLORS[f[5+i]]}" stroke="#111" stroke-width="0.6"/>`;
         }
-        g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r*0.34).toFixed(1)}" fill="${MEGA_COLORS[f[10]]}" stroke="#111" stroke-width="0.8"/>`;
-        return g;
+        return g + `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r*0.34).toFixed(1)}" fill="${MEGA_COLORS[f[10]]}" stroke="#111" stroke-width="0.8"/>`;
       };
-      let svg = drawPent(62, 62, 19, 0);
-      for (let i = 0; i < 5; i++) { const a = (i*72-90)*Math.PI/180; svg += drawPent(62+Math.cos(a)*36, 62+Math.sin(a)*36, 19, i+1); }
-      svg += drawPent(186, 62, 19, 6);
-      for (let i = 0; i < 5; i++) { const a = (i*72+90)*Math.PI/180; svg += drawPent(186+Math.cos(a)*36, 62+Math.sin(a)*36, 19, i+7); }
-      return `<svg width="248" height="124" viewBox="0 0 248 124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+      let svg = drawPent(62, 62, 19, 0) + drawPent(186, 62, 19, 6);
+      for (let i = 0; i < 5; i++) {
+        const a1 = (i * 72 - 90) * Math.PI / 180, a2 = (i * 72 + 90) * Math.PI / 180;
+        svg += drawPent(62 + Math.cos(a1) * 36, 62 + Math.sin(a1) * 36, 19, i + 1);
+        svg += drawPent(186 + Math.cos(a2) * 36, 62 + Math.sin(a2) * 36, 19, i + 7);
+      }
+      return `<svg viewBox="0 0 248 124" width="248" height="124" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
     }
     function generateMegaminx() {
       const lines = [];
       for (let l = 0; l < 7; l++) {
         const row = [];
         for (let k = 0; k < 5; k++) { row.push(Math.random() < 0.5 ? 'R++' : 'R--'); row.push(Math.random() < 0.5 ? 'D++' : 'D--'); }
-        row.push(Math.random() < 0.5 ? 'U' : "U'");
+        row.push(Math.random() >= 0.5 ? "U'" : 'U');
         lines.push(row.join(' '));
       }
-      return lines.join('\n');
+      return { scramble: lines.join('\n') };
     }
 
-    function generateScrambleText(modeId, puzzle, mbldCount) {
-      if (puzzle === '3x3') return { scramble: generate3x3(modeId) };
-      if (puzzle === '2x2') return { scramble: generate2x2(modeId) };
-      if (puzzle === '4x4') return { scramble: generateBigCube(4, modeId) };
-      if (puzzle === '5x5') return { scramble: generateBigCube(5, modeId) };
-      if (puzzle === '6x6') return { scramble: generateBigCube(6, modeId) };
-      if (puzzle === '7x7') return { scramble: generateBigCube(7, modeId) };
-      if (puzzle === 'pyra') return { scramble: generatePyra(modeId) };
-      if (puzzle === 'skewb') return { scramble: generateSkewb(modeId) };
-      if (puzzle === 'clock') return { scramble: generateClock(modeId) };
-      if (puzzle === 'sq1') return { scramble: generateSq1(modeId) };
-      if (puzzle === 'mega') return { scramble: generateMegaminx() };
+    function generateForMode(modeId, puzzle, mbldCount) {
+      if (puzzle === '3x3') return generate3x3(modeId);
+      if (puzzle === '2x2') return generate2x2(modeId);
+      if (puzzle === '4x4') return generateBigCube(4, modeId);
+      if (puzzle === '5x5') return generateBigCube(5, modeId);
+      if (puzzle === '6x6') return generateBigCube(6, modeId);
+      if (puzzle === '7x7') return generateBigCube(7, modeId);
+      if (puzzle === 'pyra') return generatePyra(modeId);
+      if (puzzle === 'skewb') return generateSkewb(modeId);
+      if (puzzle === 'clock') return generateClock(modeId);
+      if (puzzle === 'sq1') return generateSq1(modeId);
+      if (puzzle === 'mega') return generateMegaminx();
       if (puzzle === 'mbld') {
         const count = mbldCount || 3;
         const subMode = modeId === 'mbld_m2op' ? 'bld_m2op' : 'bld_3style';
-        const subBatch = count > 6 ? 1800 : 2800;
+        const subBatch = count > 6 ? 2000 : 3200;
         const cubes = [];
-        for (let i = 0; i < count; i++) cubes.push(generate3x3(subMode, subBatch));
-        return {
-          isMbld: true,
-          cubes,
-          scramble: cubes.map((s, idx) => `Cube ${idx + 1}: ${s}`).join('\n')
-        };
+        for (let i = 0; i < count; i++) cubes.push(generate3x3(subMode, subBatch).scramble);
+        return { isMbld: true, cubes, scramble: cubes.map((s, idx) => `Cube ${idx + 1}: ${s}`).join('\n') };
       }
-      return { scramble: generate3x3('cfop_wy') };
+      return generate3x3('cfop_wy');
     }
 
     function renderSVGForScramble(puzzle, scrambleStr) {
@@ -2727,101 +2442,67 @@
       if (puzzle === 'skewb') return renderSkewbSVG(applySkewbScramble(scrambleStr));
       if (puzzle === 'clock') return renderClockSVG(applyClockScramble(scrambleStr));
       if (puzzle === 'sq1') return renderSq1SVG(applySq1Scramble(scrambleStr));
-      if (puzzle === 'mega') return renderMegaSVGFromStr(scrambleStr);
+      if (puzzle === 'mega') return renderMegaminxSVG(applyMegaScramble(scrambleStr));
       return '';
     }
 
-    return { generateScrambleText, renderSVGForScramble };
+    return { generateForMode, renderSVGForScramble };
   }
 
-  const ENGINE = createScrambleEngine();
+  const ENGINE = createEngineCore();
 
-  /* ============================================================================
-   * 5. INLINE BLOB-URL WEB WORKER (ZERO MAIN-THREAD FREEZE) + SYNC FALLBACK
-   * ============================================================================ */
+  /* ---- Inline Blob-URL Web Worker (sandbox-safe synchronous fallback) ---- */
   let scrambleWorker = null;
   let workerReqId = 0;
   const workerCallbacks = new Map();
-  const prefetchedQueue = new Map(); // key: `${modeId}|${mbldCount}` -> array of scramble objs
-
-  function initScrambleWorker() {
-    try {
-      const workerCode = `
-        const createScrambleEngine = ${createScrambleEngine.toString()};
-        const ENGINE = createScrambleEngine();
-        self.onmessage = (e) => {
-          const { id, modeId, puzzle, mbldCount } = e.data;
-          try {
-            const result = ENGINE.generateScrambleText(modeId, puzzle, mbldCount);
-            self.postMessage({ id, result });
-          } catch (err) {
-            self.postMessage({ id, error: String(err) });
-          }
-        };
-      `;
-      const blob = new Blob([workerCode], { type: 'application/javascript' });
-      scrambleWorker = new Worker(URL.createObjectURL(blob));
-      scrambleWorker.onmessage = (e) => {
-        const { id, result } = e.data || {};
-        const cb = workerCallbacks.get(id);
-        if (cb) { workerCallbacks.delete(id); cb(result); }
+  try {
+    const workerSrc = `
+      const ENGINE = (${createEngineCore.toString()})();
+      self.onmessage = (e) => {
+        const { id, modeId, puzzle, mbldCount } = e.data;
+        const result = ENGINE.generateForMode(modeId, puzzle, mbldCount);
+        self.postMessage({ id, result });
       };
-      scrambleWorker.onerror = () => { scrambleWorker = null; };
-    } catch (_) {
-      scrambleWorker = null;
-    }
+    `;
+    const blob = new Blob([workerSrc], { type: 'application/javascript' });
+    scrambleWorker = new Worker(URL.createObjectURL(blob));
+    scrambleWorker.onmessage = (e) => {
+      const { id, result } = e.data;
+      const cb = workerCallbacks.get(id);
+      if (cb) { workerCallbacks.delete(id); cb(result); }
+    };
+    scrambleWorker.onerror = () => { scrambleWorker = null; };
+  } catch (_) {
+    scrambleWorker = null;
   }
-  initScrambleWorker();
 
-  function setWorkerBusy(busy) {
-    const pill = document.getElementById('workerPill');
-    if (pill) pill.classList.toggle('busy', !!busy);
-  }
-
-  function requestScrambleAsync(modeId, mbldCount) {
+  function requestScrambleAsync(modeId, cb) {
     const info = getModeInfo(modeId);
-    if (!scrambleWorker) {
-      return Promise.resolve(ENGINE.generateScrambleText(modeId, info.puzzle, mbldCount));
-    }
-    return new Promise((resolve) => {
+    const mbldCount = state.settings.mbldCount || 3;
+    if (scrambleWorker) {
       const id = ++workerReqId;
-      workerCallbacks.set(id, (res) => resolve(res || ENGINE.generateScrambleText(modeId, info.puzzle, mbldCount)));
+      workerCallbacks.set(id, cb);
       scrambleWorker.postMessage({ id, modeId, puzzle: info.puzzle, mbldCount });
-    });
-  }
-
-  function prefetchNext(modeId, mbldCount) {
-    const key = `${modeId}|${mbldCount}`;
-    const q = prefetchedQueue.get(key) || [];
-    if (q.length >= 1) return;
-    requestScrambleAsync(modeId, mbldCount).then((obj) => {
-      const cur = prefetchedQueue.get(key) || [];
-      if (cur.length < 2) { cur.push(obj); prefetchedQueue.set(key, cur); }
-    });
+    } else {
+      setTimeout(() => cb(ENGINE.generateForMode(modeId, info.puzzle, mbldCount)), 0);
+    }
   }
 
   /* ============================================================================
-   * 6. PERSISTENCE & STATE (CLEAN localStorage — NO RAW SVG XML)
+   * 5. PERSISTENCE & STATE (NO raw SVG XML stored in localStorage)
    * ============================================================================ */
   const STORAGE_KEY = 'nightmare_timer_v6';
 
-  function stripSvgFromState(sObj) {
-    if (!sObj || !Array.isArray(sObj.sessions)) return sObj;
-    sObj.sessions.forEach(sess => {
-      if (Array.isArray(sess.solves)) {
-        sess.solves.forEach(sv => { if ('svg' in sv) delete sv.svg; });
-      }
-    });
-    return sObj;
-  }
-
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nightmare_timer_v5') || localStorage.getItem('nightmare_timer_v4');
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nightmare_timer_v5');
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
-          return stripSvgFromState(parsed);
+          parsed.sessions.forEach(s => {
+            if (Array.isArray(s.solves)) s.solves.forEach(sv => { delete sv.svg; });
+          });
+          return parsed;
         }
       }
     } catch (_) {}
@@ -2845,16 +2526,8 @@
 
   let state = loadState();
   state.settings = Object.assign({
-    theme: 'obsidian_night',
-    inspection: false,
-    sound: false,
-    voice: true,
-    showScramble: true,
-    hideSolving: true,
-    typingMode: false,
-    millis: false,
-    anyKeyStop: false,
-    mbldCount: 3
+    theme: 'obsidian_night', inspection: false, sound: false, voice: true,
+    showScramble: true, hideSolving: true, typingMode: false, millis: false, anyKeyStop: false, mbldCount: 3
   }, state.settings || {});
 
   function saveState() {
@@ -2868,63 +2541,33 @@
   }
 
   /* ============================================================================
-   * 7. THEME, DATE FORMATTING, TOASTS & MODAL HELPERS
+   * 6. THEME, TOASTS & MODAL HELPERS
    * ============================================================================ */
   function isLightHex(hex) {
     const h = hex.replace('#', '');
-    const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+    return (0.299 * parseInt(h.slice(0,2),16) + 0.587 * parseInt(h.slice(2,4),16) + 0.114 * parseInt(h.slice(4,6),16)) > 165;
   }
-
   function applyTheme(themeId) {
     const t = THEMES.find(x => x.id === themeId) || THEMES[0];
     const r = document.documentElement.style;
     r.setProperty('--bg', t.bg); r.setProperty('--surface', t.s1); r.setProperty('--surface2', t.s2);
     r.setProperty('--border', t.bd); r.setProperty('--text', t.tx); r.setProperty('--muted', t.mu);
     r.setProperty('--accent', t.ac); r.setProperty('--accent-fg', isLightHex(t.ac) ? '#0b0d12' : '#ffffff');
-    r.setProperty('--accent-glow', t.ac + '2e'); r.setProperty('--pattern-col', t.bd + (t.surf === 'scanline' ? '26' : '48'));
-    r.setProperty('--radius', (t.rad || 8) + 'px'); r.setProperty('--radius-sm', Math.max(2, (t.rad || 8) - 2) + 'px');
+    r.setProperty('--accent-glow', t.ac + '2e');
+    r.setProperty('--pattern-col', t.bd + (t.surf === 'scanline' ? '26' : '48'));
+    r.setProperty('--radius', (t.rad || 8) + 'px');
+    r.setProperty('--radius-sm', Math.max(2, (t.rad || 8) - 2) + 'px');
     r.setProperty('--timer-font', t.font === 'sans' ? 'var(--font-sans)' : 'var(--font-mono)');
     document.body.classList.remove('surf-flat','surf-vignette','surf-grid','surf-dots','surf-scanline','alg-card','alg-strip','alg-pill','alg-underline','alg-terminal','net-framed','net-minimal');
-    document.body.classList.add(`surf-${t.surf || 'flat'}`, `alg-${t.alg || 'card'}`, `net-${t.net || 'framed'}`);
+    document.body.classList.add(`surf-${t.surf||'flat'}`, `alg-${t.alg||'card'}`, `net-${t.net||'framed'}`);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t.bg);
   }
-
-  function formatFullDateTime(ts) {
-    if (!ts) return '';
-    try {
-      return new Date(ts).toLocaleString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-      });
-    } catch (_) { return ''; }
-  }
-
-  function formatShortDate(ts) {
-    if (!ts) return '';
-    try {
-      const d = new Date(ts);
-      const day = d.getDate();
-      const mon = d.toLocaleString(undefined, { month: 'short' });
-      const time = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: true });
-      return `${day} ${mon} ${time}`;
-    } catch (_) { return ''; }
-  }
-
   function showToast(msg) {
-    const box = document.getElementById('toastContainer');
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.textContent = msg;
-    box.appendChild(el);
+    const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+    document.getElementById('toastContainer').appendChild(el);
     setTimeout(() => el.remove(), 2500);
   }
-
   let dialogResolve = null;
   function customConfirm(title, message) {
     return new Promise(resolve => {
@@ -2944,101 +2587,86 @@
   });
   function isAnyModalOpen() { return !!document.querySelector('.modal-backdrop.open'); }
 
-  function copyTextSafe(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast('Scramble copied')).catch(() => fallbackCopy(text));
-    } else {
-      fallbackCopy(text);
-    }
-  }
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast('Scramble copied'); } catch (_) {}
-    ta.remove();
-  }
-
   /* ============================================================================
-   * 8. TIME FORMATTING, DELTAS & WCA STATS
+   * 7. TIME, 12-HOUR AM/PM DATE FORMATTING, DELTAS & STATS
    * ============================================================================ */
   function effectiveMs(solve) {
     if (!solve || solve.penalty === 'DNF') return Infinity;
     return solve.timeMs + (solve.penalty === '+2' ? 2000 : 0);
   }
-
   function formatMs(ms, showSign = false) {
     if (!Number.isFinite(ms)) return 'DNF';
     const sign = ms < 0 ? '-' : (showSign && ms > 0 ? '+' : '');
     const abs = Math.abs(ms);
     if (state.settings.millis) {
-      const totalMs = Math.round(abs), frac = totalMs % 1000;
-      const totalSec = Math.floor(totalMs / 1000), sec = totalSec % 60, min = Math.floor(totalSec / 60);
-      const fracStr = String(frac).padStart(3, '0');
-      return min > 0 ? `${sign}${min}:${String(sec).padStart(2, '0')}.${fracStr}` : `${sign}${sec}.${fracStr}`;
+      const totalMs = Math.round(abs), frac = totalMs % 1000, totalSec = Math.floor(totalMs / 1000), sec = totalSec % 60, min = Math.floor(totalSec / 60);
+      return min > 0 ? `${sign}${min}:${String(sec).padStart(2,'0')}.${String(frac).padStart(3,'0')}` : `${sign}${sec}.${String(frac).padStart(3,'0')}`;
     }
-    const totalCs = Math.round(abs / 10), cs = totalCs % 100;
-    const totalSec = Math.floor(totalCs / 100), sec = totalSec % 60, min = Math.floor(totalSec / 60);
-    const csStr = String(cs).padStart(2, '0');
-    return min > 0 ? `${sign}${min}:${String(sec).padStart(2, '0')}.${csStr}` : `${sign}${sec}.${csStr}`;
+    const totalCs = Math.round(abs / 10), cs = totalCs % 100, totalSec = Math.floor(totalCs / 100), sec = totalSec % 60, min = Math.floor(totalSec / 60);
+    return min > 0 ? `${sign}${min}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}` : `${sign}${sec}.${String(cs).padStart(2,'0')}`;
   }
-
   function formatSolveDisplay(solve) {
     if (!solve) return '0.00';
     if (solve.penalty === 'DNF') return 'DNF';
     return formatMs(effectiveMs(solve)) + (solve.penalty === '+2' ? '+' : '');
   }
-
+  function formatFullDateTime(ts) {
+    if (!ts) return '';
+    try {
+      return new Date(ts).toLocaleString(undefined, {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    } catch (_) { return ''; }
+  }
   function formatDelta(curSolve, prevSolve) {
     if (!curSolve || !prevSolve) return null;
     const cEff = effectiveMs(curSolve), pEff = effectiveMs(prevSolve);
     if (!Number.isFinite(cEff) || !Number.isFinite(pEff)) return null;
     const diff = cEff - pEff, absSec = Math.abs(diff) / 1000;
-    const body = absSec >= 60 ? `${Math.floor(absSec / 60)}m ${(absSec % 60).toFixed(2).padStart(5, '0')}s` : `${absSec.toFixed(2)}s`;
+    const body = absSec >= 60 ? `${Math.floor(absSec/60)}m ${(absSec%60).toFixed(2).padStart(5,'0')}s` : `${absSec.toFixed(2)}s`;
     if (diff < -4) return { text: `(-${body})`, cls: 'faster' };
     if (diff > 4) return { text: `(+${body})`, cls: 'slower' };
     return { text: `(0.00s)`, cls: 'tied' };
   }
-
   function calcWcaAverage(solves, n) {
     if (solves.length < n) return null;
     const slice = solves.slice(-n).map(effectiveMs);
-    const dnfCount = slice.filter(v => !Number.isFinite(v)).length;
     const trim = n >= 100 ? Math.ceil(n * 0.05) : 1;
-    if (dnfCount > trim) return Infinity;
+    if (slice.filter(v => !Number.isFinite(v)).length > trim) return Infinity;
     const sorted = slice.slice().sort((a, b) => a - b);
     const kept = sorted.slice(trim, n - trim);
-    return kept.reduce((acc, v) => acc + v, 0) / kept.length;
+    return kept.reduce((a, b) => a + b, 0) / kept.length;
   }
-
   function calcStats(solves) {
     const valid = solves.map(effectiveMs).filter(Number.isFinite);
     return {
       best: valid.length ? Math.min(...valid) : null,
       mean: valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null,
-      ao5: calcWcaAverage(solves, 5),
-      ao12: calcWcaAverage(solves, 12),
-      ao100: calcWcaAverage(solves, 100),
-      ao500: calcWcaAverage(solves, 500)
+      ao5: calcWcaAverage(solves, 5), ao12: calcWcaAverage(solves, 12),
+      ao100: calcWcaAverage(solves, 100), ao500: calcWcaAverage(solves, 500)
     };
   }
 
   /* ============================================================================
-   * 9. PER-SESSION SCRAMBLE HISTORY & ASYNC RENDERING
+   * 8. PER-SESSION SCRAMBLE HISTORY & ASYNC RENDERING
    * ============================================================================ */
+  const sessionHistories = new Map();
   let currentScrambleObj = null;
   let mbldActiveIdx = 0;
-  const sessionHistories = new Map(); // sessionId -> { list: [], idx: -1 }
 
-  function getHist(sessionId) {
-    if (!sessionHistories.has(sessionId)) sessionHistories.set(sessionId, { list: [], idx: -1 });
-    return sessionHistories.get(sessionId);
+  function getHistoryObj(sessId) {
+    if (!sessionHistories.has(sessId)) sessionHistories.set(sessId, { list: [], idx: -1 });
+    return sessionHistories.get(sessId);
   }
 
   function applyScrambleObj(obj, fromHistory = false) {
     const sess = getActiveSession();
-    const h = getHist(sess.id);
+    const h = getHistoryObj(sess.id);
     currentScrambleObj = obj;
     if (!fromHistory) {
       if (h.idx < h.list.length - 1) h.list = h.list.slice(0, h.idx + 1);
@@ -3050,32 +2678,20 @@
     const prevBtn = document.getElementById('btnPrevScramble');
     if (prevBtn) prevBtn.disabled = h.idx <= 0;
     renderScramble();
-    prefetchNext(sess.mode, state.settings.mbldCount || 3);
   }
 
-  function setNewScramble(forcedObj = null, fromHistory = false) {
-    if (forcedObj) { applyScrambleObj(forcedObj, fromHistory); return; }
+  function setNewScramble(forcedObj = null) {
+    if (forcedObj) { applyScrambleObj(forcedObj, false); return; }
     const sess = getActiveSession();
-    const mbldCount = state.settings.mbldCount || 3;
-    const key = `${sess.mode}|${mbldCount}`;
-    const q = prefetchedQueue.get(key);
-    if (q && q.length > 0) {
-      const next = q.shift();
-      applyScrambleObj(next, false);
-      return;
-    }
-    setWorkerBusy(true);
-    const reqSessId = sess.id, reqMode = sess.mode;
-    requestScrambleAsync(reqMode, mbldCount).then((obj) => {
-      setWorkerBusy(false);
-      if (getActiveSession().id === reqSessId && getActiveSession().mode === reqMode) {
-        applyScrambleObj(obj, false);
-      }
+    const targetId = sess.id, targetMode = sess.mode;
+    requestScrambleAsync(targetMode, (obj) => {
+      if (getActiveSession().id !== targetId) return;
+      applyScrambleObj(obj, false);
     });
   }
 
   function prevScramble() {
-    const h = getHist(getActiveSession().id);
+    const h = getHistoryObj(getActiveSession().id);
     if (h.idx <= 0) return;
     h.idx--;
     applyScrambleObj(h.list[h.idx], true);
@@ -3096,60 +2712,51 @@
       scrEl.textContent = currentScrambleObj.scramble;
     } else {
       mbldBar.classList.remove('visible');
-      const len = (currentScrambleObj.scramble || '').length;
+      const len = currentScrambleObj.scramble.length;
       scrEl.className = info.puzzle === 'mega' ? 'scramble-string mega-lines' : (len > 95 ? 'scramble-string compact-long' : 'scramble-string');
-      scrEl.textContent = currentScrambleObj.scramble || '';
+      scrEl.textContent = currentScrambleObj.scramble;
     }
 
     const svgPanel = document.getElementById('svgPreviewPanel');
     const svgBox = document.getElementById('svgPreviewBox');
     if (state.settings.showScramble) {
       svgPanel.classList.remove('hidden');
-      const targetStr = (currentScrambleObj.isMbld && currentScrambleObj.cubes[mbldActiveIdx])
+      const targetScr = (currentScrambleObj.isMbld && currentScrambleObj.cubes[mbldActiveIdx])
         ? currentScrambleObj.cubes[mbldActiveIdx]
         : currentScrambleObj.scramble;
-      svgBox.innerHTML = ENGINE.renderSVGForScramble(info.puzzle, targetStr);
+      svgBox.innerHTML = ENGINE.renderSVGForScramble(info.puzzle, targetScr);
     } else {
       svgPanel.classList.add('hidden');
     }
   }
 
   /* ============================================================================
-   * 10. SIDEBAR, DROPDOWNS & SOLVE INSPECTOR RENDERING
+   * 9. SIDEBAR, DROPDOWNS & SOLVE INSPECTOR
    * ============================================================================ */
   function populateModeDropdowns() {
-    const modeSel = document.getElementById('modeSelect');
-    modeSel.innerHTML = '';
+    const modeSel = document.getElementById('modeSelect'); modeSel.innerHTML = '';
     EVENT_GROUPS.forEach(grp => {
-      const og = document.createElement('optgroup');
-      og.label = grp.event;
+      const og = document.createElement('optgroup'); og.label = grp.event;
       grp.modes.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m.id; opt.textContent = m.name;
-        og.appendChild(opt);
+        const opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.name; og.appendChild(opt);
       });
       modeSel.appendChild(og);
     });
 
-    const mbldSel = document.getElementById('mbldCountSelect');
-    mbldSel.innerHTML = '';
+    const mbldSel = document.getElementById('mbldCountSelect'); mbldSel.innerHTML = '';
     for (let i = 2; i <= 20; i++) {
-      const opt = document.createElement('option');
-      opt.value = String(i); opt.textContent = `${i} Cubes`;
-      mbldSel.appendChild(opt);
+      const opt = document.createElement('option'); opt.value = String(i); opt.textContent = `${i} Cubes`; mbldSel.appendChild(opt);
     }
     mbldSel.value = String(state.settings.mbldCount || 3);
 
-    const grid = document.getElementById('eventCardsGrid');
-    grid.innerHTML = '';
+    const grid = document.getElementById('eventCardsGrid'); grid.innerHTML = '';
     EVENT_GROUPS.forEach(grp => {
       const card = document.createElement('div'); card.className = 'event-card';
       const title = document.createElement('div'); title.className = 'event-card-title'; title.textContent = grp.event;
       card.appendChild(title);
       const btns = document.createElement('div'); btns.className = 'event-card-btns';
       grp.modes.forEach(m => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'btn mode-pick-btn'; b.textContent = m.name;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn mode-pick-btn'; b.textContent = m.name;
         b.addEventListener('click', () => { createSessionForMode(m.id); document.getElementById('newSessionModal').classList.remove('open'); });
         btns.appendChild(b);
       });
@@ -3158,51 +2765,33 @@
   }
 
   function createSessionForMode(modeId) {
-    const info = getModeInfo(modeId);
+    const info = getModeInfo(modeId), base = info.name;
     const existing = new Set(state.sessions.map(s => s.name));
-    let name = info.name, idx = 2;
-    while (existing.has(name)) name = `${info.name} ${idx++}`;
+    let name = base, idx = 2;
+    while (existing.has(name)) name = `${base} ${idx++}`;
     const newSess = { id: 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, mode: modeId, solves: [] };
     state.sessions.push(newSess);
     state.activeSessionId = newSess.id;
-    saveState(); setNewScramble(); syncUI();
-    showToast(`Created ${name}`);
-  }
-
-  function syncLatestReadout() {
-    const sess = getActiveSession();
-    if (!sess.solves.length) {
-      readoutEl.textContent = '0.00';
-      deltaEl.className = 'timer-delta';
-      return;
-    }
-    const latest = sess.solves[sess.solves.length - 1];
-    readoutEl.textContent = formatSolveDisplay(latest);
-    const prev = sess.solves.length >= 2 ? sess.solves[sess.solves.length - 2] : null;
-    const d = formatDelta(latest, prev);
-    if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; }
-    else deltaEl.className = 'timer-delta';
+    saveState();
+    setNewScramble();
+    syncUI();
+    showToast(`Started session: ${name}`);
   }
 
   function renderSidebar() {
     const sess = getActiveSession();
-    const sessSel = document.getElementById('sessionSelect');
-    sessSel.innerHTML = '';
+    const sessSel = document.getElementById('sessionSelect'); sessSel.innerHTML = '';
     state.sessions.forEach(s => {
-      const opt = document.createElement('option'); opt.value = s.id; opt.textContent = s.name;
-      sessSel.appendChild(opt);
+      const opt = document.createElement('option'); opt.value = s.id; opt.textContent = s.name; sessSel.appendChild(opt);
     });
     sessSel.value = sess.id;
     document.getElementById('modeSelect').value = sess.mode;
     document.getElementById('btnDeleteSession').disabled = state.sessions.length <= 1;
 
     const isBld = getModeInfo(sess.mode).bld;
-    const inspBtn = document.getElementById('btnSidebarInspect');
-    const inspState = document.getElementById('sidebarInspectState');
-    const sndBtn = document.getElementById('btnSidebarSound');
+    const inspBtn = document.getElementById('btnSidebarInspect'), inspState = document.getElementById('sidebarInspectState'), sndBtn = document.getElementById('btnSidebarSound');
     if (isBld) {
-      inspBtn.classList.add('locked-bld'); inspBtn.classList.remove('active-pill');
-      inspState.textContent = 'OFF (BLD)'; sndBtn.classList.add('hidden');
+      inspBtn.classList.add('locked-bld'); inspBtn.classList.remove('active-pill'); inspState.textContent = 'OFF (BLD)'; sndBtn.classList.add('hidden');
     } else {
       inspBtn.classList.remove('locked-bld');
       inspBtn.classList.toggle('active-pill', !!state.settings.inspection);
@@ -3212,8 +2801,7 @@
     sndBtn.textContent = state.settings.sound ? '🔊' : '🔇';
     sndBtn.classList.toggle('active-pill', !!state.settings.sound);
 
-    const typingBtn = document.getElementById('btnSidebarTyping');
-    const typingState = document.getElementById('sidebarTypingState');
+    const typingBtn = document.getElementById('btnSidebarTyping'), typingState = document.getElementById('sidebarTypingState');
     typingBtn.classList.toggle('active-pill', !!state.settings.typingMode);
     typingState.textContent = state.settings.typingMode ? 'ON' : 'OFF';
 
@@ -3228,36 +2816,27 @@
     document.getElementById('liveAo12').textContent = st.ao12 === null ? '-' : formatMs(st.ao12);
     document.getElementById('solveCount').textContent = String(sess.solves.length);
 
-    const list = document.getElementById('solvesList');
-    list.innerHTML = '';
+    const list = document.getElementById('solvesList'); list.innerHTML = '';
     if (!sess.solves.length) {
       const empty = document.createElement('div'); empty.className = 'empty-history';
-      empty.textContent = 'No solves yet. Hold SPACEBAR to start.';
-      list.appendChild(empty);
-      return;
+      empty.textContent = 'No solves yet. Hold SPACEBAR to start.'; list.appendChild(empty); return;
     }
 
     for (let i = sess.solves.length - 1; i >= 0; i--) {
-      const sv = sess.solves[i], prev = i > 0 ? sess.solves[i - 1] : null;
-      const eff = effectiveMs(sv);
+      const sv = sess.solves[i], prev = i > 0 ? sess.solves[i - 1] : null, eff = effectiveMs(sv);
       const isPb = st.best !== null && Number.isFinite(eff) && eff === st.best;
       const row = document.createElement('div');
       row.className = 'solve-row' + (isPb ? ' is-pb' : '') + (sv.penalty === '+2' ? ' is-plus2' : '') + (sv.penalty === 'DNF' ? ' is-dnf' : '');
-      const fullDt = formatFullDateTime(sv.timestamp);
-      if (fullDt) row.title = `Solved: ${fullDt}`;
-      const shortDt = formatShortDate(sv.timestamp);
-      const delta = formatDelta(sv, prev);
+      const delta = formatDelta(sv, prev), dateStr = formatFullDateTime(sv.timestamp);
       row.innerHTML = `
-        <div class="solve-row-left">
-          <div class="solve-row-top">
+        <div class="solve-row-top">
+          <div class="solve-row-left">
             <span class="solve-idx">#${i + 1}</span>
             <span class="solve-time">${formatSolveDisplay(sv)}</span>
           </div>
-          ${shortDt ? `<span class="solve-date">${shortDt}</span>` : ''}
+          <div class="solve-row-right">${delta ? `<span class="row-delta ${delta.cls}">${delta.text}</span>` : ''}</div>
         </div>
-        <div class="solve-row-right">
-          ${delta ? `<span class="row-delta ${delta.cls}">${delta.text}</span>` : ''}
-        </div>
+        ${dateStr ? `<div class="solve-row-date">${dateStr}</div>` : ''}
       `;
       row.addEventListener('click', () => openSolveInspector(i));
       list.appendChild(row);
@@ -3273,27 +2852,24 @@
     document.getElementById('inspectTitle').textContent = `${sess.name} — Solve #${idx + 1}`;
     document.getElementById('inspectTime').textContent = formatSolveDisplay(sv);
 
-    const dEl = document.getElementById('inspectDelta');
+    const deltaEl = document.getElementById('inspectDelta');
     const d = formatDelta(sv, idx > 0 ? sess.solves[idx - 1] : null);
-    if (d) { dEl.textContent = d.text; dEl.style.color = d.cls === 'faster' ? 'var(--success)' : (d.cls === 'slower' ? 'var(--danger)' : 'var(--muted)'); }
-    else dEl.textContent = '';
+    deltaEl.textContent = d ? d.text : '';
+    deltaEl.style.color = d ? (d.cls === 'faster' ? 'var(--success)' : (d.cls === 'slower' ? 'var(--danger)' : 'var(--muted)')) : '';
 
     const dt = formatFullDateTime(sv.timestamp);
-    document.getElementById('inspectMeta').innerHTML = `${modeInfo.name}${dt ? `<br/>${dt}` : ''}`;
+    document.getElementById('inspectMeta').textContent = `${modeInfo.name}${dt ? ' • ' + dt : ''}`;
 
     const rawEl = document.getElementById('inspectRaw');
     if (sv.penalty === '+2' || sv.penalty === 'DNF') {
-      rawEl.style.display = 'block';
-      rawEl.textContent = `Raw time: ${formatMs(sv.timeMs)} (${sv.penalty})`;
+      rawEl.style.display = 'block'; rawEl.textContent = `Raw time: ${formatMs(sv.timeMs)} (${sv.penalty})`;
     } else rawEl.style.display = 'none';
 
     document.getElementById('inspectScramble').textContent = sv.scramble || '';
     document.getElementById('inspectNote').value = sv.note || '';
 
-    // Dynamically re-render 2D SVG from scramble string (no raw SVG stored in localStorage)
-    const previewStr = (sv.isMbld && Array.isArray(sv.cubes) && sv.cubes[0]) ? sv.cubes[0] : sv.scramble;
-    document.getElementById('inspectSvgBox').innerHTML = ENGINE.renderSVGForScramble(modeInfo.puzzle, previewStr);
-
+    const svgScr = (sv.isMbld && Array.isArray(sv.cubes) && sv.cubes[0]) ? sv.cubes[0] : sv.scramble;
+    document.getElementById('inspectSvgBox').innerHTML = ENGINE.renderSVGForScramble(modeInfo.puzzle, svgScr);
     document.getElementById('btnInspectPlus2').classList.toggle('active-pill', sv.penalty === '+2');
     document.getElementById('btnInspectDNF').classList.toggle('active-pill', sv.penalty === 'DNF');
     document.getElementById('inspectModal').classList.add('open');
@@ -3310,14 +2886,13 @@
     renderSidebar();
     renderScramble();
     updateIdlePrompt();
-    if (state.settings.typingMode) {
-      const inp = document.getElementById('manualTimeInput');
-      if (inp && !isAnyModalOpen()) setTimeout(() => inp.focus(), 40);
+    if (state.settings.typingMode && !isAnyModalOpen()) {
+      setTimeout(() => document.getElementById('manualTimeInput').focus(), 40);
     }
   }
 
   /* ============================================================================
-   * 11. STACKMAT TIMER & 15s WCA INSPECTION ENGINE
+   * 10. STACKMAT TIMER & 15s WCA INSPECTION ENGINE
    * ============================================================================ */
   const HOLD_DURATION_MS = 550;
   let timerPhase = 'IDLE';
@@ -3331,9 +2906,7 @@
   const stageEl = document.getElementById('mainStage');
 
   function clearStageGlows() { stageEl.classList.remove('flash-8s', 'glow-12s', 'glow-15s'); }
-  function isInspectionEnabledForSession() {
-    return !getModeInfo(getActiveSession().mode).bld && !!state.settings.inspection;
-  }
+  function isInspectionEnabledForSession() { return !getModeInfo(getActiveSession().mode).bld && !!state.settings.inspection; }
 
   function updateIdlePrompt() {
     if (timerPhase !== 'IDLE') return;
@@ -3346,11 +2919,9 @@
   }
 
   function startInspection() {
-    timerPhase = 'INSPECTING';
-    inspectStartTs = performance.now();
-    inspectPenalty = null; fired8s = false; fired12s = false; fired15s = false;
+    timerPhase = 'INSPECTING'; inspectStartTs = performance.now(); inspectPenalty = null;
+    fired8s = false; fired12s = false; fired15s = false;
     deltaEl.classList.remove('visible'); clearStageGlows();
-
     const tickInspect = (now) => {
       if (timerPhase !== 'INSPECTING' && timerPhase !== 'HOLDING_TO_START' && timerPhase !== 'READY_TO_START') return;
       const elapsed = (now - inspectStartTs) / 1000;
@@ -3359,18 +2930,12 @@
       if (elapsed >= 15 && !fired15s) { fired15s = true; inspectPenalty = '+2'; SFX.cue15s(); speakCue('+2'); stageEl.classList.remove('glow-12s'); stageEl.classList.add('glow-15s'); }
       if (elapsed >= 17) {
         cancelAnimationFrame(inspectRafId); clearTimeout(holdTimerId); clearStageGlows();
-        SFX.cue17s(); speakCue('DNF');
-        recordSolve(0, 'DNF');
-        timerPhase = 'IDLE'; readoutEl.className = 'timer-readout'; readoutEl.textContent = 'DNF';
-        updateIdlePrompt();
-        return;
+        SFX.cue17s(); speakCue('DNF'); recordSolve(0, 'DNF');
+        timerPhase = 'IDLE'; readoutEl.className = 'timer-readout'; readoutEl.textContent = 'DNF'; updateIdlePrompt(); return;
       }
       if (timerPhase === 'INSPECTING') {
-        const rem = Math.max(0, 15 - elapsed);
-        readoutEl.className = elapsed >= 15 ? 'timer-readout inspecting-pen' : 'timer-readout inspecting';
-        readoutEl.textContent = elapsed >= 15 ? '+2' : String(Math.ceil(rem));
-        promptEl.className = 'timer-prompt inspecting';
-        promptEl.textContent = elapsed >= 15 ? 'INSPECTION (+2) — Hold SPACEBAR / Screen' : 'INSPECTION — Hold SPACEBAR / Screen';
+        if (elapsed >= 15) { readoutEl.className = 'timer-readout inspecting-pen'; readoutEl.textContent = '+2'; promptEl.className = 'timer-prompt inspecting'; promptEl.textContent = 'INSPECTION (+2) — Hold SPACEBAR / Screen'; }
+        else { readoutEl.className = 'timer-readout inspecting'; readoutEl.textContent = String(Math.ceil(Math.max(0, 15 - elapsed))); promptEl.className = 'timer-prompt inspecting'; promptEl.textContent = 'INSPECTION — Hold SPACEBAR / Screen'; }
       }
       inspectRafId = requestAnimationFrame(tickInspect);
     };
@@ -3378,29 +2943,20 @@
   }
 
   function beginHoldToStart() {
-    timerPhase = 'HOLDING_TO_START';
-    deltaEl.classList.remove('visible');
-    readoutEl.className = 'timer-readout holding';
-    promptEl.className = 'timer-prompt holding';
-    promptEl.textContent = 'HOLD...';
+    timerPhase = 'HOLDING_TO_START'; deltaEl.classList.remove('visible');
+    readoutEl.className = 'timer-readout holding'; promptEl.className = 'timer-prompt holding'; promptEl.textContent = 'HOLD...';
     if (!inspectStartTs) readoutEl.textContent = '0.00';
     clearTimeout(holdTimerId);
     holdTimerId = setTimeout(() => {
       if (timerPhase !== 'HOLDING_TO_START') return;
-      timerPhase = 'READY_TO_START';
-      readoutEl.className = 'timer-readout ready';
-      promptEl.className = 'timer-prompt ready';
-      promptEl.textContent = 'READY';
-      SFX.ready();
+      timerPhase = 'READY_TO_START'; readoutEl.className = 'timer-readout ready'; promptEl.className = 'timer-prompt ready'; promptEl.textContent = 'READY'; SFX.ready();
     }, HOLD_DURATION_MS);
   }
 
   function startSolve() {
     cancelAnimationFrame(inspectRafId); clearStageGlows();
-    timerPhase = 'RUNNING';
-    solveStartTs = performance.now();
-    document.body.classList.add('zen');
-    promptEl.className = 'timer-prompt'; promptEl.textContent = '';
+    timerPhase = 'RUNNING'; solveStartTs = performance.now();
+    document.body.classList.add('zen'); promptEl.className = 'timer-prompt'; promptEl.textContent = '';
     if (state.settings.hideSolving) { readoutEl.className = 'timer-readout solving-blind'; readoutEl.textContent = 'SOLVING'; }
     else readoutEl.className = 'timer-readout';
     const tickSolve = (now) => {
@@ -3415,19 +2971,17 @@
     const sess = getActiveSession();
     const sv = {
       id: 'sv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      timeMs,
-      penalty,
+      timeMs, penalty,
       scramble: currentScrambleObj ? currentScrambleObj.scramble : '',
+      isMbld: !!(currentScrambleObj && currentScrambleObj.isMbld),
+      cubes: (currentScrambleObj && currentScrambleObj.cubes) ? currentScrambleObj.cubes.slice() : undefined,
       mode: sess.mode,
       timestamp: Date.now()
     };
-    if (currentScrambleObj && currentScrambleObj.isMbld && Array.isArray(currentScrambleObj.cubes)) {
-      sv.isMbld = true;
-      sv.cubes = currentScrambleObj.cubes.slice();
-    }
     sess.solves.push(sv);
     saveState();
     renderSidebar();
+    setNewScramble();
     return sv;
   }
 
@@ -3437,33 +2991,30 @@
     document.body.classList.remove('zen');
     timerPhase = 'IDLE';
 
-    const saved = recordSolve(elapsedMs, inspectPenalty);
+    // Update displayed time immediately before requesting next scramble
+    const pen = inspectPenalty;
     inspectStartTs = 0; inspectPenalty = null;
-
-    // Immediately show finished time BEFORE fetching next scramble asynchronously
     readoutEl.className = 'timer-readout';
-    readoutEl.textContent = formatSolveDisplay(saved);
+    readoutEl.textContent = pen === 'DNF' ? 'DNF' : (formatMs(elapsedMs + (pen === '+2' ? 2000 : 0)) + (pen === '+2' ? '+' : ''));
+
+    const saved = recordSolve(elapsedMs, pen);
     const sess = getActiveSession();
     const d = formatDelta(saved, sess.solves.length >= 2 ? sess.solves[sess.solves.length - 2] : null);
     if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; }
     else deltaEl.className = 'timer-delta';
     updateIdlePrompt();
-
-    setNewScramble();
   }
 
   function parseManualTime(raw) {
-    const s = String(raw || '').trim().toLowerCase();
-    if (!s) return null;
-    if (s === 'dnf') return { timeMs: 0, penalty: 'DNF' };
+    const s = String(raw || '').trim().toLowerCase(); if (!s) return null;
+    if (s === 'dnf' || s.endsWith('dnf')) return { timeMs: 0, penalty: 'DNF' };
     let penalty = null, body = s;
-    if (body.endsWith('dnf')) return { timeMs: 0, penalty: 'DNF' };
     if (body.endsWith('+')) { penalty = '+2'; body = body.slice(0, -1).trim(); }
     if (!body) return null;
     let ms = 0;
     if (body.includes(':')) {
-      const parts = body.split(':'); if (parts.length !== 2) return null;
-      const mins = parseInt(parts[0], 10), secs = parseFloat(parts[1]);
+      const p = body.split(':'); if (p.length !== 2) return null;
+      const mins = parseInt(p[0], 10), secs = parseFloat(p[1]);
       if (!Number.isFinite(mins) || !Number.isFinite(secs) || mins < 0 || secs < 0) return null;
       ms = Math.round((mins * 60 + secs) * 1000);
     } else if (body.includes('.')) {
@@ -3471,24 +3022,21 @@
       ms = Math.round(secs * 1000);
     } else if (/^\d+$/.test(body)) {
       if (body.length <= 2) ms = parseInt(body, 10) * 10;
-      else if (body.length <= 4) ms = (parseInt(body.slice(0, -2), 10) * 100 + parseInt(body.slice(-2), 10)) * 10;
-      else ms = (parseInt(body.slice(0, -4), 10) * 6000 + parseInt(body.slice(-4, -2), 10) * 100 + parseInt(body.slice(-2), 10)) * 10;
+      else if (body.length <= 4) ms = (parseInt(body.slice(0,-2),10) * 100 + parseInt(body.slice(-2),10)) * 10;
+      else ms = (parseInt(body.slice(0,-4),10) * 6000 + parseInt(body.slice(-4,-2),10) * 100 + parseInt(body.slice(-2),10)) * 10;
     } else return null;
     return { timeMs: Math.max(10, ms), penalty };
   }
 
   document.getElementById('manualTimeInput').addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const inp = e.target, parsed = parseManualTime(inp.value);
+    if (e.key !== 'Enter') return; e.preventDefault();
+    const parsed = parseManualTime(e.target.value);
     if (!parsed) { showToast('Invalid time (try 1234, 12.34, 1:12.34, +, or DNF)'); return; }
     const saved = recordSolve(parsed.timeMs, parsed.penalty);
     const sess = getActiveSession();
     const d = formatDelta(saved, sess.solves.length >= 2 ? sess.solves[sess.solves.length - 2] : null);
-    if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; }
-    else deltaEl.className = 'timer-delta';
-    inp.value = ''; inp.focus();
-    setNewScramble();
+    if (d) { deltaEl.textContent = d.text; deltaEl.className = `timer-delta visible ${d.cls}`; } else deltaEl.className = 'timer-delta';
+    e.target.value = ''; e.target.focus();
   });
 
   const touchZone = document.getElementById('timerTouchZone');
@@ -3522,8 +3070,7 @@
       e.preventDefault(); stopSolve(); return;
     }
     if (e.key === 'Escape' && isAnyModalOpen()) {
-      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-      return;
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); return;
     }
     const inField = document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
     if (!isAnyModalOpen() && !inField && timerPhase === 'IDLE') {
@@ -3532,26 +3079,21 @@
         e.preventDefault();
         const latest = sess.solves[sess.solves.length - 1];
         latest.penalty = e.key === '1' ? null : (e.key === '2' ? '+2' : 'DNF');
-        saveState(); renderSidebar(); syncLatestReadout();
-        showToast(`Latest solve marked ${e.key === '1' ? 'OK' : latest.penalty}`);
-        return;
+        saveState(); renderSidebar(); readoutEl.textContent = formatSolveDisplay(latest);
+        showToast(`Latest solve marked ${e.key === '1' ? 'OK' : latest.penalty}`); return;
       }
       if (e.altKey && (e.key === 'z' || e.key === 'Z') && sess.solves.length > 0) {
-        e.preventDefault();
-        sess.solves.pop();
-        saveState(); renderSidebar(); syncLatestReadout();
-        showToast('Deleted latest solve');
-        return;
+        e.preventDefault(); sess.solves.pop(); saveState(); renderSidebar();
+        readoutEl.textContent = sess.solves.length ? formatSolveDisplay(sess.solves[sess.solves.length - 1]) : '0.00';
+        showToast('Deleted latest solve'); return;
       }
       if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); prevScramble(); return; }
       if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); setNewScramble(); return; }
       if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && state.sessions.length > 1) {
         e.preventDefault();
         const idx = state.sessions.findIndex(s => s.id === state.activeSessionId);
-        const nxt = (idx + (e.key === 'ArrowDown' ? 1 : -1) + state.sessions.length) % state.sessions.length;
-        state.activeSessionId = state.sessions[nxt].id;
-        saveState(); setNewScramble(); syncUI();
-        return;
+        state.activeSessionId = state.sessions[(idx + (e.key === 'ArrowDown' ? 1 : -1) + state.sessions.length) % state.sessions.length].id;
+        saveState(); setNewScramble(); syncUI(); return;
       }
     }
     if (e.code !== 'Space' || isAnyModalOpen() || state.settings.typingMode || inField) return;
@@ -3579,32 +3121,28 @@
   });
 
   /* ============================================================================
-   * 12. EVENT LISTENERS & SETTINGS / THEMES WIRING
+   * 11. EVENT LISTENERS, SETTINGS & THEMES
    * ============================================================================ */
   document.addEventListener('click', (e) => { const btn = e.target.closest('button'); if (btn) btn.blur(); });
 
   document.getElementById('sessionSelect').addEventListener('change', (e) => {
-    state.activeSessionId = e.target.value; e.target.blur();
-    saveState();
-    const h = getHist(state.activeSessionId);
-    if (h.list.length > 0 && h.idx >= 0) applyScrambleObj(h.list[h.idx], true);
-    else setNewScramble();
-    syncUI(); syncLatestReadout();
+    state.activeSessionId = e.target.value; e.target.blur(); saveState();
+    const h = getHistoryObj(state.activeSessionId);
+    if (h.idx >= 0) applyScrambleObj(h.list[h.idx], true); else setNewScramble();
+    syncUI();
   });
 
+  // Auto-create a new session when selecting a different puzzle/mode
   document.getElementById('modeSelect').addEventListener('change', (e) => {
-    const nextMode = e.target.value;
+    const newMode = e.target.value;
     e.target.blur();
-    if (nextMode !== getActiveSession().mode) {
-      createSessionForMode(nextMode);
-    }
+    if (getActiveSession().mode === newMode) return;
+    createSessionForMode(newMode);
   });
 
   document.getElementById('mbldCountSelect').addEventListener('change', (e) => {
-    state.settings.mbldCount = parseInt(e.target.value, 10) || 3; e.target.blur();
-    saveState(); setNewScramble();
+    state.settings.mbldCount = parseInt(e.target.value, 10) || 3; e.target.blur(); saveState(); setNewScramble();
   });
-
   document.getElementById('btnMbldPrev').addEventListener('click', () => {
     if (!currentScrambleObj || !currentScrambleObj.isMbld) return;
     mbldActiveIdx = (mbldActiveIdx - 1 + currentScrambleObj.cubes.length) % currentScrambleObj.cubes.length;
@@ -3617,7 +3155,6 @@
   });
   document.getElementById('btnPrevScramble').addEventListener('click', () => prevScramble());
   document.getElementById('btnNewScramble').addEventListener('click', () => setNewScramble());
-
   document.getElementById('btnNewSession').addEventListener('click', () => document.getElementById('newSessionModal').classList.add('open'));
   document.getElementById('btnCloseNewSession').addEventListener('click', () => document.getElementById('newSessionModal').classList.remove('open'));
 
@@ -3625,39 +3162,30 @@
     if (state.sessions.length <= 1) return;
     const sess = getActiveSession();
     if (!(await customConfirm('Delete Session', `Delete "${sess.name}" and all its solves permanently?`))) return;
-    sessionHistories.delete(sess.id);
     state.sessions = state.sessions.filter(s => s.id !== sess.id);
+    sessionHistories.delete(sess.id);
     state.activeSessionId = state.sessions[0].id;
-    saveState(); setNewScramble(); syncUI(); syncLatestReadout();
-    showToast(`Deleted ${sess.name}`);
+    saveState(); setNewScramble(); syncUI(); showToast(`Deleted ${sess.name}`);
   });
-
   document.getElementById('btnClearSession').addEventListener('click', async () => {
     const sess = getActiveSession(); if (!sess.solves.length) return;
     if (!(await customConfirm('Clear Session', `Clear all ${sess.solves.length} solves from "${sess.name}"?`))) return;
-    sess.solves = [];
-    saveState(); syncUI(); syncLatestReadout();
-    showToast('Session cleared');
+    sess.solves = []; deltaEl.className = 'timer-delta'; readoutEl.textContent = '0.00'; saveState(); syncUI(); showToast('Session cleared');
   });
 
-  // FIXED: Toggling Inspection no longer overwrites state.settings.sound
   document.getElementById('btnSidebarInspect').addEventListener('click', () => {
     if (getModeInfo(getActiveSession().mode).bld) return;
     state.settings.inspection = !state.settings.inspection;
     saveState(); syncUI();
   });
   document.getElementById('btnSidebarSound').addEventListener('click', () => {
-    state.settings.sound = !state.settings.sound;
-    if (state.settings.sound) ensureAudio();
-    saveState(); syncUI();
+    state.settings.sound = !state.settings.sound; if (state.settings.sound) ensureAudio(); saveState(); syncUI();
   });
   document.getElementById('btnSidebarTyping').addEventListener('click', () => {
-    state.settings.typingMode = !state.settings.typingMode;
-    saveState(); syncUI();
+    state.settings.typingMode = !state.settings.typingMode; saveState(); syncUI();
   });
 
-  const sidebarEl = document.querySelector('aside.sidebar');
-  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const sidebarEl = document.querySelector('aside.sidebar'), drawerBackdrop = document.getElementById('drawerBackdrop');
   document.getElementById('btnMobileDrawer').addEventListener('click', () => {
     const isOpen = sidebarEl.classList.toggle('drawer-open');
     drawerBackdrop.classList.toggle('open', isOpen);
@@ -3675,13 +3203,11 @@
   document.getElementById('btnCloseInspect').addEventListener('click', () => document.getElementById('inspectModal').classList.remove('open'));
   document.getElementById('btnInspectPlus2').addEventListener('click', () => {
     const sv = getActiveSession().solves[inspectedSolveIndex]; if (!sv) return;
-    sv.penalty = sv.penalty === '+2' ? null : '+2';
-    saveState(); renderSidebar(); syncLatestReadout(); openSolveInspector(inspectedSolveIndex);
+    sv.penalty = sv.penalty === '+2' ? null : '+2'; saveState(); renderSidebar(); openSolveInspector(inspectedSolveIndex);
   });
   document.getElementById('btnInspectDNF').addEventListener('click', () => {
     const sv = getActiveSession().solves[inspectedSolveIndex]; if (!sv) return;
-    sv.penalty = sv.penalty === 'DNF' ? null : 'DNF';
-    saveState(); renderSidebar(); syncLatestReadout(); openSolveInspector(inspectedSolveIndex);
+    sv.penalty = sv.penalty === 'DNF' ? null : 'DNF'; saveState(); renderSidebar(); openSolveInspector(inspectedSolveIndex);
   });
   document.getElementById('inspectNote').addEventListener('input', (e) => {
     const sv = getActiveSession().solves[inspectedSolveIndex]; if (!sv) return;
@@ -3689,25 +3215,32 @@
   });
   document.getElementById('btnInspectCopy').addEventListener('click', () => {
     const sv = getActiveSession().solves[inspectedSolveIndex]; if (!sv) return;
-    copyTextSafe(sv.scramble || '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(sv.scramble).then(() => showToast('Scramble copied')).catch(() => fallbackCopy(sv.scramble));
+    } else fallbackCopy(sv.scramble);
   });
-  // FIXED: Retry preserves MBLD state
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Scramble copied'); } catch (_) {}
+    ta.remove();
+  }
   document.getElementById('btnInspectRetry').addEventListener('click', () => {
     const sv = getActiveSession().solves[inspectedSolveIndex]; if (!sv) return;
     document.getElementById('inspectModal').classList.remove('open');
-    const obj = { scramble: sv.scramble };
-    if (sv.isMbld && Array.isArray(sv.cubes)) { obj.isMbld = true; obj.cubes = sv.cubes.slice(); }
-    applyScrambleObj(obj, false);
+    setNewScramble({ scramble: sv.scramble, isMbld: !!sv.isMbld, cubes: sv.cubes ? sv.cubes.slice() : undefined });
     showToast('Loaded scramble for retry');
   });
-  // FIXED: Deleting latest solve updates timerReadout & timerDelta
   document.getElementById('btnInspectDelete').addEventListener('click', () => {
     const sess = getActiveSession();
     if (inspectedSolveIndex < 0 || inspectedSolveIndex >= sess.solves.length) return;
+    const wasLatest = inspectedSolveIndex === sess.solves.length - 1;
     sess.solves.splice(inspectedSolveIndex, 1);
     document.getElementById('inspectModal').classList.remove('open');
-    saveState(); renderSidebar(); syncLatestReadout();
-    showToast('Solve deleted');
+    if (wasLatest) {
+      readoutEl.textContent = sess.solves.length ? formatSolveDisplay(sess.solves[sess.solves.length - 1]) : '0.00';
+      deltaEl.className = 'timer-delta';
+    }
+    saveState(); renderSidebar(); showToast('Solve deleted');
   });
 
   function renderThemeCards() {
@@ -3733,80 +3266,128 @@
     });
   }
 
-  document.getElementById('btnOpenSettings').addEventListener('click', () => { renderThemeCards(); document.getElementById('settingsModal').classList.add('open'); });
-  document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
-  document.getElementById('optShowScramble').addEventListener('change', (e) => { state.settings.showScramble = e.target.checked; saveState(); renderScramble(); });
-  document.getElementById('optVoice').addEventListener('change', (e) => { state.settings.voice = e.target.checked; saveState(); });
-  document.getElementById('optHideSolving').addEventListener('change', (e) => { state.settings.hideSolving = e.target.checked; saveState(); });
-  document.getElementById('optMillis').addEventListener('change', (e) => { state.settings.millis = e.target.checked; saveState(); syncUI(); syncLatestReadout(); });
-  document.getElementById('optAnyKeyStop').addEventListener('change', (e) => { state.settings.anyKeyStop = e.target.checked; saveState(); });
+  document.getElementById('btnOpenSettings').addEventListener('click', () => {
+    renderThemeCards();
+    document.getElementById('settingsModal').classList.add('open');
+  });
+  document.getElementById('btnCloseSettings').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.remove('open');
+  });
+
+  document.getElementById('optShowScramble').addEventListener('change', (e) => {
+    state.settings.showScramble = e.target.checked;
+    saveState(); renderScramble();
+  });
+  document.getElementById('optVoice').addEventListener('change', (e) => {
+    state.settings.voice = e.target.checked;
+    saveState();
+  });
+  document.getElementById('optHideSolving').addEventListener('change', (e) => {
+    state.settings.hideSolving = e.target.checked;
+    saveState();
+  });
+  document.getElementById('optMillis').addEventListener('change', (e) => {
+    state.settings.millis = e.target.checked;
+    saveState(); syncUI();
+  });
+  document.getElementById('optAnyKeyStop').addEventListener('change', (e) => {
+    state.settings.anyKeyStop = e.target.checked;
+    saveState();
+  });
 
   document.getElementById('btnExportJson').addEventListener('click', () => {
     try {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `nightmare-timer-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nightmare-timer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
       showToast('Backup exported');
-    } catch (_) { showToast('Export failed'); }
+    } catch (_) {
+      showToast('Export failed');
+    }
   });
 
-  document.getElementById('btnImportJson').addEventListener('click', () => document.getElementById('importFileInput').click());
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+
   document.getElementById('importFileInput').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0]; if (!file) return;
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const data = JSON.parse(String(reader.result));
         if (data && Array.isArray(data.sessions) && data.sessions.length > 0) {
-          state = stripSvgFromState(data);
-          saveState(); setNewScramble(); syncUI(); syncLatestReadout();
+          data.sessions.forEach(s => {
+            if (Array.isArray(s.solves)) s.solves.forEach(sv => { delete sv.svg; });
+          });
+          state = data;
+          saveState(); setNewScramble(); syncUI();
           showToast('Nightmare Timer backup restored');
         } else if (data && typeof data === 'object') {
           let importedCount = 0;
           Object.keys(data).forEach(k => {
             if (k.startsWith('session') && Array.isArray(data[k]) && data[k].length > 0) {
-              const solves = data[k].map(row => ({
-                id: 'imp_' + Math.random().toString(36).slice(2, 8),
-                timeMs: row[0][1] || 0,
-                penalty: row[0][0] === -1 ? 'DNF' : (row[0][0] === 2000 ? '+2' : null),
-                scramble: row[1] || '',
+              const solves = data[k].map(row => {
+                const pen = row[0][0] === -1 ? 'DNF' : (row[0][0] === 2000 ? '+2' : null);
+                return {
+                  id: 'imp_' + Math.random().toString(36).slice(2, 8),
+                  timeMs: row[0][1] || 0,
+                  penalty: pen,
+                  scramble: row[1] || '',
+                  mode: 'cfop_wy',
+                  timestamp: (row[3] || Math.floor(Date.now() / 1000)) * 1000
+                };
+              });
+              state.sessions.push({
+                id: 'sess_imp_' + Date.now() + '_' + importedCount,
+                name: `Imported ${k}`,
                 mode: 'cfop_wy',
-                timestamp: (row[3] || Math.floor(Date.now() / 1000)) * 1000
-              }));
-              state.sessions.push({ id: 'sess_imp_' + Date.now() + '_' + importedCount, name: `Imported ${k}`, mode: 'cfop_wy', solves });
+                solves
+              });
               importedCount++;
             }
           });
           if (importedCount > 0) {
             state.activeSessionId = state.sessions[state.sessions.length - 1].id;
-            saveState(); setNewScramble(); syncUI(); syncLatestReadout();
+            saveState(); setNewScramble(); syncUI();
             showToast(`Imported ${importedCount} csTimer session(s)`);
-          } else showToast('Unrecognized JSON format');
+          } else {
+            showToast('Unrecognized JSON format');
+          }
         }
-      } catch (_) { showToast('Invalid JSON file'); }
+      } catch (_) {
+        showToast('Invalid JSON file');
+      }
       e.target.value = '';
     };
     reader.readAsText(file);
   });
 
+  // Close backdrops on outside click
   document.querySelectorAll('.modal-backdrop').forEach(bd => {
-    bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'dialogModal') bd.classList.remove('open'); });
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd && bd.id !== 'dialogModal') bd.classList.remove('open');
+    });
   });
 
+  // Register offline Service Worker (relative path for GitHub Pages)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
   /* ============================================================================
-   * 13. BOOT + OFFLINE PWA SERVICE WORKER HOOK
+   * 12. INSTANT BOOT
    * ============================================================================ */
   populateModeDropdowns();
   setNewScramble();
   syncUI();
-  syncLatestReadout();
-
-  if ('serviceWorker' in navigator) {
-    try {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    } catch (_) {}
-  }
 })();
 </script>
 </body>
